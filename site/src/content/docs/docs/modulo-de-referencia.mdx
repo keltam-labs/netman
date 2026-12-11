@@ -1,0 +1,24 @@
+---
+title: Módulo de referencia
+description: Usa la API de tareas del tutorial para seguir una operación entre capas y probarla en memoria.
+---
+
+import TutorialCode from '../../../components/TutorialCode.astro';
+
+La API de tareas del tutorial sirve como referencia para implementar una feature completa. Sigue una operación desde la directiva del controller hasta el caso de uso y el repositorio. El paso 13 reúne el servidor HTTP, el OpenAPI y las pruebas de la aplicación. El paso 14 añade un servidor MCP propio.
+
+| Para implementar | Ejemplo |
+|---|---|
+| Declarar una operación con DTOs | [Controller y parámetros](/netman/docs/tutorial/03-parametros/) |
+| Mantener la lógica fuera del handler | [Casos de uso y repositorios](/netman/docs/tutorial/07-servicios/) |
+| Probar una ruta sin abrir un puerto | [Cliente tipado y dobles de prueba](/netman/docs/tutorial/11-pruebas/) |
+| Mantener los generados al día | [Verificación en CI](/netman/docs/tutorial/13-produccion/) |
+| Añadir operaciones a un servidor MCP propio | [Servidor MCP propio](/netman/docs/tutorial/14-mcp-propio/) |
+
+## Entrada HTTP
+
+<TutorialCode step="13-produccion" file="cmd/server/main.go" />
+
+## Prueba de la API
+
+<TutorialCode step="13-produccion" file="cmd/server/main_test.go" />

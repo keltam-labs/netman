@@ -177,6 +177,11 @@ const noteHtml = Object.fromEntries(Object.entries(notes).map(([k, v]) => [k, in
 			<template data-note-for={k} set:html={html} />
 		))
 	}
+	<noscript>
+		<ul>
+			{Object.values(noteHtml).map((html) => <li set:html={html} />)}
+		</ul>
+	</noscript>
 </figure>
 
 <script>

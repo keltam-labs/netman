@@ -160,5 +160,5 @@ ese catálogo por stdio y reutiliza las comprobaciones de generación.
 Las operaciones de creación permiten previsualizar cambios y requieren
 una revisión vigente y una solicitud explícita para aplicarlos.
 
-[Guía de MCP](../site/src/content/docs/mcp/index.mdx) ·
+[Guía de MCP](../site/src/content/docs/docs/mcp/index.mdx) ·
 [Referencia del runtime y CLI](../README.md#mcp-embebido)

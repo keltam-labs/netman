@@ -25,3 +25,20 @@
 		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
 	})();
 </script>
+
+<noscript>
+	<style is:inline>
+		starlight-tabs > [role="tabpanel"][hidden],
+		.nm-playground [data-panel][hidden],
+		.nm-playground [data-response][hidden] {
+			display: block !important;
+		}
+		.nm-playground [data-placeholder],
+		.nm-playground .nm-pg-list,
+		.nm-playground .nm-pg-actions,
+		.nd-controls,
+		.nm-quiz-actions {
+			display: none !important;
+		}
+	</style>
+</noscript>

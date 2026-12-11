@@ -7,289 +7,337 @@
 			"code": "NT001",
 			"severity": "error",
 			"title": "El código no compila",
-			"group": "Programa"
+			"group": "Programa",
+			"correction": "Corrige el error de Go indicado en el archivo y la línea del diagnóstico, y vuelve a comprobar."
 		},
 		{
 			"code": "NT002",
 			"severity": "error",
 			"title": "Ningún paquete coincide con los patrones",
-			"group": "Programa"
+			"group": "Programa",
+			"correction": "Ejecuta el generador desde el módulo y usa un patrón que incluya sus paquetes, como ./..."
 		},
 		{
 			"code": "NT003",
 			"severity": "retired",
 			"title": "El NewmanScope de la aplicación no tiene los parámetros (ctx context.Context, r *http.Request)",
-			"group": "Programa"
+			"group": "Programa",
+			"correction": "En la versión actual, elimina el NewmanScope propio y deja que netman lo genere."
 		},
 		{
 			"code": "NT004",
 			"severity": "error",
 			"title": "Una app de netman no declara NewmanApplication: su entrada es netman.Run()",
-			"group": "Programa"
+			"group": "Programa",
+			"correction": "Quita NewmanApplication y llama a netman.Run() desde main."
 		},
 		{
 			"code": "NT005",
 			"severity": "error",
 			"title": "El paquete de salida declara un identificador reservado para netman",
-			"group": "Programa"
+			"group": "Programa",
+			"correction": "Renombra o elimina la declaración de la aplicación que usa el identificador reservado."
 		},
 		{
 			"code": "NT006",
 			"severity": "warning",
 			"title": "Ningún método tiene una directiva de ruta",
-			"group": "Programa"
+			"group": "Programa",
+			"correction": "Agrega una directiva de método HTTP al handler o incluye el paquete que ya contiene las rutas."
 		},
 		{
 			"code": "NT007",
 			"severity": "error",
 			"title": "NetmanConfig no tiene la forma func NetmanConfig(módulos...) (netman.Config, error)",
-			"group": "Programa"
+			"group": "Programa",
+			"correction": "Declara NetmanConfig con los módulos que recibe y los retornos (netman.Config, error)."
 		},
 		{
 			"code": "NT008",
 			"severity": "warning",
 			"title": "Un paquete con directivas //netman, que los analizados importan o que está bajo el directorio, quedó fuera de los patrones: sus rutas no se sirven",
-			"group": "Programa"
+			"group": "Programa",
+			"correction": "Incluye el paquete indicado en los patrones de generación."
 		},
 		{
 			"code": "NT009",
 			"severity": "error",
 			"title": "Donde va openapi.json hay un archivo que netman no generó",
-			"group": "Programa"
+			"group": "Programa",
+			"correction": "Mueve el openapi.json de la aplicación antes de regenerar."
 		},
 		{
 			"code": "NT010",
 			"severity": "error",
 			"title": "La aplicación declara NewmanScope, que declara netman: sobra",
-			"group": "Programa"
+			"group": "Programa",
+			"correction": "Elimina el NewmanScope declarado por la aplicación y regenera."
 		},
 		{
 			"code": "NT011",
 			"severity": "error",
 			"title": "El código llama a serve(): main llama a netman.Run()",
-			"group": "Programa"
+			"group": "Programa",
+			"correction": "Sustituye la llamada a serve() por netman.Run()."
 		},
 		{
 			"code": "NT012",
 			"severity": "error",
 			"title": "No se sabe en qué paquete generar la aplicación: ningún paquete main de los analizados llama a netman.Run, o lo llaman varios",
-			"group": "Programa"
+			"group": "Programa",
+			"correction": "Selecciona paquetes con un único main que llame a netman.Run()."
 		},
 		{
 			"code": "NT013",
 			"severity": "error",
 			"title": "La aplicación declara NewmanScope en un paquete que no es el de main",
-			"group": "Programa"
+			"group": "Programa",
+			"correction": "Elimina el NewmanScope propio y deja que netman lo genere en el paquete de main."
 		},
 		{
 			"code": "NT014",
 			"severity": "error",
 			"title": "La aplicación registra su propia aplicación: netman_gen.go la registra",
-			"group": "Programa"
+			"group": "Programa",
+			"correction": "Quita el registro manual y deja que netman_gen.go registre la aplicación."
 		},
 		{
 			"code": "NT101",
 			"severity": "error",
 			"title": "Directiva //netman mal escrita o fuera de lugar",
-			"group": "Rutas y handlers"
+			"group": "Rutas y handlers",
+			"correction": "Usa la sintaxis y la ubicación de la directiva en la tabla de Directivas del README."
 		},
 		{
 			"code": "NT102",
 			"severity": "error",
 			"title": "Ruta inválida",
-			"group": "Rutas y handlers"
+			"group": "Rutas y handlers",
+			"correction": "Corrige el patrón indicado en el diagnóstico y comprueba el prefijo y los parámetros de la ruta."
 		},
 		{
 			"code": "NT103",
 			"severity": "error",
 			"title": "Dos rutas coinciden con las mismas peticiones",
-			"group": "Rutas y handlers"
+			"group": "Rutas y handlers",
+			"correction": "Cambia el método o los patrones para que las rutas no coincidan con las mismas peticiones."
 		},
 		{
 			"code": "NT104",
 			"severity": "error",
 			"title": "El handler no tiene la firma func (c *T) M(ctx context.Context, in In) (Out, error)",
-			"group": "Rutas y handlers"
+			"group": "Rutas y handlers",
+			"correction": "Ajusta el receptor, los parámetros y los retornos a la firma de handler que indica el diagnóstico."
 		},
 		{
 			"code": "NT105",
 			"severity": "error",
 			"title": "El controller no es un módulo de newman",
-			"group": "Rutas y handlers"
+			"group": "Rutas y handlers",
+			"correction": "Agrega o corrige la regla de newman.yaml que reconoce al controller como módulo."
 		},
 		{
 			"code": "NT106",
 			"severity": "error",
 			"title": "Status inválido para la respuesta",
-			"group": "Rutas y handlers"
+			"group": "Rutas y handlers",
+			"correction": "Elige un status válido para el tipo de respuesta del handler."
 		},
 		{
 			"code": "NT107",
 			"severity": "warning",
 			"title": "Dos rutas son la misma operación en OpenAPI, que no tiene {name...} ni {$}: openapi.json describe solo la última",
-			"group": "Rutas y handlers"
+			"group": "Rutas y handlers",
+			"correction": "Diferencia el método o el patrón de las rutas de manera que sus operaciones OpenAPI también difieran."
 		},
 		{
 			"code": "NT108",
 			"severity": "warning",
 			"title": "Dos controllers dan descripciones distintas al mismo tag de OpenAPI",
-			"group": "Rutas y handlers"
+			"group": "Rutas y handlers",
+			"correction": "Unifica la descripción del tag de OpenAPI en los controllers que lo comparten."
 		},
 		{
 			"code": "NT201",
 			"severity": "error",
 			"title": "Campo de In sin origen, con varios o mal escrito",
-			"group": "La petición (In)"
+			"group": "La petición (In)",
+			"correction": "Indica exactamente un origen válido por campo de In y corrige el tag en la posición indicada."
 		},
 		{
 			"code": "NT202",
 			"severity": "error",
 			"title": "Los parámetros de la ruta no coinciden con los campos path de In",
-			"group": "La petición (In)"
+			"group": "La petición (In)",
+			"correction": "Haz coincidir los nombres de los parámetros del patrón con los tags path de In."
 		},
 		{
 			"code": "NT203",
 			"severity": "error",
 			"title": "Tipo de parámetro que netman no sabe leer",
-			"group": "La petición (In)"
+			"group": "La petición (In)",
+			"correction": "Usa uno de los tipos admitidos para ese origen o implementa encoding.TextUnmarshaler cuando corresponda."
 		},
 		{
 			"code": "NT204",
 			"severity": "error",
 			"title": "Body en un método que no lleva cuerpo",
-			"group": "La petición (In)"
+			"group": "La petición (In)",
+			"correction": "Quita body del tipo de entrada o cambia la ruta a un método que admita cuerpo."
 		},
 		{
 			"code": "NT205",
 			"severity": "error",
 			"title": "El código generado no puede nombrar el tipo o el campo",
-			"group": "La petición (In)"
+			"group": "La petición (In)",
+			"correction": "Exporta el tipo, campo o función que el código generado necesita referenciar."
 		},
 		{
 			"code": "NT206",
 			"severity": "warning",
 			"title": "Un parámetro con UnmarshalText no tiene MarshalText: el cliente de pruebas no sabe escribirlo",
-			"group": "La petición (In)"
+			"group": "La petición (In)",
+			"correction": "Implementa MarshalText en el tipo para que el cliente de pruebas pueda escribir el parámetro."
 		},
 		{
 			"code": "NT207",
 			"severity": "warning",
 			"title": "Un parámetro tiene un UnmarshalText con otra firma: netman no lo llama, y lee el parámetro por su tipo de base",
-			"group": "La petición (In)"
+			"group": "La petición (In)",
+			"correction": "Implementa UnmarshalText con la firma de encoding.TextUnmarshaler para que netman lo invoque."
 		},
 		{
 			"code": "NT301",
 			"severity": "error",
 			"title": "Nombre desconocido en //netman:use",
-			"group": "Guards y middlewares"
+			"group": "Guards y middlewares",
+			"correction": "Corrige el nombre en //netman:use y comprueba que apunta a una declaración reconocida."
 		},
 		{
 			"code": "NT302",
 			"severity": "error",
 			"title": "Lo de //netman:use no es un guard ni un middleware",
-			"group": "Guards y middlewares"
+			"group": "Guards y middlewares",
+			"correction": "Apunta //netman:use a un guard o middleware con la firma documentada."
 		},
 		{
 			"code": "NT303",
 			"severity": "error",
 			"title": "Un middleware se construye con el router: no puede ser scoped",
-			"group": "Guards y middlewares"
+			"group": "Guards y middlewares",
+			"correction": "Haz que el middleware y sus dependencias se puedan construir sin el scope de una petición."
 		},
 		{
 			"code": "NT401",
 			"severity": "warning",
 			"title": "Una capa importa un paquete fuera de sus límites",
-			"group": "Arquitectura"
+			"group": "Arquitectura",
+			"correction": "Mueve la dependencia al dominio o conecta las implementaciones en la capa permitida."
 		},
 		{
 			"code": "NT402",
 			"severity": "warning",
 			"title": "Un modelo de dominio declara un tag de transporte o persistencia",
-			"group": "Arquitectura"
+			"group": "Arquitectura",
+			"correction": "Coloca los tags de transporte o persistencia en un tipo de API o de datos y mapea al dominio."
 		},
 		{
 			"code": "NT501",
 			"severity": "error",
 			"title": "Directiva MCP inválida o fuera de lugar",
-			"group": "MCP"
+			"group": "MCP",
+			"correction": "Ajusta la directiva a la forma admitida en un paquete, controller o handler, según su ubicación."
 		},
 		{
 			"code": "NT502",
 			"severity": "error",
 			"title": "El montaje MCP entra en conflicto con una ruta HTTP",
-			"group": "MCP"
+			"group": "MCP",
+			"correction": "Elige otra ruta de montaje MCP o mueve la ruta HTTP que se superpone."
 		},
 		{
 			"code": "NT503",
 			"severity": "error",
 			"title": "Nombre de herramienta MCP inválido o repetido",
-			"group": "MCP"
+			"group": "MCP",
+			"correction": "Renombra el controller o el método para que el nombre derivado sea válido y único."
 		},
 		{
 			"code": "NT504",
 			"severity": "error",
 			"title": "Parámetro sin binding MCP compatible",
-			"group": "MCP"
+			"group": "MCP",
+			"correction": "Usa un origen y un tipo compatibles con MCP o quita la selección MCP de esa ruta."
 		},
 		{
 			"code": "NT505",
 			"severity": "warning",
 			"title": "Una ruta MCP carece de comentario",
-			"group": "MCP"
+			"group": "MCP",
+			"correction": "Agrega un comentario Go al handler que describa qué hace la herramienta."
 		},
 		{
 			"code": "NT506",
 			"severity": "error",
 			"title": "La extensión NetmanMCP falta o tiene una firma inválida",
-			"group": "MCP"
+			"group": "MCP",
+			"correction": "Declara NetmanMCP en el paquete de salida con la firma que indica el diagnóstico."
 		},
 		{
 			"code": "NT507",
 			"severity": "error",
 			"title": "Un destino MCP está ocupado por un archivo ajeno",
-			"group": "MCP"
+			"group": "MCP",
+			"correction": "Mueve el archivo ajeno que ocupa el destino de MCP antes de regenerar."
 		},
 		{
 			"code": "NT508",
 			"severity": "error",
 			"title": "Receptor MCP inválido",
-			"group": "MCP"
+			"group": "MCP",
+			"correction": "Declara la operación en un método exportado con receptor puntero de un struct MCP exportado en internal/<feature>/api."
 		},
 		{
 			"code": "NT509",
 			"severity": "error",
 			"title": "Firma o DTO de MCP inválido",
-			"group": "MCP"
+			"group": "MCP",
+			"correction": "Ajusta la firma y el DTO al contrato de la directiva."
 		},
 		{
 			"code": "NT510",
 			"severity": "error",
 			"title": "URI de recurso MCP inválida o solapada",
-			"group": "MCP"
+			"group": "MCP",
+			"correction": "Usa una URI absoluta o una plantilla de segmentos sin solapamientos."
 		},
 		{
 			"code": "NT511",
 			"severity": "error",
 			"title": "Falta un destino MCP válido",
-			"group": "MCP"
+			"group": "MCP",
+			"correction": "Declara //netman:mcp /mcp y un hook NetmanMCP válido en la API o en un comando propio que llame a netman.RunMCP."
 		},
 		{
 			"code": "NT512",
 			"severity": "error",
 			"title": "Dependencia de una operación MCP no disponible en el proceso",
-			"group": "MCP"
+			"group": "MCP",
+			"correction": "Sigue la cadena del diagnóstico para configurar el módulo en este proceso o quitar la dependencia de la petición HTTP."
 		},
 		{
 			"code": "NT513",
 			"severity": "error",
 			"title": "Falta la regla de Newman para el receptor MCP",
-			"group": "MCP"
+			"group": "MCP",
+			"correction": "Añade una regla de struct para el receptor en newman.yaml con lifetime: auto."
 		},
 		{
 			"code": "NT901",
 			"severity": "error",
 			"title": "Error interno de netman",
-			"group": "Interno"
+			"group": "Interno",
+			"correction": "Conserva el diagnóstico y un ejemplo mínimo que reproduzca el fallo para reportarlo al proyecto."
 		}
 	]
 }

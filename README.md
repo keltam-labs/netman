@@ -6,7 +6,7 @@ de [newman](https://github.com/gucodero/newman) por detrás y la validación de
 [tagman](https://github.com/gucodero/tagman). Todo se genera al compilar: sin
 reflection en runtime.
 
-**Guía interactiva, con un tutorial paso a paso:** <https://gucodero.github.io/netman/>
+[Guía pública](https://gucodero.github.io/netman/) · [Inicio rápido](https://gucodero.github.io/netman/docs/quickstart/) · [Índice para agentes](https://gucodero.github.io/netman/llms.txt)
 
 > **Estado: versión 0.x, anterior a 1.0.** Está implementado el runtime
 > (errores, binding, servidor y `netman.Run()`), el [generador](#generador)
@@ -106,7 +106,7 @@ app/
 Cada capa contiene sus fuentes. Newman escribe los constructores en
 `newman_structs_gen.go` junto a los tipos que registra. Tagman escribe
 `tagman_gen.go` en `api`, donde están los DTO con tags `validate`.
-La guía [Estructura](https://gucodero.github.io/netman/guias/estructura/)
+La guía [Estructura](https://gucodero.github.io/netman/docs/guias/estructura/)
 explica qué va en cada paquete, sus límites y cómo añadir features.
 
 Desde la raíz, ejecuta `go generate ./...`, `go test ./...`,
@@ -362,7 +362,7 @@ actor y el tenant con `mcp.PrincipalFromContext(ctx)`. Newman
 resuelve el receptor en un scope por llamada y rechaza dependencias de
 `*http.Request`. `-inspect` muestra las declaraciones en `mcpOperations`.
 El manifiesto v1 `mcp.json` describe las rutas HTTP seleccionadas.
-Consulta la [guía de structs MCP](site/src/content/docs/mcp/extensiones.mdx)
+Consulta la [guía de structs MCP](site/src/content/docs/docs/mcp/extensiones.mdx)
 y el [ejemplo orders](examples/orders).
 
 Escribe `//netman:mcp /mcp` en el comentario del paquete de `main` para
@@ -418,7 +418,7 @@ ASCII entre letras minúsculas, números y guiones bajos.
 Los argumentos se agrupan en `path`, `query`, `headers` y `body`.
 Las cookies y cabeceras de seguridad quedan fuera del contrato.
 El éxito devuelve `{"data": …}` o `{"status":204}`. La guía
-[MCP](https://gucodero.github.io/netman/mcp/) cubre las políticas,
+[MCP](https://gucodero.github.io/netman/docs/mcp/) cubre las políticas,
 las herramientas compuestas y los límites del transporte.
 
 ### MCP propio en memoria
@@ -982,7 +982,7 @@ indica su evidencia, como `call` para una llamada del
 handler, `injection` para una dependencia de Newman o `binding` para un
 enlace del puerto con su implementación. Consulta el [formato y las clases
 de piezas](doc/diseno-mcp.md#7-catálogo-y-mcp-de-desarrollo) o la
-[guía Catálogo](https://gucodero.github.io/netman/mcp/catalogo/).
+[guía Catálogo](https://gucodero.github.io/netman/docs/mcp/catalogo/).
 
 #### MCP de desarrollo
 
@@ -1097,7 +1097,7 @@ raíz del módulo para limitar las operaciones a ese directorio.
 
 ## Diagnósticos
 
-Para los códigos NT, el campo `doc` enlaza a la [tabla de códigos de la guía pública](https://gucodero.github.io/netman/referencia/diagnosticos/#todos-los-códigos).
+Para los códigos NT, el campo `doc` enlaza a la [tabla de códigos de la guía pública](https://gucodero.github.io/netman/docs/reglas/diagnosticos/#todos-los-códigos).
 
 Los problemas se informan como los del compilador, con un código estable:
 
@@ -1166,7 +1166,7 @@ muestra el título, la severidad y la URL de la documentación.
 
 ### Avisos de arquitectura
 
-Consulta la [guía Estructura](https://gucodero.github.io/netman/guias/estructura/)
+Consulta la [guía Estructura](https://gucodero.github.io/netman/docs/guias/estructura/)
 para ejemplos de imports y mappers.
 
 Netman activa NT401 y NT402 si el módulo del paquete de salida contiene

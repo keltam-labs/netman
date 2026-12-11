@@ -62,7 +62,8 @@ directivas y revisa handlers y tipos) → `internal/openapi` (`openapi.json`) e
   `internal/dev`.
 - `examples/basic`: el ejemplo del README, con sus archivos generados en el
   repo.
-- `site/`: la guía interactiva (Astro + Starlight), publicada en
+- `site/`: el portal de documentación (Astro + Starlight), con inicio rápido
+  en `/netman/docs/quickstart/` e índice para agentes en `/netman/llms.txt`, publicado en
   https://gucodero.github.io/netman/ desde `gucodero/gucodero.github.io` por
   `.github/workflows/pages.yml`. Cada paso del tutorial es un módulo de Go en
   `site/tutorial/<paso>/` con

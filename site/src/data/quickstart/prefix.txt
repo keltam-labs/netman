@@ -1,0 +1,1 @@
+internal/hello/api/hello_controller.go:11:1: netman: //netman:prefix takes one path that starts with / and does not end with /, as in //netman:prefix /users (NT101)

@@ -1,0 +1,12 @@
+---
+title: Tres usos de MCP
+description: Dónde se ejecuta cada servidor MCP y qué puede hacer su cliente.
+---
+
+| Servidor | Dónde corre | Para qué sirve |
+|---|---|---|
+| [De desarrollo](/netman/docs/mcp/desarrollo/) | `netman mcp dev`, por stdio desde el módulo Go | Un agente consulta el código, comprueba la generación y planifica o aplica scaffolding. |
+| [Embebido](/netman/docs/mcp/) | En el servidor HTTP de la aplicación | Un cliente invoca operaciones de la API seleccionadas para MCP y las extensiones que registra la aplicación. |
+| [Propio](/netman/docs/mcp/propio/) | En una entrada separada con `netman.RunMCP()` | Un cliente usa un endpoint MCP servido aparte, con su propio hook `NetmanMCP`. |
+
+La aplicación decide qué operaciones expone y cómo las [autoriza](/netman/docs/mcp/autenticacion/). Para diseñar herramientas, recursos y prompts con structs Go, consulta [Extensiones](/netman/docs/mcp/extensiones/).

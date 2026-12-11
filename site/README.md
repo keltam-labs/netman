@@ -1,8 +1,7 @@
 # Guía interactiva de netman
 
-El sitio de <https://gucodero.github.io/netman/>: un tutorial paso a paso
-(una API de tareas que crece en 13 pasos), guías y referencia de netman, en
-español. Está hecho con [Astro](https://astro.build) y
+El sitio de <https://gucodero.github.io/netman/>: una portada para desarrollo con agentes, un inicio rápido, un tutorial de
+14 pasos y la referencia de la API pública de netman, en español. Está hecho con [Astro](https://astro.build) y
 [Starlight](https://starlight.astro.build), y se publica en GitHub Pages.
 
 La referencia de netman sigue siendo el [README](../README.md) del
@@ -36,10 +35,9 @@ site/
 ├── src/
 │   ├── content/docs/       las páginas (.mdx)
 │   │   ├── index.mdx       portada
-│   │   ├── tutorial/       index.mdx y un .mdx por paso
-│   │   ├── guias/
-│   │   ├── mcp/            introducción y guías de MCP
-│   │   └── referencia/
+│   │   └── docs/           inicio rápido, conceptos, referencia y tutorial
+│   │       ├── tutorial/   index.mdx y un .mdx por paso
+│   │       └── mcp/        MCP de desarrollo y de la aplicación
 │   ├── components/         componentes de las páginas: ver su README.md
 │   ├── data/
 │   │   ├── tutorial-steps.mjs   la lista de pasos (slug, título, resumen)
@@ -48,13 +46,13 @@ site/
 │   ├── lib/ y scripts/     código de los componentes (build y navegador)
 │   └── styles/theme.css    tema: paleta del gopher, modos oscuro y claro
 ├── tutorial/<paso>/        el código completo de la app en cada paso
-├── scripts/                record.mjs y verify-tutorial.sh
-└── tools/diagnostics.mjs
+├── scripts/                grabaciones y verificación del tutorial e inicio rápido
+└── tools/                  catálogo de diagnósticos y exportación Markdown
 ```
 
 ## Agregar una página
 
-1. Crea el `.mdx` en `src/content/docs/` con su frontmatter:
+1. Crea el `.mdx` en `src/content/docs/docs/` con su frontmatter:
 
    ```mdx
    ---
@@ -66,7 +64,7 @@ site/
 2. Agrégala al `sidebar` de `astro.config.mjs` (las guías y la referencia
    van listadas una por una).
 3. Los enlaces internos llevan la base y la barra final:
-   `[texto](/netman/guias/conceptos/)`. No se usan enlaces relativos: el
+   `[texto](/netman/docs/conceptos/)`. No se usan enlaces relativos: el
    build los rechaza, igual que un enlace roto o un ancla que no existe.
 
 Los componentes (código de los pasos, peticiones grabadas, quiz, terminal…)
@@ -83,7 +81,7 @@ Cada paso tiene tres partes, con el mismo nombre (`05-validacion`):
   `requests.json` con las peticiones que se graban.
 - `src/data/recordings/05-validacion.json`: lo que respondió la app a esas
   peticiones (lo escribe `npm run record`).
-- `src/content/docs/tutorial/05-validacion.mdx`: la página.
+- `src/content/docs/docs/tutorial/05-validacion.mdx`: la página.
 
 Los pasos se listan en `src/data/tutorial-steps.mjs`, que usan el sidebar y los
 componentes. Para uno nuevo: copia el directorio del paso anterior, cámbialo,
@@ -97,14 +95,31 @@ npm run verify -- 05-validacion
 
 `npm run verify` revisa en cada paso `gofmt`, `netman -check`, `go vet` y
 `go test`, y que las grabaciones sean las que dan las apps. Cada paso usa el
-netman de este repositorio (un `replace` en su `go.mod`).
+netman de este repositorio (un `replace` en su `go.mod`). La verificación
+completa también ejecuta `scripts/verify-quickstart.sh`, que comprueba el
+scaffolding, el diagnóstico NT101 capturado y la corrección. Para correr solo
+el inicio rápido, usa `bash scripts/verify-quickstart.sh` desde `site/`.
 
 ## Diagnósticos
 
 `src/data/diagnostics.json` se genera con `npm run diagnostics`, que compila
 `cmd/netman`, lee `netman -explain all` y la severidad de cada código, y
-comprueba que coinciden con la tabla y la lista de avisos del README. Después
+comprueba que coinciden con la tabla y la lista de avisos del README. Incluye
+las correcciones del registro de Go. Después
 de agregar un código a netman, se vuelve a generar.
+
+## Rutas y Markdown
+
+La portada vive en `/netman/` y la documentación bajo `/netman/docs/`.
+`src/data/legacy-routes.json` tiene los destinos de las rutas publicadas
+anteriormente. Astro genera páginas estáticas de redirección al construir.
+El build conserva los fragmentos con JavaScript y la redirección de Astro
+funciona por HTML cuando JavaScript está desactivado.
+
+El build genera `dist/llms.txt` y una versión `.md` de cada página publicada.
+La exportación usa el cuerpo HTML de la compilación para incluir ejemplos,
+tablas y componentes MDX ya renderizados. Los enlaces del índice y el acceso
+«Ver como Markdown» apuntan a esos archivos.
 
 ## Despliegue
 

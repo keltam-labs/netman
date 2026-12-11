@@ -1,0 +1,252 @@
+---
+title: 'Conceptos y decisiones'
+description: 'Las piezas de netman, cómo recorre una petición y por qué funciona como funciona.'
+---
+
+import { Aside, Steps, LinkCard, CardGrid, Card } from '@astrojs/starlight/components';
+import Quiz from '../../../../components/Quiz.astro';
+
+Esta guía te da el modelo mental de netman: qué piezas tiene, cómo se reparten
+el trabajo y qué decisiones de diseño explican lo que vas a ver en el resto de
+la documentación. Al terminar sabrás dónde va cada cosa en una app de netman y
+por qué el generador rechaza las demás formas.
+
+## netman en una frase
+
+netman es un framework para APIs REST en Go inspirado en NestJS y Angular:
+controllers, services, repositories, guards y middlewares, con la inyección de
+dependencias de [newman](https://github.com/gucodero/newman) por detrás y la
+validación de [tagman](https://github.com/gucodero/tagman). Netman genera archivos Go en tu proyecto y el compilador verifica esos
+archivos junto con el resto de la aplicación.
+
+Escribes structs y métodos normales de Go. Las directivas `//netman:` y los
+tags de los campos dicen qué es cada cosa, y `go generate` escribe el router,
+el binding, la validación, el contenedor de dependencias, el cliente de
+pruebas y `openapi.json`.
+
+## Las piezas
+
+Las piezas de una feature se registran con las reglas por nombre y paquete
+de [newman.yaml](/netman/docs/guias/modulos/). Newman genera sus constructores y
+les pasa las dependencias que declaran como campos.
+
+| Pieza | Qué hace | Dónde vive |
+|---|---|---|
+| Controller | recibe `In`, consulta un repositorio o llama a un caso de uso y devuelve `Out` | `internal/<feature>/api` |
+| Caso de uso | ejecuta una operación con modelos y repositorios del dominio | `internal/<feature>/usecase` |
+| Repositorio | implementa la interfaz de `domain` y coordina fuentes | `internal/<feature>/data` |
+| Fuente de datos | integra un sistema externo o local y convierte sus datos en modelos | `internal/<feature>/data/datasource` |
+| Guard | decide si la petición pasa con `Allow(ctx, r) error` | `api` de la feature |
+| Middleware | envuelve el handler con `Wrap` o una función | `api` de la feature o configuración global |
+
+En la app de `init`, el controller tiene un campo para el caso de uso.
+La directiva sobre el método define su ruta:
+
+```go title="internal/hello/api/hello_controller.go"
+package api
+
+import (
+	"context"
+
+	"example.com/app/internal/hello/usecase"
+)
+
+// HelloController greets.
+//
+//netman:prefix /hello
+type HelloController struct {
+	greet *usecase.GreetUseCase
+}
+
+// Greet returns a greeting for name.
+//
+//netman:get /{name}
+func (c *HelloController) Greet(ctx context.Context, in GreetIn) (GreetingOut, error) {
+	greeting, err := c.greet.Execute(ctx, in.toInput())
+	if err != nil {
+		return GreetingOut{}, problem(err)
+	}
+	return c.toOut(greeting), nil
+}
+```
+
+[La guía Estructura](/netman/docs/guias/estructura/) explica dónde van los modelos,
+las interfaces y las conversiones entre capas.
+
+### Lo que no escribes
+
+- **El router, el binding y la validación**: netman los genera en
+  `netman_gen.go` a partir de las directivas, de los tags del struct `In` y
+  de las reglas `validate` (que tagman convierte en `Validate()`).
+- **Los constructores y el contenedor**: newman los genera en
+  `newman_structs_gen.go` y `newman_gen.go`.
+- **La entrada de la app**: `netman_gen.go` contiene la conexión de la aplicación con el servidor, y tu `main` es una línea, `func main() { netman.Run() }`.
+- **Lo que trae cada petición**: `NewmanScope`, que netman declara en
+  `netman_scope_gen.go`. Con él, newman sabe que cada petición trae su
+  `context.Context` y su `*http.Request`.
+- **El cliente de pruebas y `openapi.json`**.
+
+Consulta los comandos y archivos en
+[Generar la aplicación](/netman/docs/directivas/generacion/).
+
+## Cómo arranca
+
+`cmd/server/main.go` llama a `netman.Run()`, que prepara los módulos de inicio, aplica tu `NetmanConfig` y sirve las
+rutas con sus middlewares hasta SIGINT o SIGTERM. Al
+terminar cierra los singletons y **sale del proceso**: con 0 tras un apagado
+ordenado y con 1 si algo falla, con el motivo en el log. Los detalles están
+en [Servidor y NetmanConfig](/netman/docs/guias/configuracion/#el-arranque-netmanrun).
+
+## Cómo recorre una petición
+
+<Steps>
+
+1. **El servidor.** `netman.Handler` le pone un `X-Request-ID`, una línea de
+   log con `slog` y recover de panics. Dentro van los middlewares globales de
+   `NetmanConfig` (`Config.Middlewares`), que envuelven todas las rutas y
+   también el 404 del router.
+
+2. **Los middlewares de la ruta.** Primero los del controller
+   (`//netman:use` sobre el tipo), por fuera; después los del método. Un
+   middleware envuelve la petición entera, antes de los guards.
+
+3. **El scope de la petición.** netman abre un scope de newman por petición
+   con su `context.Context` y su `*http.Request`, lo que declara el
+   `NewmanScope(ctx, r)` de `netman_scope_gen.go`. Ahí viven los módulos que
+   son uno por petición.
+
+4. **Los guards.** Corren dentro del scope, antes de leer `In`. Si uno
+   devuelve un error, esa es la respuesta: sin token es 401 aunque el cuerpo
+   sea inválido.
+
+5. **El binding y la validación.** netman lee cada campo de `In` de donde
+   dice su tag (`path`, `query`, `header`, `cookie` o `Body`). Un valor que no
+   se puede leer es un 400; uno que se lee pero no pasa sus reglas, un 422 con
+   un error por campo.
+
+6. **El handler.** Recibe `ctx` e `In`, y devuelve `Out` o un error.
+
+7. **El cierre y la respuesta.** netman cierra el scope con el error del
+   handler **antes** de responder: una transacción del scope se
+   confirma o se deshace antes de que el cliente vea la respuesta. Después
+   responde `Out` como JSON con el status de la ruta, o el error en
+   `application/problem+json`.
+
+</Steps>
+
+## Equivalencias con NestJS
+
+Si vienes de NestJS (o de Angular), casi todo tiene un equivalente. Lo que
+cambia es la forma: decoradores en Nest, directivas y tags en netman.
+
+| NestJS | netman |
+|---|---|
+| `@Controller('users')` | un struct `UsersController` con `//netman:prefix /users` (el prefijo es opcional) |
+| `@Get(':id')`, `@Post()`… | `//netman:get /{id}`, `//netman:post /`… sobre el método |
+| `@HttpCode(201)` | `//netman:status 201` |
+| `@Param('id')`, `@Query('q')`, `@Headers('x-id')` | campos de `In` con `path:"id"`, `query:"q"`, `header:"X-Id"` (y `cookie:"session"`) |
+| `@Body()` | el campo `Body` de `In` |
+| providers `@Injectable()` | casos de uso y repositorios: módulos de newman desde structs |
+| providers con scope de request | `lifetime: auto`: un módulo que depende de algo de la petición es uno por petición, y esa vida sube por el grafo |
+| guards (`CanActivate`) y `@UseGuards` | un struct con `Allow(ctx, r) error` y `//netman:use` |
+| middleware | un módulo con `Wrap` o una función `netman.Middleware`, con `//netman:use` o en `NetmanConfig` |
+| interceptors | middleware |
+| pipes | binding y validación (tags `validate` de tagman) |
+| exception filters | errores: `netman.NotFound(...)` y compañía, `*netman.Problem` |
+| `@Module` | el paquete de Go |
+
+## Decisiones
+
+Estas decisiones del diseño explican casi todo lo que hace netman.
+
+### Una sola forma de hacer cada cosa
+
+El generador rechaza las demás formas con un error que explica la correcta.
+Por ejemplo, un handler con otra firma no es «otra forma de handler»: es un
+error que dice cuál es la firma.
+
+```
+tasks/tasks.go:48:27: netman: handler List must take (ctx context.Context, in In) (NT104)
+	a handler is func (c *Controller) Name(ctx context.Context, in In) (Out, error), with In a struct, struct{} if it reads nothing
+```
+
+### Directivas para las funciones, tags para los campos
+
+- **Sobre el método**: ruta, verbo, status, guards y middlewares.
+- **Sobre el tipo del controller**: lo que vale para todas sus rutas,
+  `//netman:prefix` y `//netman:use`.
+- **Sobre el paquete de `main`**: lo que describe la API, `//netman:title`,
+  `//netman:version` y `//netman:openapi`.
+- **En los tags de los campos**: de dónde viene cada dato (`path`, `query`,
+  `header`, `cookie`, el campo `Body`) y cómo se valida (`validate`).
+
+La lista completa está en [Directivas](/netman/docs/directivas/) y en
+[La petición: In](/netman/docs/guias/peticion/).
+
+### La ruta va en su handler
+
+Completa, o relativa al `//netman:prefix` de su controller, que es opcional.
+No hay un archivo de rutas aparte: lees el handler y sabes qué atiende.
+`netman -inspect` da cada ruta completa con el archivo y la línea de su
+handler.
+
+### Una firma de handler
+
+`(ctx, In) (Out, error)`. `In` es un struct (`struct{}` si no lee nada) y
+`Out` se responde como JSON. Con una sola firma, netman sabe qué entra y qué
+sale de cada ruta: de ahí salen el cliente tipado de pruebas y los esquemas
+de `openapi.json`.
+
+### Errores en RFC 9457
+
+Los errores se responden en `application/problem+json`: `netman.NotFound(...)`
+y similares, o un `*netman.Problem` propio. **Cualquier otro error es un 500
+sin detalles para el cliente**, con el error en el log. Ver
+[Errores y validación](/netman/docs/guias/errores/).
+
+### Pocos conceptos
+
+Controller, Service, Repository, Guard y Middleware. Los interceptors de Nest
+son middleware, los pipes son binding y validación, y los filters, errores.
+Sin `@Module`: el paquete es el módulo.
+
+### Seguro por defecto
+
+Sin configurar nada tienes límite de body (1 MiB), timeouts, JSON estricto,
+recover de panics, request ID y logs con `slog`. Los valores y cómo cambiarlos
+están en [Servidor y NetmanConfig](/netman/docs/guias/configuracion/).
+
+### Pensado también para agentes
+
+Errores con código estable y salida `-json`, `netman -inspect` con las rutas y
+sus tipos, `openapi.json` versionado en el repo con `-check` en CI, cliente
+tipado para pruebas, y `netman init` con un `AGENTS.md`. Ver
+[Para agentes](/netman/docs/referencia/agentes/).
+
+### Todo al compilar
+
+Las tres herramientas generan código Go normal, que se versiona en el repo.
+Una dependencia que falta, una ruta mal escrita o un campo sin origen
+produce un diagnóstico al generar. El paquete `github.com/gucodero/netman` solo depende de la librería
+estándar y del runtime de tagman.
+
+<Quiz
+  question="`TasksController` tiene un campo `user *CurrentUserService`, y `CurrentUserService` tiene un campo `r *http.Request`. Con `lifetime: auto`, ¿qué vida le da newman al controller?"
+  options={[
+    'Singleton: los controllers siempre son singleton',
+    'Uno por petición, porque depende de algo de la petición',
+    'Ninguna: un controller no puede depender de la petición, y es un error',
+    'Uno por cada ruta',
+  ]}
+  answer={1}
+  explanation="Con `lifetime: auto`, un controller es **singleton** salvo que dependa de algo de la petición (un módulo scoped, como uno que lee `*http.Request`): entonces newman crea **uno por petición**."
+/>
+
+## Ver también
+
+<CardGrid>
+  <LinkCard title="Tutorial: tu primer controller" href="/netman/docs/tutorial/02-controller/" description="Un controller con una ruta, paso a paso." />
+  <LinkCard title="Tutorial: capas, repositorios y casos de uso" href="/netman/docs/tutorial/07-servicios/" description="Controller, casos de uso y repositorios conectados por newman." />
+  <LinkCard title="Generar la aplicación" href="/netman/docs/directivas/generacion/" description="Comandos, archivos generados y comprobaciones." />
+  <LinkCard title="Módulos e inyección" href="/netman/docs/guias/modulos/" description="newman.yaml, lifetime auto y el scope de cada petición." />
+</CardGrid>

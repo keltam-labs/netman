@@ -21,7 +21,7 @@ interface Props {
 }
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const href = (slug: string) => `${base}/tutorial/${slug}/`;
+const href = (slug: string) => `${base}/docs/tutorial/${slug}/`;
 const fromUrl = Astro.url.pathname.match(/\/tutorial\/(\d\d-[a-z0-9-]+)\/?$/)?.[1];
 const current = Astro.props.step ?? tutorialSteps.find((s) => s.slug === fromUrl)?.slug;
 const variant = Astro.props.variant ?? (current ? 'compact' : 'full');
@@ -107,7 +107,7 @@ const total = tutorialSteps.length;
 							Siguiente: {index + 2}. {next.short} <span aria-hidden="true">→</span>
 						</a>
 					) : (
-						<a class="nm-btn nm-btn-primary nm-plain-link" href={`${base}/guias/conceptos/`}>
+						<a class="nm-btn nm-btn-primary nm-plain-link" href={`${base}/docs/conceptos/`}>
 							Seguir con las guías <span aria-hidden="true">→</span>
 						</a>
 					)}
@@ -173,11 +173,11 @@ const total = tutorialSteps.length;
 			const nextIndex = tutorialSteps.findIndex((s) => !done.has(s.slug));
 			const label = root.querySelector('[data-continue-label]')!;
 			if (nextIndex === -1) {
-				cont.href = `${base}/guias/conceptos/`;
+				cont.href = `${base}/docs/conceptos/`;
 				label.textContent = '¡Terminaste! Sigue con las guías';
 			} else {
 				const s = tutorialSteps[nextIndex];
-				cont.href = `${base}/tutorial/${s.slug}/`;
+				cont.href = `${base}/docs/tutorial/${s.slug}/`;
 				label.textContent = `${done.size ? 'Continuar' : 'Empezar'}: ${nextIndex + 1}. ${s.short}`;
 			}
 		}

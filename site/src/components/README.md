@@ -10,8 +10,8 @@ Se importan con una ruta relativa desde la página:
 import TutorialCode from '../../../components/TutorialCode.astro';
 ```
 
-(desde `src/content/docs/tutorial/` o `guias/` o `referencia/`; desde
-`src/content/docs/` es `../../components/…`).
+(desde `src/content/docs/docs/tutorial/`, `guias/` o `referencia/` es
+`../../../../components/…`, y desde la portada es `../../components/…`).
 
 Todos los ejemplos funcionan en la página interna `src/content/docs/muestra.mdx`
 (un borrador: se ve con `npm run dev` en `/netman/muestra/` y no se publica).
@@ -108,7 +108,7 @@ y `requests`, cada una con `id`, `label`, `description?`, `method`, `path`,
 
 ### `<StepProgress>`
 
-Los 13 pasos con su estado, una barra de progreso y, en la página de un paso,
+Los 14 pasos con su estado, una barra de progreso y, en la página de un paso,
 el botón «Marcar como completado» y el enlace al siguiente. El paso actual sale
 de la URL (`/tutorial/05-validacion/`). El progreso se guarda en `localStorage`
 con la clave `netman-tutorial` (`{"completed": ["01-instalacion", …]}`), y el
@@ -234,7 +234,7 @@ escapados (`` \` ``).
 
 Los códigos de diagnóstico de netman (NTxxx) con buscador (código o texto) y
 filtros por severidad y etapa. Cada código tiene su ancla en minúsculas:
-`/netman/referencia/diagnosticos/#nt201`. El validador de enlaces no ve esas
+`/netman/docs/reglas/diagnosticos/#nt201`. El validador de enlaces no ve esas
 anclas, así que `astro.config.mjs` las comprueba contra `diagnostics.json`: un
 enlace a un código que no existe hace fallar el build. Sin props.
 
@@ -248,13 +248,13 @@ comprueba contra la tabla y la lista de avisos del README.
 
 ## Portada y reemplazos de Starlight
 
-- `home/`: las piezas de la portada (`Section`, `QuickStart`, `Features`,
-  `Ecosystem`, `Cta`). Solo las usa `index.mdx`.
+- `home/PrefixExample`: muestra la directiva inválida y el diagnóstico NT101
+  capturado, en la portada y en el inicio rápido.
 - `overrides/`: reemplazos de componentes de Starlight, declarados en
   `astro.config.mjs`:
   - `ThemeProvider`: oscuro por defecto (la primera visita guarda `dark`).
   - `Hero`: el hero de la portada, con los campos `hero` del frontmatter.
-  - `PageTitle`: antetítulo («Tutorial · Paso 5 de 13», «Guía»,
+  - `PageTitle`: antetítulo («Tutorial · Paso 5 de 14», «Guía»,
     «Referencia») y la `description` como entradilla.
   - `Sidebar`: marca los pasos completados.
 

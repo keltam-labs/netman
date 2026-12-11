@@ -1,0 +1,322 @@
+---
+title: 'Guards y middlewares'
+description: 'Guards con Allow, middlewares con Wrap o netman.Middleware, dónde se declaran y en qué orden corren.'
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import RequestPlayground from '../../../../components/RequestPlayground.astro';
+import Quiz from '../../../../components/Quiz.astro';
+
+Con esta guía vas a proteger rutas con un **guard** y a envolverlas con
+**middlewares**: sabrás cuándo usar cada uno, cómo se declaran con
+`//netman:use` y en qué orden corren alrededor de tu handler.
+
+## En resumen
+
+| | Guard | Middleware |
+|---|---|---|
+| Qué es | un módulo de newman con `Allow(ctx, r) error` (`netman.Guard`) | un módulo con `Wrap(next http.Handler) http.Handler` (`netman.Wrapper`), o una función o variable `func(http.Handler) http.Handler` (`netman.Middleware`) |
+| Para qué | decidir si la petición llega al handler | envolver la petición entera: cabeceras, compresión, métricas… |
+| Cuándo corre | dentro del scope de la petición, **antes de leer `In`** | **antes de los guards**, fuera del scope |
+| Cuántas veces se construye | como cualquier módulo: singleton o uno por petición | **una sola vez**, al armar el router: un módulo tiene que ser singleton (NT303) |
+| Cómo responde un error | devuelve el error; netman lo escribe como problema | escribe la respuesta él mismo, por ejemplo con `netman.WriteError` |
+
+Los dos se ponen en una ruta con la misma directiva, `//netman:use`, sobre el
+método o sobre el tipo del controller. Declara los guards y middlewares de
+un controller junto a él, en el paquete `api` de su feature
+(`internal/<feature>/api`).
+
+## Guards
+
+Un guard es un struct con el método `Allow`:
+
+```go
+type Guard interface {
+	Allow(ctx context.Context, r *http.Request) error
+}
+```
+
+`Allow` devuelve `nil` para dejar pasar la petición, o el error con el que
+responder: casi siempre `netman.Unauthorized(...)` (401: no sabemos quién
+eres) o `netman.Forbidden(...)` (403: sabemos quién eres, y no puedes).
+
+Este guard de ejemplo acepta un único token fijo:
+
+```go title="internal/hello/api/guard.go"
+package api
+
+import (
+	"context"
+	"net/http"
+
+	"github.com/gucodero/netman"
+)
+
+// AuthGuard checks the demo token.
+type AuthGuard struct{}
+
+// Allow admits requests with the expected Authorization header.
+func (g *AuthGuard) Allow(_ context.Context, r *http.Request) error {
+	if r.Header.Get("Authorization") != "Bearer demo-token" {
+		return netman.Unauthorized("send a valid token in the Authorization header")
+	}
+	return nil
+}
+```
+
+Un guard es un **módulo de newman** como un controller o un service:
+
+- Lo registra una regla de `newman.yaml`, que agregas al crear el primer guard.
+- Cada campo es una dependencia, así que un guard puede pedir un caso de uso
+  (por ejemplo, uno que verifica tokens).
+- Corre **dentro del scope de la petición**. Con `lifetime: auto` puede ser
+  singleton o uno por petición, según de qué dependa: a diferencia de un
+  middleware, un guard sí puede ser scoped.
+
+Agrega esta entrada bajo `rules` en el `newman.yaml` de la raíz:
+
+```yaml
+  - structs: "*Guard"
+    packages: "example.com/app/internal/*/api"
+    lifetime: auto
+```
+
+El error de `Allow` sigue las mismas reglas que el de un handler: un
+`*netman.Problem` llega al cliente con su status, y cualquier otro error es
+un 500 sin detalles, con el error en el log. Ver
+[Errores y validación](/netman/docs/guias/errores/).
+
+<Aside type="caution" title="El guard corre antes de validar">
+  Como `Allow` corre antes de leer y validar `In`, una petición sin token
+  recibe un **401** aunque su cuerpo sea inválido: el cliente no aprende
+  nada de tu API sin pasar el guard. En el tutorial, `POST /tasks` con
+  `{"title":""}` y sin token es un 401, no un 422.
+</Aside>
+
+<RequestPlayground
+  step="08-guards"
+  ids={['crear-sin-token', 'guard-antes-de-validar']}
+  title="El guard en acción"
+/>
+
+## Middlewares
+
+Un middleware envuelve la petición entera: corre código antes y después del
+resto, o responde él mismo. netman acepta dos formas, y las dos van en
+`//netman:use`.
+
+Un módulo como `NoStoreMiddleware` ofrece `Wrap`. Regístralo con la
+siguiente regla en `newman.yaml` cuando lo incorpores.
+
+```yaml
+  - structs: "*Middleware"
+    packages: "example.com/app/internal/*/api"
+    lifetime: singleton
+```
+
+```go title="internal/hello/api/middleware.go"
+package api
+
+import "net/http"
+
+// NoStoreMiddleware disables caching for the response.
+type NoStoreMiddleware struct{}
+
+// Wrap adds the Cache-Control header before calling the route handler.
+func (m *NoStoreMiddleware) Wrap(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		next.ServeHTTP(w, r)
+	})
+}
+
+```
+
+netman construye cada middleware **una sola vez**, al armar el router:
+
+- Un módulo middleware tiene que ser **singleton**. Si depende de algo por
+  petición (un módulo scoped, o el `context.Context` o la `*http.Request` de
+  la petición), es NT303.
+- `Wrap` corre una vez por ruta; el `http.Handler` que devuelve corre en cada
+  petición. Lo que trae cada petición se lee del `*http.Request` dentro de
+  ese handler, no de los campos del struct.
+- Si un middleware no se puede construir (su constructor devuelve un error),
+  la aplicación no arranca: `netman.Run()` sale con 1, con
+  `netman: building the router` en el log.
+
+## `//netman:use`
+
+`//netman:use` recibe uno o varios nombres, separados por espacios, y cada uno
+es un guard o un middleware. netman sabe cuál es cuál por su forma.
+
+| Dónde va | Vale para |
+|---|---|
+| en el comentario de un **método** (un handler) | esa ruta |
+| en el comentario del **tipo del controller** | todas las rutas del controller, por fuera de los de cada ruta |
+
+Añade un middleware al controller para aplicarlo a todas sus rutas.
+En el método puedes nombrar otros middlewares y guards para esa ruta.
+
+```go title="internal/hello/api/hello_controller.go"
+package api
+
+import (
+	"context"
+
+	"example.com/app/internal/hello/usecase"
+)
+
+// HelloController greets.
+//
+//netman:prefix /hello
+//netman:use NoStoreMiddleware
+type HelloController struct {
+	greet *usecase.GreetUseCase
+}
+
+// Greet returns a greeting for name.
+//
+//netman:get /{name}
+//netman:use AuthGuard
+func (c *HelloController) Greet(ctx context.Context, in GreetIn) (GreetingOut, error) {
+	greeting, err := c.greet.Execute(ctx, in.toInput())
+	if err != nil {
+		return GreetingOut{}, problem(err)
+	}
+	return c.toOut(greeting), nil
+}
+```
+
+### Nombres de otro paquete
+
+La directiva puede nombrar un guard o middleware del mismo paquete, como
+`AuthGuard`, o de otro paquete que importe el controller. Para un nombre
+que solo aparece en la directiva, usa un import con `_` y el nombre de
+paquete en `//netman:use`. Respeta los
+[límites de imports](/netman/docs/guias/estructura/#imports-permitidos) de
+`api`. Para un middleware común a todas las rutas, configúralo desde
+[`cmd/server/config.go`](/netman/docs/guias/configuracion/#middlewares-globales).
+El código generado debe poder nombrar las funciones middleware exportadas
+desde el paquete de salida (NT205).
+
+## El orden
+
+De fuera hacia dentro, una petición pasa por:
+
+<Steps>
+
+1. **Lo de `netman.Handler`:** el request ID, la línea de log y el recover de
+   panics, y el límite del cuerpo.
+2. **Los middlewares globales**, los de `Config.Middlewares` en
+   [`NetmanConfig`](/netman/docs/guias/configuracion/#middlewares-globales), el
+   primero por fuera. Envuelven también los 404 y 405 del router.
+3. **El router**, que elige la ruta.
+4. **Los middlewares del controller**, en el orden de `//netman:use`.
+5. **Los middlewares de la ruta**, en el orden de `//netman:use`.
+6. **El scope de la petición** se abre. Dentro, los **guards**: primero los
+   del controller y después los de la ruta, en orden. El primero que
+   devuelve un error corta la petición.
+7. **`In`:** netman lee los parámetros y el cuerpo, y los valida.
+8. **El handler.** Después se cierra el scope y se responde.
+
+</Steps>
+
+Con el código de arriba, `GET /hello/Ada` pasa por `NoStoreMiddleware` y
+después por `AuthGuard`. Por eso el 401 del guard también lleva
+`Cache-Control: no-store`. Una ruta inexistente recibe el 404 del router,
+fuera del middleware del controller.
+
+<Aside>
+  Los guards siempre corren después de todos los middlewares, aunque en
+  `//netman:use` escribas el guard primero: `//netman:use AuthGuard Gzip`
+  pone `Gzip` por fuera de `AuthGuard`.
+</Aside>
+
+## Probar las cabeceras
+
+El [cliente de pruebas](/netman/docs/guias/pruebas/) devuelve `Out` o el problema,
+no las cabeceras. Para ver lo que ponen los middlewares, sirve el router con
+`httptest`:
+
+Añade la prueba en `cmd/server`, junto al router generado. Consulta
+[el ejemplo con `httptest`](/netman/docs/guias/pruebas/#cabeceras-netmanhandler-y-httptest).
+
+## Errores frecuentes
+
+Todos estos diagnósticos son errores: netman no escribe ningún archivo hasta
+que los arreglas. Los ejemplos se generaron con una copia de la app del tutorial, con el
+controller en `internal/tasks/api`.
+
+<Tabs>
+  <TabItem label="NT301">
+    Un nombre que no existe en `//netman:use`, aquí `AuthGaurd`:
+
+    ```
+    internal/tasks/api/tasks_controller.go:78:1: netman: //netman:use AuthGaurd: nothing named AuthGaurd in package api or in a package that this file imports (NT301)
+    ```
+  </TabItem>
+  <TabItem label="NT302">
+    Lo nombrado existe, pero no es un guard ni un middleware. Pasa si al tipo
+    le falta su regla en `newman.yaml`:
+
+    ```
+    internal/tasks/api/tasks_controller.go:78:1: netman: AuthGuard is not a module of newman (NT302)
+    	add a rule to newman.yaml, such as: structs: "*Guard", lifetime: auto (or "*Middleware")
+    ```
+
+    o si `Allow` tiene otra firma, aquí `Allow(r *http.Request) error`:
+
+    ```
+    internal/tasks/api/tasks_controller.go:78:1: netman: AuthGuard has no method Allow(ctx context.Context, r *http.Request) error, of a guard, nor Wrap(next http.Handler) http.Handler, of a middleware (NT302)
+    ```
+
+    También es NT302 un tipo con `Allow` y `Wrap` a la vez (es una cosa u
+    otra) y una función o variable que no es `func(http.Handler) http.Handler`.
+  </TabItem>
+  <TabItem label="NT303">
+    Un middleware que depende de algo por petición, aquí con un campo
+    `r *http.Request`:
+
+    ```
+    internal/tasks/api/tasks_controller.go:21:1: netman: middleware NoStoreMiddleware is scoped, but netman builds it once, with the router (NT303)
+    	a middleware is a singleton: read what each request brings from the *http.Request in the handler that Wrap returns, not from fields
+    	with lifetime auto, it is scoped when it depends on a scoped module or on a value of the request (context.Context or *http.Request); newman -inspect shows why
+    ```
+  </TabItem>
+  <TabItem label="NT205">
+    Una función middleware sin exportar, aquí `allowAnyOrigin`:
+
+    ```
+    internal/tasks/api/tasks_controller.go:40:1: netman: the generated code cannot name allowAnyOrigin, which is not exported (NT205)
+    ```
+
+    Sale una vez por cada ruta que la nombra: aquí también en la línea 53.
+  </TabItem>
+</Tabs>
+
+<Quiz
+  question="`GET /hello/Ada` usa `NoStoreMiddleware` (en el controller) y `AuthGuard`. Llega sin token. ¿Qué recibe el cliente?"
+  options={[
+    'Un 200 con `Cache-Control: no-store`',
+    'Un 401 con `Cache-Control: no-store`',
+    'Un 401 sin `Cache-Control`, porque el guard cortó la petición',
+    'Un 400, porque netman lee el cuerpo antes que nada',
+  ]}
+  answer={1}
+  explanation="Los middlewares van por fuera de los guards, y el guard corre **antes** de leer y validar `In`: el guard responde **401**, y el middleware del controller ya había puesto su cabecera."
+/>
+
+## Ver también
+
+- Tutorial: [paso 8, Guards](/netman/docs/tutorial/08-guards/) y
+  [paso 9, Middlewares](/netman/docs/tutorial/09-middlewares/).
+- [Servidor y NetmanConfig](/netman/docs/guias/configuracion/): los middlewares
+  globales.
+- [Módulos e inyección](/netman/docs/guias/modulos/): reglas de `newman.yaml`, singletons y scoped.
+- [Directivas](/netman/docs/directivas/): todas las directivas `//netman:`.
+- [Runtime](/netman/docs/referencia/runtime/#guard): `netman.Guard`,
+  `netman.Wrapper`, `netman.Middleware` y `netman.WriteError`.
+- Diagnósticos: [NT301](/netman/docs/reglas/diagnosticos/#nt301),
+  [NT302](/netman/docs/reglas/diagnosticos/#nt302),
+  [NT303](/netman/docs/reglas/diagnosticos/#nt303) y
+  [NT205](/netman/docs/reglas/diagnosticos/#nt205).

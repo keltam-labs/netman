@@ -5,7 +5,8 @@
 //   netman -explain all      la tabla de códigos y títulos;
 //   netman -explain NT201    la severidad de cada uno ("NT201 (error): …").
 //
-// Compila cmd/netman una vez desde la raíz del repositorio y comprueba que el
+// Lee las correcciones del registro de Go, compila cmd/netman una vez desde
+// la raíz del repositorio y comprueba que el
 // resultado coincide con la tabla del README (entre <!-- diagnostics:begin -->
 // y <!-- diagnostics:end -->) y con su lista de avisos. Si no coincide,
 // termina con 1 y no escribe nada.
@@ -66,13 +67,24 @@ const groups = [
 	['NT9', 'Interno'],
 ];
 
+const corrections = (() => {
+	try {
+		return JSON.parse(execFileSync('go', ['run', './site/tools/diagnostic-corrections'], {
+			cwd: repo, env, encoding: 'utf8',
+		}));
+	} catch {
+		fail('no se pudieron leer las correcciones del registro de Go');
+	}
+})();
+
 const codes = table.map(({ code, title }) => {
 	const line = run('-explain', code).split('\n')[0];
 	const m = line.match(/^(NT\d{3}) \((error|warning|retired)\): (.*)$/);
 	if (!m || m[1] !== code) fail(`salida inesperada de netman -explain ${code}: ${line}`);
 	if (m[3] !== title) fail(`${code}: el título de -explain ${code} no es el de -explain all`);
 	const group = groups.find(([p]) => code.startsWith(p))?.[1] ?? 'Otros';
-	return { code, severity: m[2], title, group };
+	if (!corrections[code]) fail(`${code}: falta la corrección en el registro`);
+	return { code, severity: m[2], title, group, correction: corrections[code] };
 });
 
 // Comprobación contra el README.
@@ -94,13 +106,11 @@ if (JSON.stringify(readmeWarnings) !== JSON.stringify(warnings)) {
 	fail(`los avisos del README (${readmeWarnings.join(', ')}) no son los de netman (${warnings.join(', ')})`);
 }
 
-const version = (() => {
-	try {
-		return execFileSync('git', ['describe', '--tags', '--abbrev=0'], { cwd: repo, encoding: 'utf8' }).trim();
-	} catch {
-		return undefined;
-	}
-})();
+// El módulo de instalación fija la versión que publica esta guía. El último
+// tag alcanzable puede ser de otra línea de versiones.
+const tutorialMod = readFileSync(join(site, 'tutorial/01-instalacion/go.mod'), 'utf8');
+const version = tutorialMod.match(/^\s*(?:require )?github\.com\/gucodero\/netman\s+(v[^\s]+)/m)?.[1];
+if (!version) fail('falta la versión de netman en el módulo del paso de instalación');
 
 const data = {
 	$comment: 'Generado por site/tools/diagnostics.mjs (npm run diagnostics): no editar a mano.',

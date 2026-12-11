@@ -1167,7 +1167,7 @@ versión `1.0.0`, con el documento servido en `/openapi.json`.
 
 ```
 NT201 (error): Campo de In sin origen, con varios o mal escrito
-https://gucodero.github.io/netman/referencia/diagnosticos/#todos-los-códigos
+https://gucodero.github.io/netman/docs/reglas/diagnosticos/#todos-los-códigos
 ```
 
 **Peticiones grabadas:**

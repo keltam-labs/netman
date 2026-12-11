@@ -57,6 +57,14 @@ const uid = `quiz-${Math.random().toString(36).slice(2, 8)}`;
 	{explanation && <template data-explanation set:html={inline(explanation)} />}
 </form>
 
+<noscript>
+	<details>
+		<summary>Ver la respuesta</summary>
+		<p set:html={inline(options[answer])} />
+		{explanation && <p set:html={inline(explanation)} />}
+	</details>
+</noscript>
+
 <script>
 	document.querySelectorAll<HTMLFormElement>('[data-nm-quiz]').forEach((form) => {
 		const answer = Number(form.dataset.answer);

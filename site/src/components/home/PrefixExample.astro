@@ -1,0 +1,7 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import output from '../../data/quickstart/prefix.txt?raw';
+---
+
+<Code lang="go" code="//netman:prefix hello" />
+<Code lang="text" code={output.trimEnd()} title="Salida del CLI · netman ./..." />

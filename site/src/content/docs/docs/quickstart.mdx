@@ -1,0 +1,105 @@
+---
+title: Inicio rápido
+description: Inicializa una API Go, conecta el MCP, crea una feature y comprueba un diagnóstico de netman.
+---
+
+import PrefixExample from '../../../components/home/PrefixExample.astro';
+
+## Objetivo en cinco minutos
+
+Con los prerrequisitos listos, inicializa un proyecto, conecta el MCP de desarrollo, crea una feature y corrige un diagnóstico. Al final, regenera el código, comprueba que los archivos generados estén al día y ejecuta las pruebas de Go.
+
+## 1. Inicializa el proyecto
+
+Necesitas Go 1.26 o superior, `go` en el PATH, conexión a internet y acceso de lectura al repositorio privado. Sigue la [preparación de Git y Go del tutorial](/netman/docs/tutorial/01-instalacion/#antes-de-empezar) y ejecuta este bloque desde el directorio donde quieres crear `app`.
+
+```sh
+mkdir app && cd app &&
+  go run github.com/gucodero/netman/cmd/netman@v0.1.0 init example.com/app
+```
+
+Abre `app` en tu cliente. El ejemplo inicial tiene una API de saludo y una prueba que la llama en memoria. Si el cliente inicia el servidor MCP con otro entorno, asegúrate de que tenga también el acceso de Git y la configuración de `GOPRIVATE` necesarios para resolver la herramienta Go.
+
+## 2. Conecta el MCP de desarrollo
+
+El servidor usa stdio. Sustituye `/ruta/absoluta/a/app` por la ruta real al módulo Go.
+
+### Claude Code
+
+Desde el proyecto, registra el servidor local y comprueba su estado con `/mcp`. [Configuración de Claude Code](https://code.claude.com/docs/en/mcp)
+
+```sh
+claude mcp add --transport stdio --scope local netman-dev -- go -C "/ruta/absoluta/a/app" tool netman mcp dev
+```
+
+### Cursor
+
+Añade esta entrada a `.cursor/mcp.json` en el proyecto y activa el servidor en la configuración MCP. [Configuración de Cursor](https://cursor.com/guides/coding-agent-mcp#how-to-add-an-mcp-server-in-cursor)
+
+```json
+{
+  "mcpServers": {
+    "netman-dev": {
+      "command": "go",
+      "args": ["-C", "/ruta/absoluta/a/app", "tool", "netman", "mcp", "dev"]
+    }
+  }
+}
+```
+
+### VS Code con Copilot
+
+Añade la entrada a `.mcp.json` en la raíz del proyecto y selecciona Copilot como destino de sesión. Si el archivo aún no aparece en el cliente, usa `MCP: Add Server` con la configuración de raíz del workspace habilitada. [Configuración de VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
+
+```json
+{
+  "mcpServers": {
+    "netman-dev": {
+      "type": "stdio",
+      "command": "go",
+      "args": ["-C", "/ruta/absoluta/a/app", "tool", "netman", "mcp", "dev"]
+    }
+  }
+}
+```
+
+Pídele al agente: «Configura `netman-dev` con el formato de este cliente y la ruta absoluta al directorio de `go.mod`. Conserva las demás entradas. Tras conectar, llama a `check` y dime si el resultado indica `ok: true`».
+
+## 3. Genera la feature `orders`
+
+```sh
+go tool netman new feature orders
+```
+
+Desde el MCP puedes pedir el mismo plan con `new` y los argumentos `{"kind":"feature","feature":"orders"}`. Para aplicarlo, repite la llamada con `apply: true` y la `revision` devuelta por el plan.
+
+El comando crea cinco paquetes, cada uno con un `doc.go`:
+
+```text
+internal/orders/
+├── api/
+├── data/
+│   └── datasource/
+├── domain/
+└── usecase/
+```
+
+## 4. Provoca un diagnóstico y corrígelo
+
+En `internal/hello/api/hello_controller.go`, cambia el prefijo de `HelloController` de `/hello` a `hello` y ejecuta `go tool netman ./...`.
+
+<PrefixExample />
+
+Restituye `//netman:prefix /hello` y ejecuta estos comandos en orden.
+
+1. `go generate ./...` regenera los archivos del módulo.
+2. `go tool netman -check ./...` comprueba si faltan o sobran archivos generados o si están desactualizados.
+3. `go test ./...` ejecuta las pruebas de los paquetes del módulo.
+
+```sh
+go generate ./... &&
+  go tool netman -check ./... &&
+  go test ./...
+```
+
+Sigue con [Conceptos](/netman/docs/conceptos/) y la [referencia de directivas](/netman/docs/directivas/).

@@ -455,3 +455,18 @@ nav.sidebar a[data-nm-done] > span:first-child::after {
 .nm-ui[hidden] {
 	display: none !important;
 }
+
+.nm-agent-flow {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+	gap: 1rem;
+	padding: 0;
+	list-style-position: inside;
+}
+
+.nm-agent-flow > li {
+	margin: 0;
+	padding: 1rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.75rem;
+}

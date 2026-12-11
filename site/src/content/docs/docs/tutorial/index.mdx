@@ -1,0 +1,167 @@
+---
+title: 'Qué vas a construir'
+description: 'Una API REST de tareas que crece paso a paso, de netman init a producción, con el código completo de cada paso y las respuestas reales de la app.'
+sidebar:
+  label: 'Qué vas a construir'
+---
+
+import { Aside, FileTree, LinkCard, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+import StepProgress from '../../../../components/StepProgress.astro';
+import RequestPlayground from '../../../../components/RequestPlayground.astro';
+import Terminal from '../../../../components/Terminal.astro';
+
+En este tutorial construyes una **API de tareas** con netman. La empiezas con
+`netman init` y, en trece pasos, le agregas lo que tiene una API de verdad:
+validación, errores claros, capas inyectadas, autorización, pruebas,
+OpenAPI y un binario listo para producción. Cada paso introduce una pieza de
+netman y deja la app funcionando.
+
+## La API
+
+Al terminar, la app atiende estas rutas:
+
+| Ruta | Qué hace | Desde |
+|---|---|---|
+| `GET /tasks` | lista las tareas pendientes; con `?done=true`, las completadas. `?tag=` filtra por etiquetas y la cabecera `X-Limit` dice cuántas devolver | [paso 2](/netman/docs/tutorial/02-controller/) (los filtros, desde el [paso 3](/netman/docs/tutorial/03-parametros/)) |
+| `GET /tasks/{id}` | devuelve una tarea | [paso 3](/netman/docs/tutorial/03-parametros/) |
+| `POST /tasks` | crea una tarea y responde 201 | [paso 4](/netman/docs/tutorial/04-cuerpo/) |
+| `PATCH /tasks/{id}` | cambia solo los campos que mandas | [paso 4](/netman/docs/tutorial/04-cuerpo/) |
+| `DELETE /tasks/{id}` | borra una tarea completada y responde 204 | [paso 4](/netman/docs/tutorial/04-cuerpo/) (solo las completadas, desde el [paso 6](/netman/docs/tutorial/06-errores/)) |
+| `GET /openapi.json` | la descripción de la API en OpenAPI 3.1 | [paso 12](/netman/docs/tutorial/12-openapi/) |
+| `GET /healthz` | responde `{"status":"ok"}`, para un balanceador | [paso 13](/netman/docs/tutorial/13-produccion/) |
+
+Las rutas que escriben (`POST`, `PATCH` y `DELETE`) pasan por un guard que
+pide un token en la cabecera `Authorization`. La app usa dos tokens fijos de
+demo: `Bearer ana-token`, de un editor, que puede escribir, y
+`Bearer luis-token`, de un lector, que recibe un 403.
+
+Cada tarea tiene un `id`, un `title`, si está hecha (`done`), una
+`priority` (`low`, `normal` o `high`) y sus `tags`. La app arranca con tres
+tareas de ejemplo, en memoria.
+
+## Del primer paso al último
+
+Así responde la app que deja `netman init`, y así la que tienes al terminar.
+Elige una petición y pulsa «Enviar»: las respuestas son reales, grabadas de
+la app de cada paso.
+
+<Tabs>
+  <TabItem label="Paso 1: netman init">
+    <RequestPlayground step="01-instalacion" ids={['saludo', 'nadie']} title="La app del paso 1" />
+  </TabItem>
+  <TabItem label="Paso 13: la API de tareas">
+    <RequestPlayground step="13-produccion" ids={['salud', 'listar', 'crear']} title="La app del paso 13" />
+  </TabItem>
+</Tabs>
+
+Y estos son los archivos del proyecto terminado. Los marcados como
+generados los escribe netman cuando corres `go generate ./...` (o
+`netman dev`), y no se editan a mano. Los demás los escribes tú, salvo
+`AGENTS.md`, que deja `netman init`, y `go.mod` y `go.sum`, que mantiene Go.
+En `cmd/server/main.go`, `main` llama a `netman.Run()`, que corre lo
+que registra `netman_gen.go`.
+
+<FileTree>
+- cmd/
+  - server/
+    - main.go entrada y descripción de la API
+    - config.go configuración del servidor
+    - main_test.go pruebas con el cliente generado
+    - newman_gen.go contenedor de newman
+    - netman_gen.go registro y router
+    - netman_gen_test.go cliente generado
+    - netman_scope_gen.go scope por petición
+    - openapi.json descripción generada
+- internal/
+  - tasks/
+    - api/ controller, DTOs, mapper, problemas, guard y middleware
+    - domain/ entidad, errores y contrato del repositorio
+    - usecase/ operaciones de escritura
+    - data/
+      - task_repository.go implementación del repositorio
+      - datasource/ fuente local y sus conversiones
+  - health/
+    - api/ controller y DTO del chequeo de salud
+- newman.yaml reglas de los módulos
+- AGENTS.md instrucciones para agentes
+- go.mod
+- go.sum
+- .github/
+  - workflows/
+    - ci.yml verificación de generados y pruebas
+</FileTree>
+
+## Lo que vas a aprender
+
+| Pasos | Qué aprendes |
+|---|---|
+| [1](/netman/docs/tutorial/01-instalacion/) | `netman init`, lo que escribe, `netman.Run()`, `go generate` y `netman dev` |
+| [2](/netman/docs/tutorial/02-controller/) a [4](/netman/docs/tutorial/04-cuerpo/) | **controllers** con su ruta en directivas (`//netman:get`, `//netman:post`…), **parámetros** de path, query, cabeceras y cookies en un struct `In`, y el **cuerpo JSON** estricto |
+| [5](/netman/docs/tutorial/05-validacion/) y [6](/netman/docs/tutorial/06-errores/) | **validación** con tags `validate` (un 422 con un error por campo) y **errores** en RFC 9457 (`application/problem+json`) |
+| [7](/netman/docs/tutorial/07-servicios/) | dominio, casos de uso y repositorio conectados por newman |
+| [8](/netman/docs/tutorial/08-guards/) a [10](/netman/docs/tutorial/10-configuracion/) | **guards**, **middlewares**, `//netman:prefix` y la configuración del servidor con `NetmanConfig` |
+| [11](/netman/docs/tutorial/11-pruebas/) y [12](/netman/docs/tutorial/12-openapi/) | **pruebas** con el cliente tipado que genera netman, y **OpenAPI** desde tus tipos y comentarios |
+| [13](/netman/docs/tutorial/13-produccion/) | el paso **a producción**: `go build`, `PORT`, `-check` en CI y cómo actualizar netman |
+| [14](/netman/docs/tutorial/14-mcp-propio/) | **MCP propio**: una herramienta que se ejecuta con la API apagada |
+
+## Requisitos
+
+- **Go 1.26 o superior.** Comprueba tu versión con `go version`.
+- **macOS o Linux para `netman dev`**, el servidor con recarga. Pasar el
+  socket a cada proceso nuevo solo funciona ahí: en Windows, `netman dev`
+  termina de inmediato con un error que lo dice. Dentro de WSL es Linux, y
+  funciona. Sin WSL, sigue el tutorial corriendo `go generate ./...` y
+  `go run ./cmd/server` después de cada cambio, como dice el propio error.
+- **Conexión a internet** para `netman init`, que agrega netman, newman y
+  tagman a tu `go.mod`.
+- **curl**, o cualquier cliente HTTP, para probar las rutas.
+- **Saber Go:** structs, métodos, interfaces, `context.Context` y
+  `net/http`. No hace falta conocer NestJS ni Angular, aunque si los conoces
+  verás las mismas ideas.
+
+<Terminal commands={['go version']} />
+
+## Cómo usar esta guía
+
+<Steps>
+
+1. **Sigue los pasos en orden.** Cada uno parte del código del anterior. Al
+   principio de cada paso tienes los archivos del proyecto, con los nuevos y
+   los que cambian marcados.
+
+2. **Escribe el código tú.** Los bloques marcan lo que se añade y lo que se
+   quita respecto del paso anterior. Ejecuta los comandos desde la raíz
+   del módulo, salvo donde se indique otro directorio. En las salidas
+   de `go generate`, los nombres sin directorio corresponden a `cmd/server`
+   y las rutas absolutas se abrevian con `./`.
+
+3. **Prueba cada ruta.** Los recuadros «Pruébalo» muestran respuestas reales,
+   grabadas de la app de cada paso. Para probar en vivo, arranca tu app con
+   `go run github.com/gucodero/netman/cmd/netman dev` (el
+   [paso 1](/netman/docs/tutorial/01-instalacion/) lo explica) y copia el `curl`
+   equivalente que trae cada petición.
+
+4. **Marca tu progreso.** Al terminar un paso, márcalo como completado: tu
+   progreso se guarda en este navegador, y el menú lateral marca con un check
+   los pasos completados.
+
+</Steps>
+
+<Aside type="tip" title="¿Prefieres la referencia?">
+  Si ya conoces netman y buscas un detalle, las
+  [guías](/netman/docs/guias/conceptos/) explican cada pieza a fondo y la
+  [referencia](/netman/docs/cli/) tiene la CLI, el runtime y los
+  [diagnósticos](/netman/docs/reglas/diagnosticos/).
+</Aside>
+
+## Tu progreso
+
+<StepProgress />
+
+## Empieza
+
+<LinkCard
+  title="1. Instalación y primer proyecto"
+  description="netman init, la estructura que genera, go generate y netman dev."
+  href="/netman/docs/tutorial/01-instalacion/"
+/>

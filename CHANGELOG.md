@@ -10,6 +10,10 @@ de compatibilidad y los pasos para actualizar están en
 
 ### Cambiado
 
+- La guía pública tiene una portada para desarrollo con agentes, un inicio
+  rápido y documentación bajo `/docs/`, con redirecciones y versiones Markdown.
+  Los diagnósticos y los mensajes de soporte enlazan a las rutas nuevas.
+
 - NT009 describe por su contenido el formato OpenAPI sin marca que netman reconoce.
 
 ## [0.1.0] - {{FECHA}}

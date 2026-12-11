@@ -16,9 +16,6 @@ const alt = image?.alt ?? '';
 
 <div class="nm-hero">
 	<div class="nm-hero-copy">
-		<p class="nm-hero-badge">
-			<span class="nm-hero-pulse" aria-hidden="true"></span> Go 1.26+
-		</p>
 		<h1 id="_top" data-page-title set:html={title} />
 		{tagline && <p class="nm-hero-tagline" set:html={tagline} />}
 		{
@@ -64,37 +61,6 @@ const alt = image?.alt ?? '';
 		flex-direction: column;
 		gap: 1.25rem;
 		align-items: flex-start;
-	}
-	.nm-hero-badge {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin: 0;
-		padding: 0.3rem 0.8rem;
-		border-radius: 999px;
-		font-size: var(--sl-text-xs);
-		font-weight: 600;
-		color: var(--sl-color-gray-2);
-		border: 1px solid transparent;
-		background:
-			linear-gradient(var(--nm-surface), var(--nm-surface)) padding-box,
-			var(--nm-gradient-border) border-box;
-	}
-	.nm-hero-pulse {
-		inline-size: 0.5rem;
-		block-size: 0.5rem;
-		border-radius: 50%;
-		background: var(--nm-ok);
-		box-shadow: 0 0 0 0 color-mix(in srgb, var(--nm-ok) 60%, transparent);
-		animation: nm-pulse 2.4s ease-out infinite;
-	}
-	@keyframes nm-pulse {
-		70% {
-			box-shadow: 0 0 0 8px transparent;
-		}
-		100% {
-			box-shadow: 0 0 0 0 transparent;
-		}
 	}
 	h1 {
 		margin: 0;

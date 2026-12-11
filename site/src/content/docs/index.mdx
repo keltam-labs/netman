@@ -1,122 +1,63 @@
 ---
-title: 'APIs REST en Go, generadas al compilar'
-description: Framework para APIs REST en Go inspirado en NestJS y Angular, con la inyección de dependencias de newman y la validación de tagman. Actualiza tu API con go generate.
+title: APIs REST en Go con reglas verificables, para agentes
+description: Genera APIs REST en Go con directivas, diagnósticos deterministas y un MCP de desarrollo.
 template: splash
-pagefind: false
 editUrl: false
 hero:
-  title: 'APIs REST en Go, <span class="nm-gradient-text">generadas al compilar</span>'
-  tagline: 'Framework para APIs REST en Go inspirado en NestJS y Angular: controllers, services, repositories, guards y middlewares, con la inyección de dependencias de <a href="https://github.com/gucodero/newman">newman</a> y la validación de <a href="https://github.com/gucodero/tagman">tagman</a>. <strong>Actualiza tu API con go generate.</strong>'
+  title: 'APIs REST en Go con reglas verificables, <span class="nm-gradient-text">para agentes</span>'
+  tagline: 'Declara rutas con directivas y genera el código repetitivo. Comprueba nombres, estructura y contratos con diagnósticos deterministas. Crea features y piezas desde el CLI o el MCP de desarrollo.'
   image:
     file: ../../assets/gopher.svg
-    alt: 'El gopher de netman: un cartero con bolso y un sobre 200'
+    alt: 'El gopher de netman lleva un sobre con el estado HTTP 200'
   actions:
-    - text: Empezar el tutorial
-      link: /netman/tutorial/
+    - text: Inicio rápido
+      link: /netman/docs/quickstart/
       icon: right-arrow
       variant: primary
-    - text: Leer la documentación
-      link: /netman/guias/conceptos/
+    - text: Conectar el MCP
+      link: /netman/docs/quickstart/#2-conecta-el-mcp-de-desarrollo
       variant: secondary
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
-import Section from '../../components/home/Section.astro';
-import QuickStart from '../../components/home/QuickStart.astro';
-import Features from '../../components/home/Features.astro';
-import Ecosystem from '../../components/home/Ecosystem.astro';
-import Cta from '../../components/home/Cta.astro';
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import PrefixExample from '../../components/home/PrefixExample.astro';
 
-<Section eyebrow="Empezar" title="Una API en tres comandos">
-  Con Go 1.26 o superior. `netman dev` funciona en macOS y Linux (en Windows, dentro de WSL).
-</Section>
+## Una regla que se puede ejecutar
 
-<QuickStart />
+Una instrucción en `AGENTS.md` o en un prompt depende de que el agente la recuerde al editar. Netman comprueba el código al generar. Un prefijo de controller debe empezar con `/`. Si falta, la generación falla y el CLI indica la ubicación y la corrección.
 
-Consulta [Estructura](/netman/guias/estructura/) para ubicar cada pieza en
-la aplicación que escribe `init`.
+<PrefixExample />
 
-<Section eyebrow="Cómo se ve" title="Structs, directivas y tags">
-  Un controller es un struct; cada handler, un método con su ruta en una directiva. De dónde viene cada dato y cómo se valida va en tags, y `main` solo llama a `netman.Run()`.
-</Section>
+## Qué aporta netman
 
-<Tabs>
-  <TabItem label="Controller">
+<CardGrid>
+  <Card title="Directivas y generación">
+    Declara rutas sobre métodos Go. Netman genera el cableado HTTP, OpenAPI y un cliente tipado para pruebas en memoria. [Directivas](/netman/docs/directivas/)
+  </Card>
+  <Card title="Validación determinista">
+    Los errores de contrato detienen la generación y los avisos señalan reglas de arquitectura. Usa los códigos NT para buscar la causa y corregirla. [Reglas y diagnósticos](/netman/docs/reglas/diagnosticos/)
+  </Card>
+  <Card title="CLI y MCP de desarrollo">
+    Inicializa con `netman init`, crea piezas con `netman new` y consulta rutas, planes y diagnósticos con herramientas tipadas por stdio. [MCP de desarrollo](/netman/docs/mcp/desarrollo/)
+  </Card>
+</CardGrid>
 
-```go title="internal/hello/api/hello_controller.go"
-package api
+## De la instrucción a la validación
 
-import (
-	"context"
+<ol class="nm-agent-flow">
+  <li><strong>El humano pide un cambio</strong><br />«Crea la feature orders».</li>
+  <li><strong>El agente invoca el MCP o el CLI</strong><br />Usa la herramienta `new` o `netman new`.</li>
+  <li><strong>Se genera la estructura</strong><br />Los paquetes de la feature quedan listos para implementar.</li>
+  <li><strong>Netman y Go validan</strong><br />El agente ejecuta `go generate ./...` y `go test ./...`.</li>
+</ol>
 
-	"example.com/app/internal/hello/usecase"
-)
+## Instala netman
 
-// HelloController greets.
-//
-//netman:prefix /hello
-type HelloController struct {
-	greet *usecase.GreetUseCase
-}
+Con Go 1.26 o superior y acceso de lectura al módulo privado:
 
-// Greet returns a greeting for name.
-//
-//netman:get /{name}
-func (c *HelloController) Greet(ctx context.Context, in GreetIn) (GreetingOut, error) {
-	greeting, err := c.greet.Execute(ctx, in.toInput())
-	if err != nil {
-		return GreetingOut{}, problem(err)
-	}
-	return c.toOut(greeting), nil
-}
+```sh
+export GOPRIVATE="${GOPRIVATE:+$GOPRIVATE,}github.com/gucodero/netman"
+go install github.com/gucodero/netman/cmd/netman@v0.1.0
 ```
 
-  </TabItem>
-  <TabItem label="Servidor">
-
-```go title="cmd/server/main.go"
-// Command server is an HTTP API built with netman.
-//
-//go:generate go run github.com/gucodero/netman/cmd/netman ../../...
-package main
-
-import "github.com/gucodero/netman"
-
-func main() { netman.Run() }
-```
-
-  </TabItem>
-
-  <TabItem label="Errores">
-
-```json title="404 · application/problem+json"
-{"type":"about:blank","title":"Not Found","status":404,"detail":"user 7 does not exist"}
-```
-
-```json title="422 · validación"
-{"type":"about:blank","title":"Unprocessable Entity","status":422,
- "detail":"the request has invalid values",
- "errors":[{"in":"path","name":"id","rule":"min","params":["1"],"detail":"must be at least 1"},
-           {"in":"body","pointer":"#/items/2/sku","rule":"required","detail":"is required"}]}
-```
-
-  </TabItem>
-</Tabs>
-
-<Section eyebrow="Generación" title="Actualiza la API con go generate">
-  Ejecuta `go generate ./...` tras cambiar tus rutas, tipos o configuración. Guarda los archivos generados junto con tu código y compruébalos en CI con `netman -check ./...`.
-</Section>
-
-<Section eyebrow="Decisiones" title="Pocas piezas, una forma de usarlas">
-  Lo que netman decide por ti, para que el código de cada API se parezca al de las demás.
-</Section>
-
-<Features />
-
-<Section eyebrow="Ecosistema" title="Validación e inyección de dependencias">
-  Usa las reglas de validación de tagman y configura los módulos de tu aplicación con newman.
-</Section>
-
-<Ecosystem />
-
-<Cta />
+[Inicio rápido](/netman/docs/quickstart/) · [Licencia y soporte](/netman/docs/referencia/licencia/) · [Ver como Markdown](/netman/index.md)

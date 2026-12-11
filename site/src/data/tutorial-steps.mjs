@@ -1,6 +1,6 @@
 // Los pasos del tutorial, en orden. Es la única lista: la leen astro.config.mjs
 // (para el sidebar) y los componentes (StepProgress, NextStep, TutorialDiff).
-// El slug es el nombre de la página en src/content/docs/tutorial/ y del
+// El slug es el nombre de la página en src/content/docs/docs/tutorial/ y del
 // directorio con el código del paso en site/tutorial/.
 
 /** @typedef {{ slug: string, title: string, short: string, summary: string }} TutorialStep */

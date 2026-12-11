@@ -5,7 +5,7 @@
  * Los códigos de diagnóstico de netman (NTxxx) con un buscador (por código o
  * texto) y filtros por severidad (error o aviso) y por etapa. Cada código
  * tiene su ancla (#nt201), a la que se puede enlazar desde otras páginas:
- * /netman/referencia/diagnosticos/#nt201.
+ * /netman/docs/reglas/diagnosticos/#nt201.
  *
  * Los datos son src/data/diagnostics.json, que genera `npm run diagnostics`
  * desde `netman -explain`.
@@ -100,7 +100,7 @@ function title(t: string) {
 					data-code={c.code}
 					data-severity={c.severity}
 					data-group={c.group}
-					data-text={`${c.code} ${c.title} ${c.group}`.toLowerCase()}
+					data-text={`${c.code} ${c.title} ${c.group} ${c.correction}`.toLowerCase()}
 				>
 					<a class="nd-code nm-plain-link" href={`#${c.code.toLowerCase()}`}>
 						{c.code}
@@ -108,7 +108,10 @@ function title(t: string) {
 					<span class:list={['nd-sev', `nd-${c.severity}`]}>
 						{severityLabels[c.severity as keyof typeof severityLabels]}
 					</span>
-					<span class="nd-title" set:html={title(c.title)} />
+					<span class="nd-title">
+						<span set:html={title(c.title)} />
+						<span class="nd-correction" set:html={title(c.correction)} />
+					</span>
 					<span class="nd-group-label">{c.group}</span>
 				</li>
 			))
@@ -311,6 +314,12 @@ function title(t: string) {
 		color: var(--nm-warn);
 		background: var(--nm-warn-bg);
 	}
+	.nd-correction {
+		display: block;
+		margin-top: 0.25rem;
+		color: var(--sl-color-gray-2);
+	}
+
 	.nd-title {
 		grid-area: title;
 		color: var(--sl-color-gray-1);

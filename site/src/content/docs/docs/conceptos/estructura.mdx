@@ -1,0 +1,16 @@
+---
+title: Estructura por features y capas
+description: Sitúa cada pieza según su responsabilidad y la feature a la que pertenece.
+---
+
+Agrupa lo que cambia junto dentro de `internal/<feature>`. La entrada HTTP vive en `cmd/server` y llama a `netman.Run()`.
+
+| Paquete | Responsabilidad |
+|---|---|
+| `api` | Controllers, DTOs y conversión entre HTTP y la feature. |
+| `usecase` | Orquestación de operaciones. |
+| `domain` | Modelos y contratos, como interfaces de repositorio. |
+| `data` | Implementaciones de esos contratos. |
+| `data/datasource` | Acceso a una fuente local o remota y conversión de sus datos. |
+
+`netman new feature orders` escribe los cinco paquetes. Los comandos de pieza añaden código a la capa correspondiente. La [referencia de estructura](/netman/docs/guias/estructura/) detalla imports permitidos, nombres y ejemplos.

@@ -52,7 +52,7 @@ func TestPublicGuide(t *testing.T) {
 	const site = "../../site"
 	route, ok := strings.CutPrefix(DocURL, "https://gucodero.github.io/netman/")
 	slug, anchor, hasAnchor := strings.Cut(route, "/#")
-	if !ok || !hasAnchor || anchor != "todos-los-códigos" {
+	if !ok || slug != "docs/reglas/diagnosticos" || !hasAnchor || anchor != "todos-los-códigos" {
 		t.Fatalf("DocURL must point to #todos-los-códigos in the public guide: %s", DocURL)
 	}
 	page, err := os.ReadFile(filepath.Join(site, "src/content/docs", slug+".mdx"))
@@ -71,9 +71,10 @@ func TestPublicGuide(t *testing.T) {
 	}
 	var catalog struct {
 		Codes []struct {
-			Code     Code
-			Severity string
-			Title    string
+			Code       Code
+			Severity   string
+			Title      string
+			Correction string
 		}
 	}
 	if err := json.Unmarshal(data, &catalog); err != nil {
@@ -85,7 +86,7 @@ func TestPublicGuide(t *testing.T) {
 	}
 	for index, info := range want {
 		row := catalog.Codes[index]
-		if row.Code != info.Code || row.Severity != info.Severity.String() || row.Title != info.Title {
+		if row.Code != info.Code || row.Severity != info.Severity.String() || row.Title != info.Title || row.Correction != info.Correction {
 			t.Errorf("the public guide entry for %s is out of date: %+v; run npm run diagnostics in site", info.Code, row)
 		}
 	}

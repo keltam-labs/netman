@@ -12,7 +12,7 @@ import (
 )
 
 func TestMCPGuideExample(t *testing.T) {
-	guide, err := os.ReadFile(filepath.Join("..", "site", "src", "content", "docs", "mcp", "exponer-rutas.mdx"))
+	guide, err := os.ReadFile(filepath.Join("..", "site", "src", "content", "docs", "docs", "mcp", "exponer-rutas.mdx"))
 	if err != nil {
 		t.Fatal(err)
 	}

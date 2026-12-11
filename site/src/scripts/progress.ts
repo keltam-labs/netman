@@ -59,7 +59,7 @@ export function onProgressChange(fn: () => void) {
 	});
 }
 
-/** El slug del paso de una ruta como /netman/tutorial/05-validacion/, o null. */
+/** El slug del paso de una ruta como /netman/docs/tutorial/05-validacion/, o null. */
 export function stepFromPath(pathname: string): string | null {
 	const m = pathname.match(/\/tutorial\/(\d\d-[a-z0-9-]+)\/?$/);
 	return m && known.has(m[1]) ? m[1] : null;

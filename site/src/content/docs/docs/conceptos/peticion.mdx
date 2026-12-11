@@ -1,0 +1,11 @@
+---
+title: Flujo de una petición
+description: Sigue la entrada HTTP desde el router generado hasta el handler y la respuesta.
+---
+
+1. El router selecciona el método y el patrón de ruta declarados en el controller.
+2. Los middlewares envuelven el handler y los guards deciden si puede continuar.
+3. El binding generado completa `In` desde path, query, cabeceras, cookies o JSON. La validación comprueba los datos antes de llamar al método.
+4. El handler recibe `context.Context` e `In` y devuelve `(Out, error)`. El adaptador generado escribe la respuesta o traduce el error a Problem Details.
+
+Consulta [La petición](/netman/docs/guias/peticion/) para tipos compatibles, valores ausentes y cuerpos, y [Errores](/netman/docs/guias/errores/) para estados y respuestas.

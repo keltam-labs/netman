@@ -23,13 +23,13 @@ const i = tutorialSteps.findIndex((s) => s.slug === current);
 const next = i >= 0 ? tutorialSteps[i + 1] : tutorialSteps[0];
 const target = next
 	? {
-			href: `${base}/tutorial/${next.slug}/`,
+			href: `${base}/docs/tutorial/${next.slug}/`,
 			kicker: `Siguiente · paso ${tutorialSteps.indexOf(next) + 1}`,
 			title: next.title,
 			text: Astro.props.text ?? next.summary,
 		}
 	: {
-			href: `${base}/guias/conceptos/`,
+			href: `${base}/docs/conceptos/`,
 			kicker: 'Terminaste el tutorial',
 			title: 'Sigue con las guías',
 			text: Astro.props.text ?? 'Cada pieza de netman en detalle: conceptos, generador, módulos y más.',

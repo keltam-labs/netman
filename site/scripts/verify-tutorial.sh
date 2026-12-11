@@ -47,6 +47,11 @@ fail() {
 	exit 1
 }
 
+if [ "$#" -eq 0 ]; then
+	echo "==> inicio rápido"
+	bash "$here/verify-quickstart.sh"
+fi
+
 for step in "${steps[@]}"; do
 	echo "==> $step"
 	cd "$tutorial/$step"

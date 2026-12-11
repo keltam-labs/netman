@@ -1,0 +1,13 @@
+---
+title: Conceptos
+description: Cómo se organiza una aplicación netman y qué comprueba el generador.
+---
+
+Una aplicación netman declara rutas en métodos Go. Las directivas definen el contrato HTTP y los tags de los campos indican de dónde viene cada dato. `go generate ./...` actualiza el router, OpenAPI y el cliente de pruebas. Go compila los archivos generados junto con el código de la aplicación.
+
+- [Estructura por features y capas](/netman/docs/conceptos/estructura/). Decide dónde va cada pieza.
+- [Flujo de una petición](/netman/docs/conceptos/peticion/). Sigue el recorrido desde el router hasta la respuesta.
+- [Reglas ejecutables](/netman/docs/conceptos/reglas/). Identifica los requisitos y prohibiciones que comprueba netman.
+- [Tres usos de MCP](/netman/docs/conceptos/mcp/). Elige el servidor que corresponde al cliente y a la operación.
+
+La guía de [conceptos y decisiones](/netman/docs/guias/conceptos/) amplía el arranque, la inyección de dependencias y las convenciones de netman.

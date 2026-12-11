@@ -1,32 +1,40 @@
 ---
 /*
  * El título de la página de Starlight, con un antetítulo en los pasos del
- * tutorial ("Tutorial · Paso 5 de 13") y la descripción del frontmatter como
+ * tutorial ("Tutorial · Paso 5 de 14") y la descripción del frontmatter como
  * entradilla.
  */
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import { tutorialSteps } from '../../data/tutorial-steps.mjs';
 
 const { entry } = Astro.locals.starlightRoute;
-const match = entry.id.match(/^tutorial\/(\d\d-[a-z0-9-]+)$/);
+const match = entry.id.match(/^docs\/tutorial\/(\d\d-[a-z0-9-]+)$/);
 const index = match ? tutorialSteps.findIndex((s) => s.slug === match[1]) : -1;
-const section = entry.id.startsWith('guias/')
+const section = entry.id.startsWith('docs/guias/')
 	? 'Guía'
-	: entry.id.startsWith('referencia/')
+	: entry.id.startsWith('docs/referencia/')
 		? 'Referencia'
-		: entry.id === 'tutorial'
+		: entry.id === 'docs/tutorial'
 			? 'Tutorial'
 			: undefined;
 const eyebrow =
 	index >= 0 ? `Tutorial · Paso ${index + 1} de ${tutorialSteps.length}` : section;
 const description = entry.data.description;
+const markdownURL = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${entry.id}.md`;
 ---
 
 {eyebrow && <p class="nm-eyebrow">{eyebrow}</p>}
 <Default />
 {description && <p class="nm-lead">{description}</p>}
+{!entry.data.draft && <a class="nm-markdown-link" href={markdownURL}>Ver como Markdown</a>}
 
 <style>
+	.nm-markdown-link {
+		display: inline-block;
+		margin-top: 0.6rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-2);
+	}
 	.nm-eyebrow {
 		margin: 1rem 0 -0.5rem;
 		font-size: var(--sl-text-xs);
