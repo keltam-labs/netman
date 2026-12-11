@@ -17,7 +17,7 @@ netman es un framework para APIs REST en Go inspirado en NestJS y Angular:
 controllers, services, repositories, guards y middlewares, con la inyección de
 dependencias de [newman](https://github.com/gucodero/newman) por detrás y la
 validación de [tagman](https://github.com/gucodero/tagman). **Todo se genera al
-compilar**: sin reflection en runtime.
+compilar**: con archivos Go generados en tu proyecto.
 
 Escribes structs y métodos normales de Go. Las directivas `//netman:` y los
 tags de los campos dicen qué es cada cosa, y `go generate` escribe el router,
@@ -80,21 +80,19 @@ las interfaces y las conversiones entre capas.
   de las reglas `validate` (que tagman convierte en `Validate()`).
 - **Los constructores y el contenedor**: newman los genera en
   `newman_structs_gen.go` y `newman_gen.go`.
-- **La entrada de la app**: `netman_gen.go` registra la aplicación en un
-  `init`, y tu `main` es una línea, `func main() { netman.Run() }`.
+- **La entrada de la app**: `netman_gen.go` contiene la conexión de la aplicación con el servidor, y tu `main` es una línea, `func main() { netman.Run() }`.
 - **Lo que trae cada petición**: `NewmanScope`, que netman declara en
   `netman_scope_gen.go`. Con él, newman sabe que cada petición trae su
   `context.Context` y su `*http.Request`.
 - **El cliente de pruebas y `openapi.json`**.
 
-Cómo se arma todo eso está en
-[Cómo funciona el generador](/netman/guias/generador/).
+Consulta los comandos y archivos en
+[Generar la aplicación](/netman/guias/generador/).
 
 ## Cómo arranca
 
-`cmd/server/main.go` llama a `netman.Run()`, que corre lo que registró `netman_gen.go`:
-construye los singletons eager de newman, llama a tu `NetmanConfig`, arma el
-router con sus middlewares y sirve las rutas hasta SIGINT o SIGTERM. Al
+`cmd/server/main.go` llama a `netman.Run()`, que prepara los módulos de inicio, aplica tu `NetmanConfig` y sirve las
+rutas con sus middlewares hasta SIGINT o SIGTERM. Al
 terminar cierra los singletons y **sale del proceso**: con 0 tras un apagado
 ordenado y con 1 si algo falla, con el motivo en el log. Los detalles están
 en [Servidor y NetmanConfig](/netman/guias/configuracion/#el-arranque-netmanrun).
@@ -129,7 +127,7 @@ en [Servidor y NetmanConfig](/netman/guias/configuracion/#el-arranque-netmanrun)
 6. **El handler.** Recibe `ctx` e `In`, y devuelve `Out` o un error.
 
 7. **El cierre y la respuesta.** netman cierra el scope con el error del
-   handler (`End(err)`) **antes** de responder: una transacción del scope se
+   handler **antes** de responder: una transacción del scope se
    confirma o se deshace antes de que el cliente vea la respuesta. Después
    responde `Out` como JSON con el status de la ruta, o el error en
    `application/problem+json`.
@@ -228,10 +226,8 @@ tipado para pruebas, y `netman init` con un `AGENTS.md`. Ver
 ### Todo al compilar
 
 Las tres herramientas generan código Go normal, que se versiona en el repo.
-No hay reflection en runtime: una dependencia que falta, una ruta mal
-escrita o un campo sin origen son errores al generar, con su código, y no un
-fallo en la primera petición. Y lo que importa tu
-binario, el paquete `github.com/gucodero/netman`, solo depende de la librería
+Una dependencia que falta, una ruta mal escrita o un campo sin origen
+produce un diagnóstico al generar. El paquete `github.com/gucodero/netman` solo depende de la librería
 estándar y del runtime de tagman.
 
 <Quiz
@@ -251,6 +247,6 @@ estándar y del runtime de tagman.
 <CardGrid>
   <LinkCard title="Tutorial: tu primer controller" href="/netman/tutorial/02-controller/" description="Un controller con una ruta, paso a paso." />
   <LinkCard title="Tutorial: capas, repositorios y casos de uso" href="/netman/tutorial/07-servicios/" description="Controller, casos de uso y repositorios conectados por newman." />
-  <LinkCard title="Cómo funciona el generador" href="/netman/guias/generador/" description="tagman, newman y netman en memoria, una compilación y la escritura." />
+  <LinkCard title="Generar la aplicación" href="/netman/guias/generador/" description="Comandos, archivos generados y comprobaciones." />
   <LinkCard title="Módulos e inyección" href="/netman/guias/modulos/" description="newman.yaml, lifetime auto y el scope de cada petición." />
 </CardGrid>

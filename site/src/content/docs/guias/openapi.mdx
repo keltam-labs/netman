@@ -52,10 +52,10 @@ netman **solo reemplaza un `openapi.json` que generó él**:
 | El `openapi.json` que encuentra | Qué hace netman |
 |---|---|
 | tiene la marca | lo reemplaza |
-| no tiene la marca, pero lo escribió netman v0.3.0 o anterior | lo reemplaza, y le pone la marca |
+| no tiene la marca, pero coincide con el formato sin marca de netman | lo reemplaza, y le pone la marca |
 | cualquier otro | no genera nada y lo informa (**NT009**) |
 
-Un documento de v0.3.0 o anterior se reconoce por su contenido: en la raíz
+El formato sin marca se reconoce por su contenido: en la raíz
 tiene `openapi`, `info`, `paths` y `components`, y nada más; su `openapi` es
 `"3.1.0"`; y su `components.schemas.Problem` es el esquema de
 `netman.Problem`, que netman escribe igual en todos sus documentos. No hace

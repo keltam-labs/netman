@@ -39,7 +39,6 @@ Un archivo del paso, con el componente `Code` de Starlight.
 | `lang` | `string` | según la extensión | lenguaje de resaltado |
 | `lineNumbers` | `boolean` | `true` | números de línea |
 | `collapse` | `string \| string[]` | — | rangos plegados, p. ej. `"1-12"` |
-| `source` | `boolean` | `true` | enlace al archivo en GitHub debajo |
 
 ```mdx
 <TutorialCode step="05-validacion" file="internal/tasks/api/tasks_dto.go" mark="{14-23}" ins={['validate:']} />
@@ -199,23 +198,6 @@ prompt) y la salida opcional. Se ve oscuro en los dos modos.
 ```
 
 Usa salida real: la que imprime el comando en la app del paso.
-
-### `<Pipeline>`
-
-Diagrama animado de `go generate`: tus fuentes → tagman (`tagman_gen.go`,
-`Validate`) → newman (`newman_gen.go`, `newman_structs_gen.go`) → netman
-(`netman_gen.go`, `netman_gen_test.go`, `openapi.json`) → compila una vez →
-escribe. Cada etapa es una pestaña (flechas, Inicio y Fin); avanza sola
-mientras se ve, con botón de pausa, y no se mueve con
-`prefers-reduced-motion`. El `figcaption` es el texto alternativo.
-
-| Prop | Tipo | Por defecto | Qué hace |
-|---|---|---|---|
-| `autoplay` | `boolean` | `true` | recorrer las etapas solo |
-
-```mdx
-<Pipeline />
-```
 
 ### `<RequestAnatomy>`
 

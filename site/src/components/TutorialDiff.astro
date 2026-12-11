@@ -21,7 +21,6 @@
 import { Code } from '@astrojs/starlight/components';
 import { diffLines } from 'diff';
 import {
-	githubUrl,
 	langFor,
 	previousStep,
 	readFile,
@@ -117,7 +116,6 @@ const removed = del.length;
 		del={del.length ? del : undefined}
 		collapse={collapse.length ? collapse : undefined}
 	/>
-	<a class="nm-source nm-plain-link" href={githubUrl(step, file)}>site/tutorial/{step}/{file}</a>
 </figure>
 
 <style>
@@ -157,17 +155,5 @@ const removed = del.length;
 	}
 	.nm-diff-minus {
 		color: var(--nm-bad);
-	}
-	.nm-source {
-		display: inline-block;
-		margin-top: 0.4rem;
-		font-family: var(--__sl-font-mono);
-		font-size: var(--sl-text-2xs);
-		color: var(--nm-text-muted);
-		text-decoration: none;
-	}
-	.nm-source:hover {
-		color: var(--sl-color-text-accent);
-		text-decoration: underline;
 	}
 </style>

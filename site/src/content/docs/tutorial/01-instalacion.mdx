@@ -14,7 +14,6 @@ import NextStep from '../../../components/NextStep.astro';
 import Checkpoint from '../../../components/Checkpoint.astro';
 import Quiz from '../../../components/Quiz.astro';
 import Terminal from '../../../components/Terminal.astro';
-import Pipeline from '../../../components/Pipeline.astro';
 
 Al terminar este paso tienes una API en Go que responde en `localhost:8080`,
 y sabes para qué sirve cada archivo del proyecto.
@@ -28,8 +27,24 @@ y sabes para qué sirve cada archivo del proyecto.
 
 ## Antes de empezar
 
+Con la suscripción recibes acceso de lectura al repositorio privado
+`github.com/gucodero/netman`. Configura Go antes de descargar el módulo:
+
+```sh
+go env -w GOPRIVATE=github.com/gucodero/netman
+```
+
+Si también usas mcpman, usa `go env -w 'GOPRIVATE=github.com/gucodero/*'`.
+Si ya tienes otros patrones en `GOPRIVATE`, conserva esos valores y separa
+los patrones con comas. Configura la autenticación de Git para `github.com`
+con SSH (redirige las URL HTTPS de GitHub a SSH) o con un token con acceso
+de lectura en `~/.netrc`.
+
+Consulta [Licencia y soporte](/netman/referencia/licencia/) para conocer
+las condiciones de la suscripción.
+
 netman no se instala como un programa aparte: lo ejecutas con `go run`. La
-primera vez lo descargas con `@latest`; después, `netman init` lo declara
+primera vez lo descargas con `@v0.1.0`; después, `netman init` lo declara
 como **herramienta del módulo** (la línea `tool` de `go.mod`), y cada
 `go run github.com/gucodero/netman/cmd/netman` usa la versión que fija tu
 `go.mod`. Así el generador y el runtime van siempre en la misma versión.
@@ -60,9 +75,9 @@ Necesitas:
    La salida es esta:
 
    <Terminal
-     commands="go run github.com/gucodero/netman/cmd/netman@latest init example.com/tareas"
+     commands="go run github.com/gucodero/netman/cmd/netman@v0.1.0 init example.com/tareas"
      output={`netman: written go.mod of example.com/tareas
-netman: required github.com/gucodero/netman@v0.14.0 github.com/gucodero/newman@v0.10.0 github.com/gucodero/tagman@v0.3.0
+netman: required github.com/gucodero/netman@v0.1.0 github.com/gucodero/newman@v0.10.0 github.com/gucodero/tagman@v0.3.0
 netman: declared the tool github.com/gucodero/netman/cmd/netman
 netman: written .gitattributes
 netman: written AGENTS.md
@@ -133,7 +148,7 @@ requiere el proyecto con `go tool netman`.
 
 ### `cmd/mcp/`
 
-El comando MCP usa el router en memoria y su propio grafo de Newman.
+El comando MCP puede servir las rutas marcadas aunque la API esté apagada.
 `go generate ./...` genera ambos comandos y `netman dev` arranca la API
 con recarga. Sigue [MCP propio](/netman/mcp/propio/) para configurar los hooks
 y probar el saludo con un cliente MCP.
@@ -146,7 +161,7 @@ Dos líneas hacen todo el trabajo:
 
 - **Línea 3, `//go:generate`**: cuando corres `go generate ./...`, Go ejecuta
   el comando desde `cmd/server`. El patrón `../../...` abarca el módulo
-  entero. El comando corre tagman, newman y netman, en ese orden.
+  entero. El comando actualiza los archivos generados del proyecto.
 - **Línea 8, `netman.Run()`**: corre la app. `netman_gen.go` la registra en
   un `init`, y `netman.Run()` construye los singletons, sirve las rutas hasta
   recibir SIGINT o SIGTERM, cierra los singletons y **sale del proceso**: con
@@ -231,24 +246,10 @@ igual en todo el tutorial. Más en [Para agentes](/netman/referencia/agentes/).
 | `internal/hello/api/tagman_gen.go` | tagman | el método `Validate()` de `GreetIn`, desde sus tags `validate` |
 | `internal/hello/api/newman_structs_gen.go` | newman | `NewHelloController`, el constructor del módulo |
 | `newman_gen.go` | newman | el contenedor: crea los módulos y abre el scope de cada petición |
-| `netman_gen.go` | netman | el `init` que registra la app, el router y una función por ruta |
+| `netman_gen.go` | netman | las rutas de la API y el acceso al handler para pruebas |
 | `netman_gen_test.go` | netman | `netmanClient`, el cliente de las pruebas |
 | `netman_scope_gen.go` | netman | `NewmanScope`: lo que trae cada petición al scope de newman |
 | `openapi.json` | netman | la descripción de la API en OpenAPI 3.1 |
-
-Echa un vistazo a `cmd/server/netman_gen.go`, donde se registran la app y sus rutas.
-
-<TutorialCode step="01-instalacion" file="cmd/server/netman_gen.go" collapse={['1-13', '18-73']} mark={[16, 78, 84, 97, 109, 116]} />
-
-- **Línea 16**: el `init` registra la app con `netman.Register`: cómo
-  arrancarla (`newmanStart`), su configuración, su router y cómo cerrarla.
-  Es lo que corre `netman.Run()`.
-- **Línea 78**: la ruta se registra en un `http.ServeMux` de la librería
-  estándar, con el patrón de `//netman:get`.
-- **Línea 84**: cada petición abre su scope de newman.
-- **Línea 97**: lee `Name` del path; más abajo, `Shout` de la query.
-- **Línea 109**: llama a `Validate()`, el de tagman.
-- **Línea 116**: llama a tu handler.
 
 <Aside type="caution" title="No edites los generados">
   Para cambiar algo, cambia tu código y vuelve a generar. Los archivos
@@ -257,15 +258,8 @@ Echa un vistazo a `cmd/server/netman_gen.go`, donde se registran la app y sus ru
 
 ## Genera el código
 
-`go generate ./...` ejecuta las directivas de `cmd/server/main.go` y
-`cmd/mcp/main.go`. Para cada destino, netman encadena tres generadores en
-memoria:
-
-<Pipeline />
-
-netman verifica el resultado de cada destino y compara los archivos
-compartidos antes de escribir. Como `netman init` ya generó el código, en
-este punto los archivos están al día y la generación termina en silencio:
+`go generate ./...` actualiza los archivos de `cmd/server` y `cmd/mcp`.
+Como `netman init` ya los generó, el comando termina sin imprimir cambios:
 
 <Terminal commands="go generate ./..." />
 
@@ -446,7 +440,7 @@ dice. Usa WSL, o genera con `go generate ./...` y arranca la app con
     'Ejecuta las pruebas de `main_test.go`',
   ]}
   answer={2}
-  explanation="Go ejecuta las directivas de `cmd/server` y `cmd/mcp`. Cada una corre tagman, newman y netman en memoria, verifica su destino y comprueba los archivos compartidos antes de escribir."
+  explanation="Go ejecuta las directivas de `cmd/server` y `cmd/mcp` para actualizar los archivos generados de los dos comandos."
 />
 
 <Quiz
@@ -458,12 +452,12 @@ dice. Usa WSL, o genera con `go generate ./...` y arranca la app con
     '`netman.Run()` genera el código al arrancar',
   ]}
   answer={1}
-  explanation="`main` solo llama a `netman.Run()`, así que compila sin los generados. Pero `netman.Run()` corre lo que `netman_gen.go` registra en su `init`: sin ese archivo no hay nada registrado, y sale con 1. Por eso los generados van al repositorio, y CI corre `netman -check ./...`."
+  explanation="`main` solo llama a `netman.Run()`, así que compila sin los generados. Sin `netman_gen.go`, `netman.Run()` sale con 1 al arrancar. Por eso los generados van al repositorio, y CI corre `netman -check ./...`."
 />
 
 ## Resumen
 
-- `go run github.com/gucodero/netman/cmd/netman@latest init <módulo>` crea la
+- `go run github.com/gucodero/netman/cmd/netman@v0.1.0 init <módulo>` crea la
   app y declara netman como herramienta del módulo (la línea `tool`).
 - `cmd/server/main.go` llama a `netman.Run()` y `cmd/mcp/main.go` llama a
   `netman.RunMCP()`. Los dos usan las reglas de `newman.yaml`.

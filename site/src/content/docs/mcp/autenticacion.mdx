@@ -13,7 +13,7 @@ vacía para omitir esa cabecera.
 ## 2. Autoriza cada operación
 
 `Authorize` decide qué puede listar el actor y vuelve a ejecutarse antes
-de cada despacho. La política recibe un `Operation` con el ID, el
+de cada llamada. La política recibe un `Operation` con el ID, el
 nombre vigente, la clase de operación y la acción (`list` o `call`).
 La llamada incluye los argumentos de solo lectura cuando corresponde.
 

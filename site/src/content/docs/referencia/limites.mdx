@@ -16,7 +16,7 @@ no te sorprendan.
 | Go 1.26 o superior | el mínimo es el del `go.mod` de netman | actualiza Go |
 | netman genera en el paquete `main` que llama a `netman.Run` | lo busca entre los paquetes analizados; sin ninguno, o con varios (dos aplicaciones bajo el mismo directorio), no genera ([NT012](/netman/referencia/diagnosticos/#nt012)) | corre `go generate ./...` desde el directorio de `main`, o `netman ./...` desde la raíz del módulo (con `main` en `cmd/app`); con dos aplicaciones, nombra los paquetes de una: `netman -check ./cmd/api ./internal/...` |
 | sin paquetes, `netman` analiza solo `.` | un paquete con rutas que quedó fuera no se sirve ([NT008](/netman/referencia/diagnosticos/#nt008), un aviso) | usa `./...`, como la línea `//go:generate` de `netman init` |
-| `netman dev` solo en macOS y Linux | en Windows termina de inmediato con un error: pasar el socket no funciona ahí | usa WSL, que es Linux, o `go generate ./...` y `go run ./cmd/server` después de cada cambio |
+| `netman dev` solo en macOS y Linux | en Windows termina de inmediato con un error | usa WSL, que es Linux, o `go generate ./...` y `go run ./cmd/server` después de cada cambio |
 | `netman dev` espera 15 s el apagado | es un plazo fijo, que no sigue el `ShutdownTimeout` de `NetmanConfig`; después mata la app | deja el apagado por debajo de 15 s mientras desarrollas |
 
 El resto de netman (generar, compilar, probar) funciona en cualquier sistema.
@@ -49,29 +49,18 @@ registra. Ver [`Run`](/netman/referencia/runtime/#run).
 | Límite | Qué pasa | Qué hacer |
 |---|---|---|
 | `main` compila sin los archivos generados | un binario sin ellos sale con 1 al arrancar: `netman: no application is registered` | sube los generados al repo y corre `netman -check ./...` en CI, que lo detecta antes |
-| `netman.Run()` sale del proceso | no devuelve: los `defer` de `main` no corren, y no hay código después | lo que hay que cerrar va en un módulo de newman, que `netman.Run()` cierra con `newmanClose`; si no alcanza, `netman.Serve` sirve `netmanHandler()` sin salir del proceso |
+| `netman.Run()` sale del proceso | no devuelve: los `defer` de `main` no corren, y no hay código después | lo que hay que cerrar va en un módulo de newman, que `netman.Run()` cierra al apagar; si no alcanza, `netman.Serve` sirve `netmanHandler()` sin salir del proceso |
 | una prueba que llama a `main()` no termina | se queda sirviendo hasta el `-timeout` de `go test` o, si la app no arranca, sale del proceso de pruebas | prueba las rutas con `newNetmanClient()` o `netmanHandler()`, y el arranque en un [proceso hijo](/netman/referencia/runtime/#run-en-las-pruebas) |
-| el registro de la aplicación es del código generado | usar `netman.Register` o `netman.App` en el paquete de salida o en sus pruebas es un error ([NT014](/netman/referencia/diagnosticos/#nt014)): un segundo registro haría `panic` | no registres nada: `netman_gen.go` ya lo hace |
+| el registro de la aplicación es del código generado | usar `netman.Register` o `netman.App` en el paquete de salida o en sus pruebas es un error ([NT014](/netman/referencia/diagnosticos/#nt014)): la aplicación ya tiene un registro generado | no registres nada: `netman_gen.go` ya lo hace |
 
-## tagman corre antes que newman
+## Compatibilidad con tagman y newman
 
-`go generate` corre tagman, newman y netman, en ese orden. tagman corre antes
-de que newman declare lo que hay en sus archivos, y deja pasar el código de la
-aplicación que lo usa solo por el nombre. De ahí salen dos restricciones, que
-no alcanzan a las pruebas:
+Estas restricciones se aplican al código de la aplicación:
 
 | Restricción | Error | Qué hacer |
 |---|---|---|
 | Un struct que embebe un tipo de `newman_gen.go` no puede usar lo que recibe de él | con `type unit struct{ *newmanScope }`, `u.End(err)` es `u.End undefined (type unit has no field or method End)` (TM001) | usa un campo con nombre: `u.scope.End(err)` funciona |
-| Un campo con tag `validate` no puede tener un tipo que use uno de esos identificadores, ni directamente ni dentro de otro tipo | tagman todavía no sabe qué reglas admite (TM004) | valida ese campo de otra forma, o cambia su tipo |
-
-Fuera de eso, el código de la aplicación puede usar lo que declaran los
-archivos de newman, por ejemplo en un subcomando de `main` que quiere los
-módulos sin el servidor: `newmanStart()` y `newmanClose()`, `newmanInstance`,
-`newmanContainer()`, `newmanBeginScope(ctx, r)` y los constructores de los
-módulos desde structs, como `users.NewUsersController(...)`. Un nombre que se
-les parece y que newman no declara es un error como el del compilador:
-`undefined: newmanOther`, de tagman (TM001) o de netman (NT001).
+| Un campo con tag `validate` no puede tener un tipo que use uno de esos identificadores, ni directamente ni dentro de otro tipo | TM004 | valida ese campo de otra forma, o cambia su tipo |
 
 ## Nombres reservados
 
@@ -80,7 +69,7 @@ les parece y que newman no declara es un error como el del compilador:
 | `serve`, `newNetmanClient` y los que empiezan con `netman` | declararlos en el paquete de `main`, también en sus pruebas | [NT005](/netman/referencia/diagnosticos/#nt005) |
 | `NewmanApplication` | el paquete de `main`: la entrada de una app de netman es `netman.Run()` | [NT004](/netman/referencia/diagnosticos/#nt004) |
 | `NewmanScope` | lo declara netman en `netman_scope_gen.go` | declararlo en el paquete de salida es NT010 y en otro paquete es NT013 |
-| `serve()` | el stub permite detectar referencias al antiguo punto de entrada | NT011 en el paquete de salida y sus pruebas |
+| `serve()` | referencias al antiguo punto de entrada | NT011 en el paquete de salida y sus pruebas |
 | `netman.Register`, `netman.App` | son del código generado: usarlos en el paquete de salida o en sus pruebas | [NT014](/netman/referencia/diagnosticos/#nt014) |
 
 ## La petición
@@ -134,6 +123,6 @@ Ver [Versiones y actualización](/netman/referencia/versiones/).
 <CardGrid>
   <LinkCard title="Diagnósticos" description="Cada código, con su severidad." href="/netman/referencia/diagnosticos/" />
   <LinkCard title="netman dev" description="El socket, el apagado y Windows." href="/netman/referencia/dev/" />
-  <LinkCard title="Cómo funciona el generador" description="El orden de tagman, newman y netman." href="/netman/guias/generador/" />
+  <LinkCard title="Generar la aplicación" description="Comandos y archivos generados." href="/netman/guias/generador/" />
   <LinkCard title="La petición" description="Los tipos de parámetro y el cuerpo, a fondo." href="/netman/guias/peticion/" />
 </CardGrid>

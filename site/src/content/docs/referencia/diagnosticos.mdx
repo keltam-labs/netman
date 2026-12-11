@@ -80,8 +80,7 @@ la misma forma. Los de netman se agrupan por centenas:
 | `NT9xx` | errores internos de netman |
 
 <Aside type="caution" title="NT901">
-Un NT901 es un error de netman, no de tu código: repórtalo en
-[GitHub](https://github.com/gucodero/netman/issues).
+Reporta el NT901 al [soporte de netman](/netman/referencia/licencia/).
 </Aside>
 
 ## `-explain`
@@ -89,11 +88,11 @@ Un NT901 es un error de netman, no de tu código: repórtalo en
 <Terminal
   title="tareas"
   commands="go run github.com/gucodero/netman/cmd/netman -explain NT201"
-  output={`NT201 (error): Campo de In sin origen, con varios o mal escrito
-https://github.com/gucodero/netman/blob/main/README.md#diagnósticos`}
+  output={`NT201 (error): Campo de In sin origen, con varios o mal escrito`}
 />
 
-- `netman -explain NT201` muestra el título y la severidad de un código.
+- `netman -explain NT201` muestra el título, la severidad y la referencia de documentación de un
+  código. Arriba se muestra la primera línea.
 - `netman -explain all` imprime la tabla entera, en Markdown.
 - Con un código que no es de netman, termina con 2 y dice dónde buscar:
 

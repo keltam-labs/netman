@@ -109,16 +109,9 @@ netman: written netman_gen_test.go
 ok  	example.com/tareas/cmd/server	0.548s`}
 />
 
-En `netman_gen.go`, cada directiva se convierte en Go que podrías leer en voz
-alta:
-
-<TutorialCode step="04-cuerpo" file="cmd/server/netman_gen.go" collapse={["1-76", "84-167", "180-191", "214-224"]} mark="{80-82,170-172,202-204,225}" />
-
-- **Línea 164**: `//netman:status 201` es `http.StatusCreated`.
-- **Línea 170**: `netman.DecodeJSON` lee el cuerpo en `in.Body`, con las
-  reglas estrictas de la sección siguiente. Si falla, responde con su error y
-  tu handler no corre.
-- **Línea 221**: con 204 solo se escribe el status, sin cuerpo.
+La creación responde **201** con el resultado. Si el JSON de entrada es
+inválido, el handler no se ejecuta. Al borrar, la respuesta **204** lleva
+solo el status, sin cuerpo.
 
 ## El JSON estricto
 

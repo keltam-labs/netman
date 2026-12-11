@@ -51,15 +51,7 @@ En este paso solo cambia `cmd/server/main_test.go`. Ninguna ruta cambia, así qu
 1. **Mira el cliente que genera netman.**
 
    No lo escribes tú: está en `netman_gen_test.go`, junto a `cmd/server/main.go`, y se
-   vuelve a generar cada vez que cambian las rutas. Esta es la parte que
-   importa:
-
-   <TutorialCode
-     step="11-pruebas"
-     file="cmd/server/netman_gen_test.go"
-     collapse={['1-17', '49-82', '102-131']}
-     mark={['23-27', '33-47', '83-101']}
-   />
+   vuelve a generar cada vez que cambian las rutas.
 
    - `newNetmanClient()` arma el mismo router que sirve `netman.Run()`, con la
      configuración de `NetmanConfig` (los middlewares globales y el límite
@@ -145,7 +137,7 @@ otro orden:
   output={`ok  	example.com/tareas/cmd/server	0.279s`}
 />
 
-El README incluye una [prueba de arranque](https://github.com/gucodero/netman/blob/main/README.md#pruebas-netmanclient)
+Consulta la [prueba de arranque](/netman/guias/pruebas/#el-arranque-main-en-un-proceso-hijo)
 para comprobar cómo responde la app ante una configuración inválida.
 
 ## Pruébalo

@@ -5,8 +5,6 @@ import starlightLinksValidator from 'starlight-links-validator';
 import { readFileSync } from 'node:fs';
 import { tutorialSteps } from './src/data/tutorial-steps.mjs';
 
-const repo = 'https://github.com/gucodero/netman';
-
 // Los códigos de diagnóstico, cuyas anclas (#nt201) pone DiagnosticsExplorer.
 const diagnosticAnchors = new Set(
 	JSON.parse(readFileSync(new URL('./src/data/diagnostics.json', import.meta.url), 'utf8')).codes.map(
@@ -32,8 +30,6 @@ export default defineConfig({
 			favicon: '/favicon.svg',
 			defaultLocale: 'root',
 			locales: { root: { label: 'Español', lang: 'es' } },
-			social: [{ icon: 'github', label: 'GitHub', href: repo }],
-			editLink: { baseUrl: `${repo}/edit/main/site/` },
 			lastUpdated: false,
 			customCss: [
 				'@fontsource-variable/inter',
@@ -99,14 +95,8 @@ export default defineConfig({
 						'referencia/diagnosticos',
 						'referencia/limites',
 						'referencia/versiones',
+						'referencia/licencia',
 						'referencia/agentes',
-					],
-				},
-				{
-					label: 'Enlaces',
-					items: [
-						{ label: 'CHANGELOG', link: `${repo}/blob/main/CHANGELOG.md`, attrs: { target: '_blank', rel: 'noopener' } },
-						{ label: 'GitHub', link: repo, attrs: { target: '_blank', rel: 'noopener' } },
 					],
 				},
 			],

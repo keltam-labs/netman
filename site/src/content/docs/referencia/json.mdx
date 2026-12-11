@@ -5,7 +5,7 @@ description: 'La forma de la salida de -json e -inspect, campo por campo, y su c
 
 import { Aside, Tabs, TabItem, LinkCard, CardGrid, Code } from '@astrojs/starlight/components';
 import Terminal from '../../../components/Terminal.astro';
-import golden from '../../../../../cmd/netman/testdata/json.golden?raw';
+import schema from '../../../../../cmd/netman/testdata/json.golden?raw';
 
 `netman -json` y `netman -inspect` escriben en stdout un solo objeto JSON. Es
 la interfaz de netman para otros programas, como un CI o un agente: aquí está
@@ -44,12 +44,13 @@ no hace `false` a `ok`.
 | `doc` | string | la dirección de la documentación del código |
 
 Los diagnósticos de tagman y newman tienen la misma forma que los de netman,
-que es la de `tagman -json` y `newman -json`. Su `doc` apunta a la
-documentación de cada herramienta:
+que es la de `tagman -json` y `newman -json`. El campo `doc` de los códigos
+NT apunta a la guía pública. Los enlaces de tagman y newman pueden requerir
+acceso a sus repositorios.
 
-| Prefijo | `doc` (salida real) |
+| Prefijo | Dónde consultar el diagnóstico |
 |---|---|
-| `NT` | `https://github.com/gucodero/netman/blob/main/README.md#diagnósticos` |
+| `NT` | Referencia de netman. Consulta los códigos en [Diagnósticos](/netman/referencia/diagnosticos/#todos-los-códigos). |
 | `TM` | `https://github.com/gucodero/tagman/blob/main/README.md#diagnósticos` |
 | `NM` | `https://github.com/gucodero/newman/blob/main/doc/diagnostics.md#nm603` (con el código) |
 
@@ -84,7 +85,8 @@ metadatos estáticos previos a la extensión `NetmanMCP`.
 |---|---|---|
 | `package` | string | la ruta de importación del [paquete de salida](/netman/referencia/cli/#el-paquete-de-salida), el paquete `main` que llama a `netman.Run`, que recibe `netman_gen.go` |
 | `routes` | arreglo | las rutas, en el orden de sus archivos |
-| `api` | objeto | lo que va en `info` de `openapi.json` |
+| `mcpOperations` | arreglo de objetos, opcional | declaraciones MCP estáticas, antes del hook y de aplicar la política |
+| `api` | objeto | metadatos de la API y rutas de montaje |
 | `server` | objeto, opcional | `NetmanConfig`, si la app la declara |
 | `newman` | objeto o `null` | el `Program` de newman: módulos, scope, dependencias |
 | `tagman` | objeto o `null` | el `Program` de tagman: structs, campos y reglas |
@@ -93,6 +95,7 @@ metadatos estáticos previos a la extensión `NetmanMCP`.
 
 | Campo | Tipo | Qué trae |
 |---|---|---|
+| `mcp` | objeto, opcional | selección como herramienta MCP. Contiene `routeId` y `name`, ambos strings obligatorios |
 | `method` | string | `GET`, `POST`, `PUT`, `PATCH` o `DELETE` |
 | `pattern` | string | la ruta completa, con el prefijo del controller |
 | `handler` | string | el método con el tipo del controller y su paquete completo: `(*example.com/app/users.UsersController).Get` |
@@ -111,6 +114,20 @@ Un `params[]` (y `body`) tiene `field` (el campo de `In`), `in` (`path`,
 `query`, `header`, `cookie` o `body`), `name` (el nombre del parámetro;
 opcional) y `type` (su tipo Go).
 
+### `program.mcpOperations[]`
+
+| Campo | Tipo | Qué trae |
+|---|---|---|
+| `kind` | string | clase de operación MCP |
+| `id`, `name` | string | ID y nombre de la operación |
+| `package`, `receiver`, `method` | string | paquete de Go, tipo receptor y método declarado |
+| `file`, `line`, `column` | string, número, número | ruta absoluta y posición de la declaración |
+| `doc` | string | comentario del método |
+| `inputSchema`, `outputSchema` | valor JSON, opcional | esquemas estáticos de entrada y salida |
+| `annotations` | objeto de booleanos por clave, opcional | anotaciones de la operación |
+| `arguments` | arreglo de objetos, opcional | argumentos de un prompt o de una plantilla de recurso. Cada uno trae `name` (string), `required` (booleano) y `description` (string opcional) |
+| `uri`, `mime` | string, opcional | URI o plantilla de URI y tipo de medio del recurso |
+
 ### `program.api` y `program.server`
 
 | Campo | Tipo | Qué trae |
@@ -119,6 +136,7 @@ opcional) y `type` (su tipo Go).
 | `api.version` | string | `//netman:version`, o `0.0.0` |
 | `api.description` | string, opcional | el texto del comentario del paquete de `main` |
 | `api.openapi` | string, opcional | la ruta de `//netman:openapi`, si la app sirve el archivo |
+| `api.mcp` | string, opcional | ruta de montaje de MCP, si está habilitada |
 | `server.file`, `server.line`, `server.column` | string, número | la posición de `NetmanConfig` |
 | `server.params` | arreglo de strings, opcional | los tipos de los módulos que recibe |
 
@@ -173,7 +191,7 @@ incluye `files`.
         "each request brings its context.Context and *http.Request; netman begins the scope of newman with them",
         "if AGENTS.md says to keep NewmanScope, replace that rule: netman declares NewmanScope in netman_scope_gen.go"
       ],
-      "doc": "https://github.com/gucodero/netman/blob/main/README.md#diagnósticos"
+      "doc": "https://gucodero.github.io/netman/referencia/diagnosticos/#todos-los-códigos"
     }
   ]
 }
@@ -257,27 +275,22 @@ DELETE /tasks/{id} netmanClient.TasksControllerDelete`}
   tal como los definen esos módulos en la versión que requiere el `go.mod` de
   netman. Su forma sigue las versiones de esos módulos, no `version`: puede
   cambiar cuando netman los actualiza.
-- La forma es API de netman: un cambio incompatible se anota en el
-  [CHANGELOG](https://github.com/gucodero/netman/blob/main/CHANGELOG.md). Ver
-  [Versiones](/netman/referencia/versiones/).
+- Consulta la política de compatibilidad en [Versiones](/netman/referencia/versiones/).
 
 <Aside type="tip" title="Para quien lee la salida">
 Comprueba `version` antes de leer, ignora los campos que no conoces y recorre
 `diagnostics` sin miedo a un `null`: siempre es un arreglo.
 </Aside>
 
-## La forma completa
+## Esquema completo
 
-Este es el archivo
-[cmd/netman/testdata/json.golden](https://github.com/gucodero/netman/blob/main/cmd/netman/testdata/json.golden)
-del repositorio, tal cual: cada campo, su tipo y si puede faltar. Una prueba lo
-compara con los tipos de Go que se serializan, así que un cambio de forma no
-pasa inadvertido; se actualiza con `go test ./cmd/netman -update`.
+El esquema enumera cada ruta de campo, su tipo, si es opcional y si admite
+`null`.
 
 <details>
-<summary>Ver json.golden</summary>
+<summary>Ver el esquema de salida</summary>
 
-<Code code={golden} lang="yaml" title="cmd/netman/testdata/json.golden" />
+<Code code={schema} lang="yaml" title="Esquema JSON v1" />
 
 </details>
 

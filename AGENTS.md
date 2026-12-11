@@ -63,8 +63,9 @@ directivas y revisa handlers y tipos) → `internal/openapi` (`openapi.json`) e
 - `examples/basic`: el ejemplo del README, con sus archivos generados en el
   repo.
 - `site/`: la guía interactiva (Astro + Starlight), publicada en
-  https://gucodero.github.io/netman/ por `.github/workflows/pages.yml`. Cada
-  paso del tutorial es un módulo de Go en `site/tutorial/<paso>/` con
+  https://gucodero.github.io/netman/ desde `gucodero/gucodero.github.io` por
+  `.github/workflows/pages.yml`. Cada paso del tutorial es un módulo de Go en
+  `site/tutorial/<paso>/` con
   `replace` a este repo: un cambio del runtime o del generador puede pedir
   regenerarlos (`go generate ./...` en cada paso y `npm run record` en
   `site/`); `bash site/scripts/verify-tutorial.sh` los comprueba. Ver
@@ -137,8 +138,9 @@ esas pruebas corren con `GOWORK=off`. El `replace` no se sube a `main`.
   (`internal/diag`) compara lo que hay entre `<!-- diagnostics:begin -->` y
   `<!-- diagnostics:end -->` con el registro de diagnósticos. Cuando falla imprime la
   tabla para pegarla en el README. La prueba comprueba la severidad, el
-  párrafo que enumera los avisos y el título «Diagnósticos», al que apunta
-  `diag.DocURL`, el campo `doc` de cada diagnóstico.
+  párrafo que enumera los avisos. `TestPublicGuide` comprueba la página y
+  la tabla de la guía pública, a la que enlaza `diag.DocURL` en el campo
+  `doc` de cada diagnóstico.
 - Un código nuevo lleva un fixture de diagnósticos que lo produzca:
   `TestEveryCodeHasFixture` (`internal/diag`) falla si ningún
   `diagnostics.golden` de `gen/testdata` lo trae. Si un código en uso no
@@ -205,11 +207,13 @@ uno con la prueba que avisa si se olvida:
   de `//netman:get` de la tabla de directivas. `TestREADMEPlaces` exige su
   fila en esa tabla, con la columna «Va sobre» de acuerdo con el lugar que le
   da `vocabulary`.
-- **API pública:** el runtime (la raíz) y `gen`. También son contrato las
-  directivas, la salida de `-json` e `-inspect`, los códigos de los
-  diagnósticos y los nombres del código generado que usan las aplicaciones
-  (`netmanHandler` y `newNetmanClient`). El README lo dice en
-  «Versiones».
+- **API pública:** el runtime (incluida la API del código generado),
+  `netman/mcp` y `gen`. También son contrato las directivas, la salida de
+  `-json` e `-inspect`, el JSON v1 de `netman mcp inspect`, el formato JSONL
+  y los IDs del catálogo de código, los códigos de los diagnósticos y los
+  nombres del código generado que usan las aplicaciones
+  (`netmanHandler`, `newNetmanClient` y `netmanConfig`). El README lo dice
+  en «Versiones».
 - **netman no borra sus propios archivos en el paquete de salida.**
   `go generate` lista los archivos de cada paquete antes de correr netman en
   el de `main`, y lee después los que siguen: uno que netman borró lo para

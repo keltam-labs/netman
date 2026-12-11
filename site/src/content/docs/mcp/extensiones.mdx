@@ -91,9 +91,7 @@ En la aplicación, ejecuta `go generate ./...`. Revisa `mcpOperations`
 con `netman -inspect ./...` y comprueba los archivos generados con
 `netman -check ./...`.
 
-Desde la raíz del repositorio de netman, ejecuta
-`go test ./examples/orders`. Para probar con un cliente interactivo,
-ejecuta `go run ./examples/orders` y conecta por Streamable HTTP a
+Arranca la API de tu aplicación y conecta un cliente por Streamable HTTP a
 `/mcp` con `Authorization: Bearer demo-buyer` o
 `Authorization: Bearer demo-reviewer`. Lista las operaciones, llama a
 `orders_review` y pide `orders_summary` con `{"sku":"A42"}`. Lee

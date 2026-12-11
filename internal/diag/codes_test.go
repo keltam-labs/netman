@@ -1,6 +1,7 @@
 package diag
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -9,8 +10,7 @@ import (
 )
 
 // TestREADME checks that the table of codes in the README is up to date,
-// that the README has the heading that DocURL points at, and that the
-// paragraph after the table names the warnings.
+// and that the paragraph after the table names the warnings.
 func TestREADME(t *testing.T) {
 	data, err := os.ReadFile("../../README.md")
 	if err != nil {
@@ -37,12 +37,6 @@ func TestREADME(t *testing.T) {
 		t.Errorf("README diagnostics table is out of date; want:\n%s", want.String())
 	}
 
-	// GitHub makes the anchor of a heading from its text in lower case.
-	_, anchor, _ := strings.Cut(DocURL, "#")
-	if !strings.Contains(strings.ToLower(string(data)), "\n## "+anchor+"\n") {
-		t.Errorf("README has no heading for #%s, where DocURL points", anchor)
-	}
-
 	named, _, ok := strings.Cut(strings.TrimLeft(after, "\n"), " son avisos")
 	if !ok || strings.Contains(named, "\n") {
 		t.Fatal("the paragraph after the diagnostics table of the README does not start with the warnings: \"NT006, ... son avisos\"")
@@ -50,6 +44,49 @@ func TestREADME(t *testing.T) {
 	for _, i := range Codes() {
 		if strings.Contains(named, string(i.Code)) != (i.Severity == Warning) {
 			t.Errorf("%s is a %s, and the paragraph after the diagnostics table of the README, which names the warnings, says otherwise: %q", i.Code, i.Severity, named)
+		}
+	}
+}
+
+func TestPublicGuide(t *testing.T) {
+	const site = "../../site"
+	route, ok := strings.CutPrefix(DocURL, "https://gucodero.github.io/netman/")
+	slug, anchor, hasAnchor := strings.Cut(route, "/#")
+	if !ok || !hasAnchor || anchor != "todos-los-códigos" {
+		t.Fatalf("DocURL must point to #todos-los-códigos in the public guide: %s", DocURL)
+	}
+	page, err := os.ReadFile(filepath.Join(site, "src/content/docs", slug+".mdx"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, after, ok := strings.Cut(string(page), "\n## Todos los códigos\n")
+	section, _, _ := strings.Cut(after, "\n## ")
+	if !ok || !strings.Contains(section, "<DiagnosticsExplorer />") {
+		t.Fatal("the page at DocURL must render DiagnosticsExplorer under Todos los códigos")
+	}
+
+	data, err := os.ReadFile(filepath.Join(site, "src/data/diagnostics.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var catalog struct {
+		Codes []struct {
+			Code     Code
+			Severity string
+			Title    string
+		}
+	}
+	if err := json.Unmarshal(data, &catalog); err != nil {
+		t.Fatal(err)
+	}
+	want := Codes()
+	if len(catalog.Codes) != len(want) {
+		t.Fatalf("the public guide lists %d codes, want %d; run npm run diagnostics in site", len(catalog.Codes), len(want))
+	}
+	for index, info := range want {
+		row := catalog.Codes[index]
+		if row.Code != info.Code || row.Severity != info.Severity.String() || row.Title != info.Title {
+			t.Errorf("the public guide entry for %s is out of date: %+v; run npm run diagnostics in site", info.Code, row)
 		}
 	}
 }

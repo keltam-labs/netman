@@ -32,12 +32,9 @@ En este paso vas a:
 
 ## Cómo valida netman
 
-Las reglas van en el tag `validate` de cada campo. No las lee netman en
-runtime: al generar, [tagman](https://github.com/gucodero/tagman) las
-convierte en un método `Validate()` por struct, código Go normal y sin
-reflection. El código que genera netman para cada ruta lee el `In`, llama a
-`in.Validate()` y, si falla, responde un **422** sin llamar al handler. Tu
-handler solo recibe peticiones que pasaron sus reglas.
+Escribe las reglas en el tag `validate` de cada campo.
+[tagman](https://github.com/gucodero/tagman) genera los métodos `Validate()`.
+Una petición inválida recibe **422** antes de llegar al handler.
 
 tagman revisa todos los campos a la vez: si fallan dos, el 422 trae los dos.
 La validación completa está en la guía
@@ -141,27 +138,11 @@ netman: written netman_gen.go
 netman: written openapi.json`}
 />
 
-- **`internal/tasks/api/tagman_gen.go`** trae un `Validate()` por cada struct con reglas.
-  Es código que podrías haber escrito tú: cada regla es un `if`, y cada error
-  se anota con su lugar, su regla y sus parámetros.
-
-  <TutorialCode step="05-validacion" file="internal/tasks/api/tagman_gen.go" mark="14-38" collapse={['1-11', '39-112']} />
-
-  Fíjate en la línea 21: `omitempty` es un `if v.Priority != ""` alrededor
-  de `oneof`. Y en la 29: `dive` es un `for` sobre las etiquetas, con
-  `tagman.Index(i0)` en el lugar del error.
-
-- **`netman_gen.go`** llama a `in.Validate()` después de leer el cuerpo y antes
-  de construir el controller:
-
-  <TutorialCode step="05-validacion" file="cmd/server/netman_gen.go" mark="191-193" collapse={['1-184', '205-283']} />
-
-  `netmanParamsTasksControllerCreate` le dice a `netman.Invalid` dónde está
-  cada campo de `In` en la petición (aquí, `Body` es el cuerpo) para ubicar
-  cada error.
-
-- **`openapi.json`** lleva las reglas como JSON Schema (`maxLength`, `enum`,
-  `minimum`…). Lo verás en el paso de [OpenAPI](/netman/tutorial/12-openapi/).
+`tagman_gen.go` contiene los métodos `Validate()`. Las reglas se aplican
+después de leer la petición y antes de llamar al handler. Si alguna regla
+falla, la respuesta **422** indica la ubicación de cada error.
+`openapi.json` refleja reglas como `maxLength`, `enum` y `minimum`
+(ver [OpenAPI](/netman/tutorial/12-openapi/)).
 
 Después ordena `go.mod` y corre las pruebas:
 
@@ -316,7 +297,7 @@ con un puntero, `required` sí significa que el campo venga.
 - Las reglas van en el tag `validate` de cada campo, en los parámetros y en
   el cuerpo.
 - tagman las convierte en métodos `Validate()` al generar (`tagman_gen.go`),
-  sin reflection, y netman los llama antes del handler.
+  que se aplican antes del handler.
 - Una petición que no pasa sus reglas es un **422** con un error por campo:
   `pointer` en el cuerpo, `name` en un parámetro, y siempre `in`, `rule` y
   `detail`.

@@ -65,9 +65,11 @@ const (
 	Internal         Code = "NT901"
 )
 
-// DocURL is the address of the documentation of the codes: the heading of
-// their table in the README, which TestREADME requires.
-const DocURL = "https://github.com/gucodero/netman/blob/main/README.md#diagnósticos"
+// DocURL points to the table of diagnostic codes in the public guide.
+const DocURL = "https://gucodero.github.io/netman/referencia/diagnosticos/#todos-los-códigos"
+
+// SupportURL points to the support information in the public guide.
+const SupportURL = "https://gucodero.github.io/netman/referencia/licencia/"
 
 // Info documents a code.
 type Info struct {

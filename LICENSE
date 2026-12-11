@@ -1,21 +1,60 @@
-MIT License
+Licencia comercial de netman
 
-Copyright (c) 2026 gucodero
+Titular: {{TITULAR}}
+Contacto: {{CONTACTO}}
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Concesión de licencia
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+El titular concede al cliente una licencia no exclusiva e intransferible
+para usar netman en el desarrollo y las pruebas de sus aplicaciones
+durante la vigencia de la suscripción. El uso se limita a los
+desarrolladores o empresas autorizados, hasta el número contratado según
+la modalidad de la suscripción.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. Distribución
+
+El cliente no puede redistribuir ni publicar el código fuente de netman,
+ni sublicenciar el software. Puede distribuir el código generado por netman
+como parte de sus aplicaciones. También puede ejecutar y distribuir los
+binarios de esas aplicaciones, incluso si incorporan netman, y permitir
+que sus destinatarios los ejecuten. Estos permisos subsisten tras el fin
+de la suscripción para las aplicaciones generadas durante su vigencia.
+
+3. Actualizaciones y soporte
+
+La suscripción incluye las actualizaciones y el soporte en las condiciones
+contratadas. El cliente puede solicitar soporte en {{CONTACTO}}.
+
+4. Propiedad intelectual y terceros
+
+El titular conserva los derechos de propiedad intelectual sobre netman y
+su documentación. El cliente conserva los derechos sobre sus aplicaciones.
+Los componentes de terceros, incluidos newman y tagman, se rigen por sus
+respectivas licencias.
+
+El gopher del logo y de la ilustración está basado en el Go Gopher de Renée
+French, con licencia CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/).
+
+5. Garantías y responsabilidad
+
+En la medida permitida por la ley aplicable, el titular solo ofrece las
+garantías expresamente contratadas y no responde por daños indirectos ni
+por lucro cesante. Su responsabilidad total derivada de esta licencia
+se limita al importe pagado por el cliente por la suscripción en los
+doce meses anteriores al hecho que dio lugar a la reclamación. Se conservan
+los derechos y las garantías que la ley no permite excluir ni limitar.
+
+6. Terminación
+
+El titular puede dar por terminada la licencia por impago o por
+incumplimiento de sus condiciones. Al vencer o terminar la suscripción,
+el cliente debe dejar de usar netman como herramienta y retirar sus copias
+del código fuente de netman. Los permisos de la sección 2 se mantienen
+en los términos de esa sección.
+
+7. Ley aplicable y jurisdicción
+
+La licencia se rige por las leyes de {{JURISDICCION}}. Las controversias
+se someten a los tribunales competentes de esa jurisdicción, con sujeción
+a las normas imperativas aplicables.

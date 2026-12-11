@@ -12,7 +12,7 @@ internal/hello/
 newman.yaml              module rules for all features
 ```
 
-An HTTP API in Go built with [netman](https://github.com/gucodero/netman):
+An HTTP API in Go built with [netman](https://gucodero.github.io/netman/):
 routes are methods of controllers, [newman](https://github.com/gucodero/newman)
 builds the modules and [tagman](https://github.com/gucodero/tagman) validates
 the requests. All of it is generated at `go generate` time, without

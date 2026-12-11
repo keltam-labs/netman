@@ -16,8 +16,8 @@ reflection en runtime.
 > [`netman init`](#empezar-netman-init) y
 > [`netman dev`](#desarrollo-con-recarga-netman-dev). Este README es la
 > referencia: el [diseño original](doc/diseno-generadores.md) queda como
-> registro histórico, y no cubre lo que se agregó desde v0.2.0. Mientras la
-> versión sea 0.x, una versión menor puede traer cambios incompatibles: ver
+> registro histórico. Mientras la versión sea 0.x, una versión menor
+> puede traer cambios incompatibles: ver
 > [Versiones](#versiones). Las restricciones conocidas están en
 > [Límites](#límites).
 
@@ -30,9 +30,22 @@ librería estándar y del runtime de tagman. Las dependencias del generador
 
 ## Empezar: `netman init`
 
+Con la suscripción recibes acceso de lectura al repositorio privado
+`github.com/gucodero/netman`. Configura Go antes de descargar el módulo:
+
+```sh
+go env -w GOPRIVATE=github.com/gucodero/netman
+```
+
+Si también usas mcpman, usa `go env -w 'GOPRIVATE=github.com/gucodero/*'`.
+Si ya tienes otros patrones en `GOPRIVATE`, conserva esos valores y separa
+los patrones con comas. Configura la autenticación de Git para `github.com`
+con SSH (redirige las URL HTTPS de GitHub a SSH) o con un token con acceso
+de lectura en `~/.netrc`.
+
 ```sh
 mkdir app && cd app
-go run github.com/gucodero/netman/cmd/netman@latest init example.com/app
+go run github.com/gucodero/netman/cmd/netman@v0.1.0 init example.com/app
 go run github.com/gucodero/netman/cmd/netman dev
 curl localhost:8080/hello/world
 ```
@@ -120,7 +133,7 @@ Para usar netman en un módulo que ya existe, sin `netman init`, declara la
 herramienta a mano:
 
 ```sh
-go get -tool github.com/gucodero/netman/cmd/netman@v0.14.0
+go get -tool github.com/gucodero/netman/cmd/netman@v0.1.0
 ```
 
 La versión es la de netman que `go.mod` ya requiere; sin `@versión`, `go get`
@@ -130,9 +143,6 @@ además sube netman a la última versión, y hay que volver a generar con
 Sin esa línea, `go mod tidy` quita de `go.sum` las dependencias del generador,
 porque ningún paquete de la aplicación las importa, y
 `go run github.com/gucodero/netman/cmd/netman` falla con `missing go.sum entry`.
-
-Una aplicación creada con `netman init` de v0.3.0 o anterior se arregla con el
-mismo comando.
 
 ## Cómo se ve
 
@@ -723,8 +733,8 @@ func TestStart(t *testing.T) {
 
 El archivo es de netman, y lo dice su marca: `"x-generator": "netman"` en la
 raíz del documento. netman solo reemplaza un `openapi.json` que generó él: el
-que tiene la marca, o el que escribió netman v0.3.0 o anterior, que no la
-tiene y se reconoce por su contenido. Ese tiene en la raíz `openapi`, `info`,
+que tiene la marca o un documento con el formato sin marca que reconoce
+por su contenido. Ese tiene en la raíz `openapi`, `info`,
 `paths` y `components`, y nada más; su `openapi` es `"3.1.0"`; y su
 `components.schemas.Problem` es el esquema de `netman.Problem`, que netman
 escribe igual en todos sus documentos. No hace falta que tenga al lado su
@@ -1087,6 +1097,8 @@ raíz del módulo para limitar las operaciones a ese directorio.
 
 ## Diagnósticos
 
+Para los códigos NT, el campo `doc` enlaza a la [tabla de códigos de la guía pública](https://gucodero.github.io/netman/referencia/diagnosticos/#todos-los-códigos).
+
 Los problemas se informan como los del compilador, con un código estable:
 
 ```
@@ -1255,7 +1267,7 @@ un código de diagnóstico y las demás reglas están en [AGENTS.md](AGENTS.md).
 ## Versiones
 
 netman sigue el [versionado semántico](https://semver.org/lang/es/). Mientras
-la versión sea 0.x, una versión menor (de 0.3 a 0.4) puede traer cambios
+la versión sea 0.x, una versión menor puede traer cambios
 incompatibles. Lo que cambia en cada versión está en
 [CHANGELOG.md](CHANGELOG.md), con los cambios incompatibles marcados.
 
@@ -1270,7 +1282,7 @@ Es API, y un cambio incompatible en ella se anota:
   API de prompts, recursos, plantillas y conexiones en memoria. netman fija
   la versión de ese SDK en `go.mod`;
 - las directivas `//netman:` y los nombres del código generado que usa una
-  aplicación: `netmanHandler` y `newNetmanClient`;
+  aplicación: `netmanHandler`, `newNetmanClient` y `netmanConfig`;
 - la salida de `-json` e `-inspect`, que lleva
   [su propia versión](#la-salida-json);
 - el catálogo de operaciones que imprime `netman mcp inspect` como JSON v1;
@@ -1303,42 +1315,12 @@ go test ./...
 - Antes de actualizar, lee en [CHANGELOG.md](CHANGELOG.md) lo que cambió
   desde tu versión.
 
-#### De `serve()` a `netman.Run()`
+## Licencia comercial
 
-Si tu aplicación usaba `serve()`, configura `main` para llamar a
-`netman.Run()`. Sin esa llamada, el generador emite NT012 y también NT010
-si la app declara `NewmanScope`. Con la entrada actual, una referencia a
-`serve()` en el paquete de salida o en sus pruebas es NT011.
+netman es software propietario. Su uso requiere una suscripción comercial
+que incluye actualizaciones y soporte. Consulta la [licencia](LICENSE).
+Contacto: `{{CONTACTO}}`.
 
-1. `go get github.com/gucodero/netman@latest`.
-2. En `main.go`, borra `NewmanScope` y su comentario, cambia
-   `os.Exit(serve())` por `netman.Run()` y ajusta los imports (`goimports` lo
-   hace): `func main() { netman.Run() }`.
-3. Si `NewmanScope` y `NetmanConfig` están en una librería que `main` llama
-   (`os.Exit(srv.Serve())`), pasa `NetmanConfig` y las directivas
-   `//netman:title`, `//netman:version` y `//netman:openapi` al paquete
-   `main`, borra `NewmanScope` y la función que envolvía `serve`, y llama a
-   `netman.Run()` desde `main`. Con `netman.Run()` en `main` y `NewmanScope`
-   todavía en la librería, el error es NT013.
-4. En el `AGENTS.md` de la aplicación, cambia la regla de `NewmanScope` («do
-   not remove it») y la de «`serve()` is the entry point» por las del
-   template nuevo: `main` es `func main() { netman.Run() }`, y `NewmanScope`
-   lo declara netman. Si no, un agente los vuelve a poner.
-5. Pruebas que llaman a `serve()`: las rutas se prueban con
-   `newNetmanClient()` o `netmanHandler()`, y el arranque, con el proceso
-   hijo de [Pruebas](#pruebas-netmanclient).
-6. El código que corría después de `serve()` (`code := serve(); flush();
-   os.Exit(code)`) no tiene lugar con `netman.Run()`, que sale del proceso:
-   lo que hay que cerrar va en un módulo de newman, que `netman.Run()` cierra
-   con `newmanClose`. Si no alcanza, `netman.Serve` sirve `netmanHandler()`
-   sin salir del proceso. Si llamabas a `netman.Main`, usa `netman.Serve`
-   con el contexto que controle el apagado.
-7. `go generate ./...` y `go test ./...`, y un commit con los archivos
-   generados, `netman_scope_gen.go` incluido, y `go.mod`.
-   `netman -check ./...` en CI comprueba que estén al día.
-
-## Licencia
-
-[MIT](LICENSE). El gopher del logo y de la ilustración está basado en el Go
+El gopher del logo y de la ilustración está basado en el Go
 Gopher de Renée French, con licencia
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

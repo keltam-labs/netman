@@ -96,7 +96,15 @@ netman: generated the code (5 files changed)`}
 
    <TutorialCode step="13-produccion" file=".github/workflows/ci.yml" />
 
-   Corre en cada push a `main` y en cada pull request:
+   Guarda en `NETMAN_READ_TOKEN` un token con permiso de solo lectura del
+   contenido del repositorio privado de netman. El flujo configura
+   `GOPRIVATE` y autentica a Git antes de descargar el módulo.
+
+   Corre en cada push a `main` y en los pull requests del mismo repositorio.
+   GitHub no entrega ese secreto a los pull requests desde forks, así que
+   el flujo omite el job en esos casos.
+
+   El job comprueba el formato, los archivos generados y las pruebas.
 
    - `gofmt -l .` sin salida: el código está formateado.
    - `netman -check ./...`: los archivos generados son los que genera el
@@ -110,11 +118,6 @@ netman: generated the code (5 files changed)`}
    posible.
 
 </Steps>
-
-<Aside type="note">
-  En el repositorio de netman, el `ci.yml` de este paso no corre: GitHub solo
-  lee `.github/workflows` de la raíz del repositorio. En el tuyo, sí.
-</Aside>
 
 ## Compila y corre el binario
 
@@ -277,6 +280,8 @@ netman también habla con programas. Todo esto está en la
    la app de este paso, obtienes el NT201 del paso 3. `ok` es `false` y
    el diagnóstico trae archivo, línea, columna, severidad y código.
 
+   El ejemplo omite el campo `doc`.
+
    ```json
    {
      "version": 1,
@@ -288,8 +293,7 @@ netman también habla con programas. Todo esto está en la
          "column": 2,
          "severity": "error",
          "code": "NT201",
-         "message": "field Search has no source; tag it with path, query, header or cookie, or name it Body for the JSON of the body",
-         "doc": "https://github.com/gucodero/netman/blob/main/README.md#diagnósticos"
+         "message": "field Search has no source; tag it with path, query, header or cookie, or name it Body for the JSON of the body"
        }
      ]
    }
@@ -328,9 +332,10 @@ netman también habla con programas. Todo esto está en la
 
    <Terminal
      commands="go run github.com/gucodero/netman/cmd/netman -explain NT201"
-     output={`NT201 (error): Campo de In sin origen, con varios o mal escrito
-https://github.com/gucodero/netman/blob/main/README.md#diagnósticos`}
+     output={`NT201 (error): Campo de In sin origen, con varios o mal escrito`}
    />
+
+   La salida anterior muestra la primera línea. Consulta [NT201](/netman/referencia/diagnosticos/#nt201) en la guía.
 
    `-explain all` imprime la tabla entera. También la tienes en
    [Diagnósticos](/netman/referencia/diagnosticos/).
@@ -363,9 +368,7 @@ después se genera:
   solo se prueba con las versiones de su `go.mod`.
 - Los archivos generados que cambien van **en el mismo commit** que `go.mod`.
   Si quedó alguno sin regenerar, `netman -check ./...` en CI falla.
-- Antes de actualizar, lee en el
-  [CHANGELOG](https://github.com/gucodero/netman/blob/main/CHANGELOG.md) lo
-  que cambió desde tu versión. Más en
+- Revisa los cambios de la versión que vas a instalar. Consulta
   [Versiones](/netman/referencia/versiones/).
 
 ## Pruébalo
@@ -451,7 +454,7 @@ Felicitaciones: construiste una API REST completa con netman. Empezaste con
 `netman init` y ahora tienes controllers, parámetros, validación, errores en
 RFC 9457, casos de uso y repositorios inyectados, un guard, middlewares,
 configuración del entorno, pruebas aisladas, OpenAPI y un CI que vigila el
-código generado. Todo sin reflection: lo generó netman al compilar.
+código generado.
 
 Para seguir:
 

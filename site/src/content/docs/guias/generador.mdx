@@ -1,16 +1,10 @@
 ---
-title: 'Cómo funciona el generador'
-description: 'Qué hace go generate: tagman, newman y netman en memoria, una compilación y la escritura.'
+title: 'Generar la aplicación'
+description: 'Cómo actualizar y comprobar los archivos generados de tu aplicación.'
 ---
 
 import { Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
-import Pipeline from '../../../components/Pipeline.astro';
 import Terminal from '../../../components/Terminal.astro';
-
-En esta guía ves qué pasa cuando corres `go generate ./...` en una app de
-netman: qué herramientas corren y en qué orden, qué archivos escriben y
-dónde, qué funciones declara el código generado y cuáles puedes usar desde tu
-código.
 
 ## Una línea
 
@@ -28,23 +22,15 @@ import "github.com/gucodero/netman"
 func main() { netman.Run() }
 ```
 
-Esa línea corre **tagman, newman y el generador de netman, en ese orden**.
-Cada herramienta se puede usar sola, pero en una app de netman las corre
-netman, con un solo comando. `main` no necesita nada más: llama a
-`netman.Run()`, que corre lo que registra el código generado.
+Ejecuta `go generate ./...` desde la raíz del módulo después de cambiar tus
+rutas, tipos o configuración. El comando actualiza los archivos de la API,
+el cliente de pruebas y la descripción OpenAPI.
 
 <Terminal commands="go generate ./..." />
 
-## El pipeline
+## Archivos generados
 
-`go run github.com/gucodero/netman/cmd/netman ./...` corre en memoria tagman
-(los `Validate`), newman (el contenedor) y netman (las rutas), **cada uno
-viendo lo que generaron los anteriores**. Compila el resultado una sola vez y
-escribe los archivos solo si todo está bien.
-
-<Pipeline />
-
-| Etapa | Lee | Genera | Dónde |
+| Herramienta | Entrada de tu aplicación | Archivo y contenido | Dónde |
 |---|---|---|---|
 | **tagman** | los tags `validate` | `tagman_gen.go`, con un `Validate()` por struct | en cada paquete con tags `validate` |
 | **newman** | `newman.yaml`, los structs módulo y los constructores | `newman_structs_gen.go`, con los constructores de los módulos desde structs | en cada paquete con structs módulo |
@@ -60,9 +46,7 @@ DTO quedan en su propio paquete bajo `internal`.
   (TMxxx), newman (NMxxx) y netman (NTxxx) salen en la misma lista, con su
   código. Los avisos no impiden generar: NT006, NT008, NT107, NT108,
   NT206, NT207, NT401 y NT402 de netman, o NM603 de newman.
-- **Un archivo que ya tiene lo que netman generaría no se reescribe.** Así no
-  invalida la caché de compilación de Go, y `netman dev` recompila solo lo
-  afectado.
+- **Un archivo que ya tiene lo que netman generaría no se reescribe.**
 - **Un archivo generado desactualizado que ya no compila no impide
   regenerar.** Si cambias una firma y `netman_gen.go` queda roto, `go generate`
   lo arregla.
@@ -94,9 +78,8 @@ netman genera la aplicación en el **paquete de salida**: el paquete `main` de
 los analizados que llama a `netman.Run` (con el nombre con el que importa
 `github.com/gucodero/netman`; un import `_` o `.` no cuenta). `main` solo
 llama a `netman.Run()`, así que compila antes de que exista ningún archivo
-generado. netman busca el paquete antes de generar, sin compilar, y por eso
-puede correr desde el directorio de `main` o desde la raíz del módulo con
-`main` en `cmd/server`:
+generado. Puedes ejecutar netman desde el directorio de `main` o desde la
+raíz del módulo con `main` en `cmd/server`:
 
 ```
 app/
@@ -147,30 +130,10 @@ importan o está bajo el directorio actual, netman genera igual y lo avisa
 
 ## Lo que se genera
 
-`netman_gen.go` declara, en el paquete de salida:
-
-| Declaración | Qué hace |
-|---|---|
-| un `init` | registra la aplicación con `netman.Register`: los singletons eager (`newmanStart`), la configuración (`netmanConfig`), el router (`netmanRouter`) y el cierre (`newmanClose`), que `netman.Run()` usa en ese orden. Solo va en un paquete `main` |
-| `netmanConfig() (netman.Config, error)` | llama a `NetmanConfig` con sus módulos, o devuelve `netman.Config{}` si la app no la declara |
-| `netmanRouter() (http.Handler, error)` | construye los middlewares y arma el router; `netman.Run()` lo usa y no arranca si falla |
-| `netmanHandler() http.Handler` | el router, para probar con `httptest`: `netman.Handler(netman.Config{}, netmanHandler())` |
-| una función por ruta | abre el scope de la petición (`newmanBeginScope(r.Context(), r)`), corre los guards, lee y valida `In`, llama al handler y cierra el scope con su error (`End(err)`) antes de responder |
-
-En la app de `init`, el router de `cmd/server/netman_gen.go` conecta
-`GET /hello/{name}` con `HelloController.Greet` en `internal/hello/api`.
-La función generada para la ruta abre el scope, lee el nombre y la opción
-`shout`, valida la entrada y llama al controller. Cierra el scope con
-`s.End(err)` antes de responder. Si una ruta tiene guards, corren dentro
-del scope y antes de leer la entrada.
-
-<Aside type="note">
-  El contenido de los archivos generados **no es API**: puede cambiar con
-  cualquier versión de netman, y por eso se vuelven a generar al actualizar.
-  Las aplicaciones pueden usar los nombres generados `netmanHandler` y
-  `newNetmanClient`. El código generado usa `Param`, `Invalid`, `BadParam`,
-  `DecodeJSON`, `Respond`, `Register` y `App` del paquete `netman`.
-</Aside>
+`netman_gen.go` conecta tus rutas con sus handlers. En las pruebas puedes
+usar `netmanHandler()` con `httptest` y obtener la configuración de tu
+servidor con `netmanConfig()`. Ambos usos se muestran en
+[Pruebas](/netman/guias/pruebas/).
 
 Además:
 
@@ -183,28 +146,7 @@ Además:
 - `openapi.json` describe la API en OpenAPI 3.1 (ver
   [OpenAPI](/netman/guias/openapi/)).
 
-## Lo que tu código puede usar de newman
-
-El código de la aplicación puede usar además lo que declaran los archivos de
-newman, por ejemplo en un subcomando de `main` que quiere los módulos sin el
-servidor:
-
-- `newmanStart()` y `newmanClose()`: construyen los singletons eager y los
-  cierran.
-- `newmanInstance`, los módulos.
-- `newmanContainer()`, el contenedor.
-- `newmanBeginScope(ctx, r)`, un scope con los valores de `NewmanScope`: un
-  contexto y una petición.
-- Los constructores de los módulos desde structs, como
-  `api.NewHelloController(...)` y `data.NewGreetingRepository(...)` en
-  la feature `hello`.
-- En las pruebas, `newmanReplace(t)`, que reemplaza módulos mientras dura la
-  prueba.
-
-Un nombre que se les parece y que newman no declara es un error como el del
-compilador: `undefined: newmanOther`, de tagman (TM001) o de netman (NT001).
-
-### Nombres reservados
+## Nombres reservados
 
 - Una app de netman **no declara `NewmanApplication`** (NT004): su entrada es
   `netman.Run()`.
@@ -220,9 +162,7 @@ compilador: `undefined: newmanOther`, de tagman (TM001) o de netman (NT001).
   paquete de salida y en sus pruebas; un `serve` que declara una función de
   una prueba no cuenta.
 - **`netman.Register` y `netman.App` son del código generado**: usarlos en el
-  paquete de salida o en sus pruebas es un error (NT014), porque
-  `netman_gen.go` ya registra la aplicación y un segundo registro hace
-  `panic`. Real, con `netman.Register(netman.App{})` en `main`:
+  paquete de salida o en sus pruebas es un error (NT014). Usa `netman.Run()` como punto de entrada. Real, con `netman.Register(netman.App{})` en `main`:
 
   ```
   cmd/server/main.go:9:2: netman: netman.Register is for code generated by netman; delete this use (NT014)
@@ -231,21 +171,9 @@ compilador: `undefined: newmanOther`, de tagman (TM001) o de netman (NT001).
   	netman_gen.go registers the application; main calls netman.Run()
   ```
 
-### Límites
+## Límites
 
-tagman corre antes de que newman declare lo que hay en sus archivos, y deja
-pasar el código de la aplicación que lo usa solo por el nombre. De ahí salen
-dos restricciones, que no alcanzan a las pruebas:
-
-- **Un struct que embebe un tipo de `newman_gen.go` no puede usar lo que
-  recibe de él.** Con `type unit struct{ *newmanScope }`, `u.End(err)` es
-  `u.End undefined (type unit has no field or method End)` (TM001). Con un
-  campo con nombre, `u.scope.End(err)`, funciona.
-- **Un campo con tag `validate` no puede tener un tipo que use uno de esos
-  identificadores**, ni directamente ni dentro de otro tipo: tagman todavía
-  no sabe qué reglas admite (TM004).
-
-La lista completa está en [Límites](/netman/referencia/limites/).
+Consulta las [restricciones de generación](/netman/referencia/limites/#compatibilidad-con-tagman-y-newman).
 
 ## Ver también
 

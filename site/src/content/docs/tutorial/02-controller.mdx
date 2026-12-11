@@ -137,20 +137,8 @@ netman: written netman_gen_test.go`}
 Si tienes `netman dev` corriendo, no hace falta: genera y reinicia solo al
 ver el cambio.
 
-newman escribió el constructor del controller en
-`internal/tasks/api/newman_structs_gen.go`. Fíjate en que llama a `Init`:
-
-<TutorialCode step="02-controller" file="internal/tasks/api/newman_structs_gen.go" mark={[9]} />
-
-Y netman registró la ruta en `netman_gen.go`, con su función:
-
-<TutorialCode step="02-controller" file="cmd/server/netman_gen.go" collapse="1-72" mark={[77, 94, 95, 99]} />
-
-- **Línea 77**: `GET /tasks` en el router de `net/http`.
-- **Línea 94**: el `In` de la ruta, que aquí no se llena con nada.
-- **Línea 95**: pide el controller a newman. Como es singleton, siempre es el
-  mismo.
-- **Línea 99**: llama a tu `List`.
+Después de generar, `GET /tasks` llama a `List`. El controller singleton
+conserva sus tareas entre peticiones.
 
 Ordena `go.mod` y corre las pruebas:
 

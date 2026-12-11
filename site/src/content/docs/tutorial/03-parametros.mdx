@@ -130,16 +130,9 @@ netman: written netman_gen_test.go
 ok  	example.com/tareas/cmd/server	0.291s`}
 />
 
-Mira cómo lee netman los parámetros en `netman_gen.go`:
-
-<TutorialCode step="03-parametros" file="cmd/server/netman_gen.go" collapse={["1-94", "124-135"]} mark="{97-117,138-146}" />
-
-- **Línea 98**: solo lee `done` si viene. Si no, `Done` se queda en `false`.
-  Lo mismo vale para las cabeceras (línea 109) y las cookies.
-- **Líneas 102, 113 y 142**: si un valor no se puede convertir, responde un
-  **400** con el parámetro, y tu handler no llega a correr.
-- **Línea 106**: un slice junta todos los valores de `tag`.
-- **Línea 139**: el `{id}` sale de `r.PathValue`, de `net/http`.
+Si omites `done`, `Done` conserva su valor cero (`false`). Los valores
+repetidos de `tag` se reúnen en un slice. Un parámetro que no se puede
+convertir devuelve **400** antes de llamar a tu handler.
 
 ## Los tipos que netman sabe leer
 

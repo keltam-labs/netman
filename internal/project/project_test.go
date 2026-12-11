@@ -326,7 +326,7 @@ func TestInitNewModule(t *testing.T) {
 	t.Setenv("GOFLAGS", "")
 	t.Setenv("GOWORK", "off")
 	build := &debug.BuildInfo{
-		Main: debug.Module{Path: Modules[0], Version: "v0.3.0"},
+		Main: debug.Module{Path: Modules[0], Version: "v0.1.0"},
 		Deps: []*debug.Module{
 			{Path: Modules[1], Version: "v0.6.0"},
 			{Path: Modules[2], Version: "v0.2.0", Replace: &debug.Module{Path: "../tagman"}},
@@ -359,15 +359,15 @@ func TestInitNewModule(t *testing.T) {
 		t.Errorf("go.mod: %q, %v", b, err)
 	}
 	want := []string{
-		"get " + Modules[0] + "@v0.3.0 " + Modules[1] + "@v0.6.0 " + Modules[2] + "@latest",
-		"get -tool " + Tool + "@v0.3.0",
+		"get " + Modules[0] + "@v0.1.0 " + Modules[1] + "@v0.6.0 " + Modules[2] + "@latest",
+		"get -tool " + Tool + "@v0.1.0",
 	}
 	if !slices.Equal(gets, want) {
 		t.Errorf("go get ran as\n%s\nwant\n%s", strings.Join(gets, "\n"), strings.Join(want, "\n"))
 	}
 	for _, line := range []string{
 		"netman: written go.mod of example.com/app\n",
-		"netman: required " + Modules[0] + "@v0.3.0 " + Modules[1] + "@v0.6.0 " + Modules[2] + "@latest\n",
+		"netman: required " + Modules[0] + "@v0.1.0 " + Modules[1] + "@v0.6.0 " + Modules[2] + "@latest\n",
 	} {
 		if !strings.Contains(log, line) {
 			t.Errorf("the log has no %q:\n%s", line, log)
@@ -387,7 +387,7 @@ func TestInitNewModule(t *testing.T) {
 	// The tool is of the netman that go.mod requires, not of the one that
 	// runs, and what go.mod requires is not asked for again.
 	dir = t.TempDir()
-	gomod := "module example.com/old\n\ngo 1.26.0\n\nrequire " + Modules[0] + " v0.2.0\n"
+	gomod := "module example.com/existing\n\ngo 1.26.0\n\nrequire " + Modules[0] + " v0.1.1\n"
 	if err := os.WriteFile(filepath.Join(dir, "go.mod"), []byte(gomod), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -397,7 +397,7 @@ func TestInitNewModule(t *testing.T) {
 	}
 	want = []string{
 		"get " + Modules[1] + "@v0.6.0 " + Modules[2] + "@latest",
-		"get -tool " + Tool + "@v0.2.0",
+		"get -tool " + Tool + "@v0.1.1",
 	}
 	if !slices.Equal(gets, want) {
 		t.Errorf("go get ran as\n%s\nwant\n%s", strings.Join(gets, "\n"), strings.Join(want, "\n"))
@@ -427,23 +427,23 @@ func TestVersion(t *testing.T) {
 		want string
 	}{
 		{"no build information", nil, netman, "latest"},
-		{"go install of a version", main("v0.3.0", nil), netman, "v0.3.0"},
-		{"repository at a tag", main("v0.3.0", repository), netman, "v0.3.0"},
+		{"go install of a version", main("v0.1.0", nil), netman, "v0.1.0"},
+		{"repository at a tag", main("v0.1.0", repository), netman, "v0.1.0"},
 		{"repository at a prerelease", main("v1.0.0-rc.1", repository), netman, "v1.0.0-rc.1"},
 		{"repository without version control", main("(devel)", nil), netman, "latest"},
 		{"no version", main("", nil), netman, "latest"},
-		{"repository with changes", main("v0.3.0+dirty", repository), netman, "latest"},
+		{"repository with changes", main("v0.1.0+dirty", repository), netman, "latest"},
 		{"repository at a commit without a tag", main(pseudo, repository), netman, "latest"},
 		{"the same with changes", main(pseudo+"+dirty", repository), netman, "latest"},
 		{"repository without tags", main("v0.0.0-20261206014614-4f61f9799927", repository), netman, "latest"},
 		{"repository after a prerelease", main("v1.0.0-rc.1.0.20261206014614-4f61f9799927", repository), netman, "latest"},
 		{"go run at a commit", main(pseudo, nil), netman, pseudo},
-		{"dependency", main("v0.3.0", repository), newman, "v0.6.0"},
+		{"dependency", main("v0.1.0", repository), newman, "v0.6.0"},
 		{"dependency of a build without version", main("(devel)", nil), newman, "v0.6.0"},
 		{"dependency at a commit", dep(debug.Module{Path: newman, Version: pseudo}), newman, pseudo},
 		{"dependency replaced", dep(debug.Module{Path: newman, Version: "v0.6.0", Replace: &debug.Module{Path: "../newman"}}), newman, "latest"},
-		{"netman as a dependency", dep(debug.Module{Path: netman, Version: "v0.3.0"}), netman, "v0.3.0"},
-		{"module that is not in the build", main("v0.3.0", repository), "github.com/gucodero/tagman", "latest"},
+		{"netman as a dependency", dep(debug.Module{Path: netman, Version: "v0.1.0"}), netman, "v0.1.0"},
+		{"module that is not in the build", main("v0.1.0", repository), "github.com/gucodero/tagman", "latest"},
 	} {
 		if got := version(c.bi, c.mod); got != c.want {
 			t.Errorf("%s: version is %s, want %s", c.name, got, c.want)

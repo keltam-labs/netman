@@ -31,6 +31,7 @@ import (
 	"github.com/gucodero/netman/gen"
 	"github.com/gucodero/netman/internal/analysis"
 	"github.com/gucodero/netman/internal/codegen"
+	"github.com/gucodero/netman/internal/diag"
 )
 
 // Options says what to serve.
@@ -306,7 +307,7 @@ func begin(ctx context.Context, generate bool, cycle func(context.Context, bool)
 }
 
 func cyclePanic(r any) error {
-	return fmt.Errorf("netman dev: internal error: panic: %v\n\n%s\nplease report it at https://github.com/gucodero/netman/issues", r, debug.Stack())
+	return fmt.Errorf("netman dev: internal error: panic: %v\n\n%s\nplease report it to netman support: %s", r, debug.Stack(), diag.SupportURL)
 }
 
 type runner struct {

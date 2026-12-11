@@ -2,7 +2,8 @@
 # https://gucodero.github.io/netman/
 #
 # En cada pull request verifica el código del tutorial y construye el sitio;
-# en main (y a mano, con workflow_dispatch) además lo despliega.
+# en main (también con workflow_dispatch) publica la guía en el repositorio
+# público gucodero/gucodero.github.io, bajo netman/.
 name: Pages
 
 on:
@@ -55,9 +56,12 @@ jobs:
       # Falla con un enlace interno roto (starlight-links-validator).
       - name: npm run build
         run: npm run build
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
+          name: netman-docs
           path: site/dist
+          if-no-files-found: error
 
   deploy:
     name: Desplegar
@@ -70,12 +74,55 @@ jobs:
     concurrency:
       group: pages
       cancel-in-progress: false
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: netman-docs
+          path: site/dist
+      - name: Comprobar que la guía no tiene marcadores pendientes
+        shell: bash
+        run: |
+          test -s site/dist/index.html
+          if LC_ALL=C grep -rEl '\{\{[A-Z][A-Z0-9_]*\}\}' site/dist; then
+            echo "::error::La guía contiene marcadores sin resolver. Sustitúyelos antes de publicar."
+            exit 1
+          else
+            status=$?
+            if [ "$status" -ne 1 ]; then
+              echo "::error::No se pudo comprobar si la guía contiene marcadores sin resolver."
+              exit "$status"
+            fi
+          fi
+      - name: Publicar netman con Git
+        shell: bash
+        env:
+          DOCS_DEPLOY_KEY: ${{ secrets.DOCS_DEPLOY_KEY }}
+        run: |
+          deploy_dir="$(mktemp -d)"
+          trap 'rm -rf -- "$deploy_dir"' EXIT
+          key="$deploy_dir/deploy_key"
+          (umask 077; printf '%s\n' "$DOCS_DEPLOY_KEY" > "$key")
+          unset DOCS_DEPLOY_KEY
+          export GIT_SSH_COMMAND="ssh -i \"$key\" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=\"$deploy_dir/known_hosts\""
+
+          public_repo="$deploy_dir/public"
+          git clone --depth 1 --branch main git@github.com:gucodero/gucodero.github.io.git "$public_repo"
+          git -C "$public_repo" config user.name 'github-actions[bot]'
+          git -C "$public_repo" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          rm -rf -- "$public_repo/netman"
+          mkdir "$public_repo/netman"
+          cp -a site/dist/. "$public_repo/netman/"
+
+          git -C "$public_repo" add -f -A -- netman/
+          if git -C "$public_repo" diff --cached --quiet --exit-code; then
+            exit 0
+          fi
+          git -C "$public_repo" commit -m "Deploy netman documentation"
+          # Another product may deploy to the same repository at the same time.
+          for _ in 1 2 3; do
+            if git -C "$public_repo" push origin HEAD:main; then
+              exit 0
+            fi
+            git -C "$public_repo" pull --rebase origin main
+          done
+          exit 1

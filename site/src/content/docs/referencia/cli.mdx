@@ -34,7 +34,7 @@ netman dev [-addr a] [-tags t] [packages] [-- arguments of the application]
 
 | Comando | Qué hace | Paquetes por defecto |
 |---|---|---|
-| `netman`, `netman generate` | corre tagman, newman y el generador de netman, y escribe sus archivos solo si todo está bien y el resultado compila | `.` |
+| `netman`, `netman generate` | actualiza los archivos generados si la aplicación pasa las comprobaciones | `.` |
 | [`netman init`](#netman-init) | escribe una aplicación nueva | `./...` |
 | [`netman new`](#netman-new) | crea una feature o una pieza de una feature | `./...` para las piezas |
 | [`netman catalog`](#netman-catalog) | escribe o comprueba el catálogo de la aplicación | `./...` |
@@ -93,8 +93,7 @@ quedan fuera del servidor generado.
 
 ### Qué escribe
 
-`netman` corre en memoria tagman, newman y netman, compila el resultado una
-vez y escribe los archivos solo si todo está bien:
+Estos son los archivos que actualiza el comando:
 
 | Archivo | Generador | Dónde |
 |---|---|---|
@@ -116,8 +115,7 @@ vez y escribe los archivos solo si todo está bien:
 
 netman genera la aplicación en el **paquete de salida**: el paquete `main`
 de los analizados que llama a `netman.Run` (con el nombre con el que importa
-`github.com/gucodero/netman`; un import `_` o `.` no cuenta). Lo busca antes
-de generar, sin compilar, así que `main` puede estar en el directorio actual
+`github.com/gucodero/netman`; un import `_` o `.` no cuenta). `main` puede estar en el directorio actual
 o debajo, como en `cmd/server`:
 
 | Desde | Comando | Paquete de salida |
@@ -207,9 +205,10 @@ códigos están en [Diagnósticos](/netman/referencia/diagnosticos/).
 
 <Terminal
   commands="go run github.com/gucodero/netman/cmd/netman -explain NT201"
-  output={`NT201 (error): Campo de In sin origen, con varios o mal escrito
-https://github.com/gucodero/netman/blob/main/README.md#diagnósticos`}
+  output={`NT201 (error): Campo de In sin origen, con varios o mal escrito`}
 />
+
+El ejemplo muestra la primera línea. Consulta el código en [Diagnósticos](/netman/referencia/diagnosticos/#nt201).
 
 Solo explica códigos de netman (`NTxxx`). Con un código desconocido dice
 dónde buscar los otros:
@@ -379,7 +378,7 @@ en macOS y Linux (también dentro de WSL). El detalle está en
 <CardGrid>
   <LinkCard title="Salida JSON" description="La forma de -json e -inspect, campo por campo." href="/netman/referencia/json/" />
   <LinkCard title="Diagnósticos" description="Cada código NTxxx, su severidad y -explain." href="/netman/referencia/diagnosticos/" />
-  <LinkCard title="Cómo funciona el generador" description="tagman, newman y netman en memoria, una compilación." href="/netman/guias/generador/" />
+  <LinkCard title="Generar la aplicación" description="Comandos y archivos generados." href="/netman/guias/generador/" />
   <LinkCard title="Tutorial: a producción" description="-check en CI, -json e -inspect con la app de tareas." href="/netman/tutorial/13-produccion/" />
 </CardGrid>
 

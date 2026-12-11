@@ -174,8 +174,3 @@ export function readRecording(step: string): Recording {
 	}
 	return rec;
 }
-
-/** Un enlace al archivo en GitHub. */
-export function githubUrl(step: string, file: string): string {
-	return `https://github.com/gucodero/netman/blob/main/site/tutorial/${step}/${file}`;
-}

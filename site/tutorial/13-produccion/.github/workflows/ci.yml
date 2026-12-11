@@ -11,12 +11,25 @@ permissions:
 
 jobs:
   check:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    env:
+      GOPRIVATE: github.com/gucodero/netman
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
+      - name: Configurar acceso de lectura a netman
+        env:
+          NETMAN_READ_TOKEN: ${{ secrets.NETMAN_READ_TOKEN }}
+        run: |
+          if [ -z "$NETMAN_READ_TOKEN" ]; then
+            echo "::error::Configura el secreto NETMAN_READ_TOKEN con acceso de lectura al repositorio de netman."
+            exit 1
+          fi
+          umask 077
+          printf 'machine github.com login x-access-token password %s\n' "$NETMAN_READ_TOKEN" > ~/.netrc
       - name: gofmt -l .
         run: test -z "$(gofmt -l . | tee /dev/stderr)"
       # Falla si un archivo generado (netman_gen.go, openapi.json...) no es

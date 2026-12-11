@@ -123,19 +123,8 @@ Hay dos reglas:
   guard responde un 401, la respuesta también pasa por los middlewares, y
   lleva `Cache-Control: no-store`.
 
-Lo puedes ver en el router que genera netman, en `netman_gen.go`:
-
-<TutorialCode step="09-middlewares" file="cmd/server/netman_gen.go" collapse="1-75" mark="{79-87}" />
-
-- `newmanInstance.noStoreMiddleware()` construye `NoStoreMiddleware` **una
-  sola vez**, al armar el router. Por eso un módulo middleware tiene que ser
-  singleton: no puede depender de algo de la petición (NT303). Si no se
-  puede construir, la app no arranca: `netman.Run()` sale con 1 y
-  `netman: building the router` en el log.
-- `mw0.Wrap(api.AllowAnyOrigin(...))`: el del controller envuelve al de la
-  ruta, que envuelve al handler.
-- `POST /tasks` solo lleva `mw0.Wrap(...)`: sus guards corren dentro del
-  handler, más adentro.
+Un módulo middleware debe ser singleton (NT303). Si falla su creación,
+`netman.Run()` sale con 1 y registra `netman: building the router`.
 
 <Aside type="tip" title="¿Guard o middleware?">
   Usa un **guard** para decidir si la petición sigue: corre dentro del scope

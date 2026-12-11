@@ -50,19 +50,17 @@ Node, así que `netman dev` hace solo el trabajo necesario:
 
 <Steps>
 
-1. **Socket abierto.** Abre el socket (`-addr`, o `:$PORT`, o `:8080`) y se lo
-   pasa a cada proceso nuevo. Durante el reinicio, las peticiones esperan en
-   vez de fallar. Mientras no compiló ninguna versión, también esperan en el
-   socket.
+1. **Dirección disponible durante la recarga.** `netman dev` mantiene abierta
+   la dirección de escucha (`-addr`, o `:$PORT`, o `:8080`). Las peticiones
+   esperan durante el reinicio y mientras se compila la primera versión.
 
 2. **Sin generar si no hace falta.** Si solo cambió el cuerpo de una función
    fuera de un paquete `main`, no genera: compila y reinicia. Si cambió
    cualquier otra cosa, vuelve a generar todo (ver la
    [tabla](#qué-cuenta-como-cambio)).
 
-3. **Sin reescribir lo que no cambió.** Un archivo generado que queda igual no
-   se reescribe, para no invalidar la caché de compilación de Go. Así, Go
-   recompila solo los paquetes afectados.
+3. **Sin reescribir lo que no cambió.** Si el contenido de un archivo
+   generado queda igual, netman conserva el archivo sin reescribirlo.
 
 4. **Cancelar lo viejo.** Si otro archivo cambia durante una generación o un
    build, cancela ese trabajo y empieza de nuevo.
@@ -78,7 +76,7 @@ Node, así que `netman dev` hace solo el trabajo necesario:
 ## Qué cuenta como cambio
 
 `netman dev` revisa los `.go`, `newman.yaml`, `go.mod` y `go.sum` del módulo,
-sin contar los archivos generados. Los revisa cada 300 ms.
+sin contar los archivos generados.
 
 | Cambio | Genera | Compila y reinicia |
 |---|---|---|
@@ -94,12 +92,6 @@ sin contar los archivos generados. Los revisa cada 300 ms.
 | un test de otro paquete | no | no |
 | un archivo generado (`netman_gen.go`, `netman_gen_test.go`, `netman_scope_gen.go`, `newman_gen.go`, `newman_structs_gen.go`, `tagman_gen.go`) | no | no |
 
-- En los archivos de un paquete `main` que no son tests, el generador lee
-  también los cuerpos: la llamada a `netman.Run`, que marca el paquete de
-  salida, y los usos de `serve` ([NT011](/netman/referencia/diagnosticos/#nt011)).
-  Por eso cualquier cambio en ellos genera.
-- De los tests solo cuentan los del paquete de salida, y solo por lo que
-  declaran, que el generador lee.
 - Una generación que falló queda pendiente: el siguiente cambio genera aunque
   solo toque un cuerpo.
 - No revisa los directorios que empiezan con `.` o `_`, `testdata`, `vendor`,
@@ -152,8 +144,7 @@ arranca.
 
 ## El socket y el apagado
 
-`netman dev` le pasa a cada proceso dos descriptores, con dos variables de
-entorno que el runtime lee en `netman.Serve`:
+`netman.Serve` reconoce estas variables de entorno de `netman dev`:
 
 | Variable | Constante | Qué es |
 |---|---|---|
@@ -174,15 +165,9 @@ El runtime está en [Runtime](/netman/referencia/runtime/#el-socket-de-netman-de
 
 ## Windows
 
-Pasar el socket solo funciona en macOS y Linux. En Windows `netman dev`
-termina de inmediato con este error:
-
-```
-netman: netman dev does not run on Windows: it hands its socket to the application, which Windows does not allow; use WSL, or run go generate ./... and go run . after each change
-```
-
-Dentro de WSL es Linux, y funciona. El resto de netman (generar, compilar,
-probar) funciona en cualquier sistema.
+`netman dev` está disponible en macOS y Linux, incluido WSL. En Windows
+termina de inmediato con un error. Puedes usar WSL o ejecutar
+`go generate ./...` y `go run ./cmd/server` después de cada cambio.
 
 <Aside type="tip">
 `netman dev` es para desarrollar. En producción, compila el binario con
@@ -198,6 +183,6 @@ binario sale con 1 al arrancar (`netman: no application is registered`):
 <CardGrid>
   <LinkCard title="Tutorial: instalación" description="netman init y netman dev con la primera app." href="/netman/tutorial/01-instalacion/" />
   <LinkCard title="CLI" description="Los demás comandos y sus flags." href="/netman/referencia/cli/" />
-  <LinkCard title="Cómo funciona el generador" description="Qué hace cada generación." href="/netman/guias/generador/" />
+  <LinkCard title="Generar la aplicación" description="Qué hace cada generación." href="/netman/guias/generador/" />
   <LinkCard title="Límites" description="Dónde corre netman y qué queda fuera." href="/netman/referencia/limites/" />
 </CardGrid>

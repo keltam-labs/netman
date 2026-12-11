@@ -14,11 +14,9 @@
  * - lang?: string           lenguaje (por defecto, según la extensión).
  * - lineNumbers?: boolean   números de línea (por defecto, true).
  * - collapse?: string | string[]  rangos que se muestran plegados, p. ej. "1-12".
- * - source?: boolean        enlace al archivo en GitHub debajo (por defecto, true).
  */
 import { Code } from '@astrojs/starlight/components';
 import {
-	githubUrl,
 	langFor,
 	readFile,
 	toMarkers,
@@ -36,7 +34,6 @@ interface Props {
 	lang?: string;
 	lineNumbers?: boolean;
 	collapse?: string | string[];
-	source?: boolean;
 }
 
 const {
@@ -49,7 +46,6 @@ const {
 	lang,
 	lineNumbers = true,
 	collapse,
-	source = true,
 } = Astro.props;
 
 const code = trimFinalNewline(readFile(step, file, 'TutorialCode'));
@@ -66,13 +62,6 @@ const code = trimFinalNewline(readFile(step, file, 'TutorialCode'));
 		showLineNumbers={lineNumbers}
 		collapse={collapse}
 	/>
-	{
-		source && (
-			<a class="nm-source nm-plain-link" href={githubUrl(step, file)}>
-				site/tutorial/{step}/{file}
-			</a>
-		)
-	}
 </div>
 
 <style>
@@ -81,17 +70,5 @@ const code = trimFinalNewline(readFile(step, file, 'TutorialCode'));
 	}
 	.nm-tutorial-code :global(.expressive-code) {
 		margin: 0;
-	}
-	.nm-source {
-		display: inline-block;
-		margin-top: 0.4rem;
-		font-family: var(--__sl-font-mono);
-		font-size: var(--sl-text-2xs);
-		color: var(--nm-text-muted);
-		text-decoration: none;
-	}
-	.nm-source:hover {
-		color: var(--sl-color-text-accent);
-		text-decoration: underline;
 	}
 </style>

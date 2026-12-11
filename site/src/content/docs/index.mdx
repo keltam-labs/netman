@@ -1,12 +1,12 @@
 ---
 title: 'APIs REST en Go, generadas al compilar'
-description: Framework para APIs REST en Go inspirado en NestJS y Angular, con la inyección de dependencias de newman y la validación de tagman. Todo se genera al compilar, sin reflection.
+description: Framework para APIs REST en Go inspirado en NestJS y Angular, con la inyección de dependencias de newman y la validación de tagman. Actualiza tu API con go generate.
 template: splash
 pagefind: false
 editUrl: false
 hero:
   title: 'APIs REST en Go, <span class="nm-gradient-text">generadas al compilar</span>'
-  tagline: 'Framework para APIs REST en Go inspirado en NestJS y Angular: controllers, services, repositories, guards y middlewares, con la inyección de dependencias de <a href="https://github.com/gucodero/newman">newman</a> y la validación de <a href="https://github.com/gucodero/tagman">tagman</a>. <strong>Todo se genera al compilar, sin reflection.</strong>'
+  tagline: 'Framework para APIs REST en Go inspirado en NestJS y Angular: controllers, services, repositories, guards y middlewares, con la inyección de dependencias de <a href="https://github.com/gucodero/newman">newman</a> y la validación de <a href="https://github.com/gucodero/tagman">tagman</a>. <strong>Actualiza tu API con go generate.</strong>'
   image:
     file: ../../assets/gopher.svg
     alt: 'El gopher de netman: un cartero con bolso y un sobre 200'
@@ -26,7 +26,6 @@ import QuickStart from '../../components/home/QuickStart.astro';
 import Features from '../../components/home/Features.astro';
 import Ecosystem from '../../components/home/Ecosystem.astro';
 import Cta from '../../components/home/Cta.astro';
-import Pipeline from '../../components/Pipeline.astro';
 
 <Section eyebrow="Empezar" title="Una API en tres comandos">
   Con Go 1.26 o superior. `netman dev` funciona en macOS y Linux (en Windows, dentro de WSL).
@@ -104,11 +103,9 @@ func main() { netman.Run() }
   </TabItem>
 </Tabs>
 
-<Section eyebrow="El generador" title="tagman → newman → netman">
-  La línea `//go:generate` corre los tres generadores en ese orden, en memoria. Compila el resultado una sola vez y escribe los archivos solo si todo está bien.
+<Section eyebrow="Generación" title="Actualiza la API con go generate">
+  Ejecuta `go generate ./...` tras cambiar tus rutas, tipos o configuración. Guarda los archivos generados junto con tu código y compruébalos en CI con `netman -check ./...`.
 </Section>
-
-<Pipeline />
 
 <Section eyebrow="Decisiones" title="Pocas piezas, una forma de usarlas">
   Lo que netman decide por ti, para que el código de cada API se parezca al de las demás.
@@ -116,8 +113,8 @@ func main() { netman.Run() }
 
 <Features />
 
-<Section eyebrow="Ecosistema" title="Tres herramientas, cada una usable sola">
-  netman corre sobre newman y tagman. Cada uno tiene su propio generador y su propio repositorio.
+<Section eyebrow="Ecosistema" title="Validación e inyección de dependencias">
+  Usa las reglas de validación de tagman y configura los módulos de tu aplicación con newman.
 </Section>
 
 <Ecosystem />

@@ -22,10 +22,8 @@ if !res.OK() { ... }   // problemas en el código: res.Diagnostics
 err = res.Write()      // o res.Apply(), o res.Check(), como -check
 ```
 
-`gen.Run` corre en memoria tagman (los `Validate`), newman (el contenedor) y
-netman (el registro de la aplicación, `NewmanScope` y las rutas). Cada uno ve
-lo que generaron los anteriores; los paquetes se compilan una vez con todo, y
-nada se escribe hasta que llamas a `Write` o a `Apply`.
+`gen.Run` devuelve los diagnósticos, los archivos y, si se solicita,
+la descripción de la API. Llama a `Write` o `Apply` para guardar los cambios.
 
 ## Un programa completo
 
@@ -127,7 +125,7 @@ Cuando hay errores, solo trae `Diagnostics`.
 | Método | Qué hace |
 |---|---|
 | `OK() bool` | `true` si no hay errores, y los archivos se pueden escribir |
-| `Write() error` | escribe los archivos y borra los que ya no se generan; un archivo que ya tiene su contenido no se toca, y así se conserva la caché de compilación de su paquete |
+| `Write() error` | escribe los archivos y borra los que ya no se generan. Conserva los archivos cuyo contenido sigue igual |
 | `Apply() ([]FileStatus, error)` | escribe como `Write` y devuelve qué hizo con cada archivo, en el orden de `Files`: `Written`, `Removed` o `UpToDate`; un archivo que ya no se genera y ya no existía no se lista; si falla, devuelve lo que hizo antes del error, con el error |
 | `Check() ([]FileStatus, error)` | compara los archivos con los del disco, sin escribir; lista todos, en el orden de `Files`; uno que ya no se genera y ya no existe es `UpToDate` |
 | `Overlay() map[string][]byte` | los archivos para un paso posterior: las fuentes nuevas, y los que hay que borrar como archivos Go con solo su cláusula `package` |
@@ -204,9 +202,7 @@ nombres JSON están en [Salida JSON](/netman/referencia/json/#program).
 | `netman -inspect -check ./...` | `Run`, `Check` y `Program` |
 
 <Aside type="note">
-`gen` es API de netman: un cambio incompatible se anota en el
-[CHANGELOG](https://github.com/gucodero/netman/blob/main/CHANGELOG.md). Ver
-[Versiones](/netman/referencia/versiones/). La forma de `Program.Newman` y
+Consulta la política de compatibilidad en [Versiones](/netman/referencia/versiones/). La forma de `Program.Newman` y
 `Program.Tagman` sigue las versiones de newman y tagman.
 </Aside>
 
@@ -215,6 +211,6 @@ nombres JSON están en [Salida JSON](/netman/referencia/json/#program).
 <CardGrid>
   <LinkCard title="CLI" description="El comando netman, que usa gen." href="/netman/referencia/cli/" />
   <LinkCard title="Salida JSON" description="Los mismos datos, como JSON." href="/netman/referencia/json/" />
-  <LinkCard title="Cómo funciona el generador" description="Qué hace cada generador y en qué orden." href="/netman/guias/generador/" />
+  <LinkCard title="Generar la aplicación" description="Comandos y archivos generados." href="/netman/guias/generador/" />
   <LinkCard title="Diagnósticos" description="Los códigos de Diagnostic.Code." href="/netman/referencia/diagnosticos/" />
 </CardGrid>

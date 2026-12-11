@@ -1,8 +1,7 @@
 {
 	"$comment": "Generado por site/tools/diagnostics.mjs (npm run diagnostics): no editar a mano.",
 	"source": "netman -explain",
-	"version": "v0.13.0",
-	"docUrl": "https://github.com/gucodero/netman/blob/main/README.md#diagnósticos",
+	"version": "v0.1.0",
 	"codes": [
 		{
 			"code": "NT001",

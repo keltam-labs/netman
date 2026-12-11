@@ -3,9 +3,9 @@
 > **Decisiones del 2026-12-06.** La estructura por features, `netman new`
 > y los avisos de capas salen en netman v0.6.0. El retiro de `serve()` y
 > el cambio de severidad de NT010 y NT011 se reservan para v0.7.0.
-> La referencia del código actual es netman v0.5.0 con la guía y newman
-> v0.7.0 (`CHANGELOG.md:12`, `go.mod:6`). Las rutas de newman se citan
-> relativas a su módulo v0.7.0.
+> La referencia vigente es el [README](../README.md). El diseño se escribió
+> sobre newman v0.7.0. Las rutas de newman se citan relativas a esa versión
+> de su módulo.
 
 ## 1. Resumen y decisiones aprobadas
 

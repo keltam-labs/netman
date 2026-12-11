@@ -121,15 +121,8 @@ netman: written netman_gen.go
 ok  	example.com/tareas/cmd/server	0.359s`}
 />
 
-Qué cambia en los archivos generados:
-
-- `netman_gen.go`: `netmanConfig()` ya no devuelve `netman.Config{}`, sino lo
-  que devuelve tu `NetmanConfig`. `netman.Run()` la llama después de crear
-  los singletons; si falla, no arranca.
-- `newman_gen.go` registra `*Settings` como singleton.
-- Las rutas del router no cambian: el prefijo da las mismas rutas completas.
-
-<TutorialCode step="10-configuracion" file="cmd/server/netman_gen.go" collapse={['1-56', '66-313']} mark="59-65" />
+Al arrancar, netman aplica tu `NetmanConfig` con los módulos singleton
+que recibe. El prefijo del controller conserva las mismas rutas completas.
 
 Si el entorno trae un valor que no es un número, `NewSettingsSingleton`
 devuelve un error y la app no arranca:
@@ -141,7 +134,7 @@ exit status 1`}
 />
 
 `netman.Run()` no arranca el servidor, cierra los singletons y sale con 1,
-con el motivo en el log: `netman: configuring the server` y el error. El README muestra cómo [probar el arranque](https://github.com/gucodero/netman/blob/main/README.md#pruebas-netmanclient).
+con el motivo en el log: `netman: configuring the server` y el error. Consulta cómo [probar el arranque](/netman/guias/pruebas/#el-arranque-main-en-un-proceso-hijo).
 
 <Aside type="note" title="Con netman dev">
   `netman dev` abre el socket él mismo (con `-addr`, o `:$PORT`, o `:8080`) y

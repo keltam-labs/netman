@@ -106,7 +106,6 @@ const data = {
 	$comment: 'Generado por site/tools/diagnostics.mjs (npm run diagnostics): no editar a mano.',
 	source: 'netman -explain',
 	version,
-	docUrl: 'https://github.com/gucodero/netman/blob/main/README.md#diagnósticos',
 	codes,
 };
 writeFileSync(out, JSON.stringify(data, null, '\t') + '\n');

@@ -3,9 +3,7 @@ title: MCP propio en memoria
 description: Genera y ejecuta el MCP del módulo con un grafo propio.
 ---
 
-import { Code } from '@astrojs/starlight/components';
-import entry from '../../../../../internal/project/template/cmd/mcp/main.go.tmpl?raw';
-import hook from '../../../../../internal/project/template/cmd/mcp/mcp.go.tmpl?raw';
+import TutorialCode from '../../../components/TutorialCode.astro';
 
 ## 1. Prepara el comando
 
@@ -17,7 +15,7 @@ desde la raíz. Crea el comando MCP y prepara sus dependencias de Go.
 netman mcp init ./cmd/mcp
 ```
 
-<Code lang="go" title="cmd/mcp/main.go" code={entry} />
+<TutorialCode step="01-instalacion" file="cmd/mcp/main.go" />
 
 Las rutas marcadas con `//netman:mcp` y los métodos de structs MCP se
 registran juntos. El saludo de la aplicación inicial ya está marcado.
@@ -27,7 +25,7 @@ registran juntos. El saludo de la aplicación inicial ya está marcado.
 El hook inicial deniega el acceso y devuelve un error antes de que el
 servidor escuche.
 
-<Code lang="go" title="cmd/mcp/mcp.go" code={hook} />
+<TutorialCode step="01-instalacion" file="cmd/mcp/mcp.go" />
 
 Configura `Authenticate` para verificar la identidad y `Authorize` para
 decidir qué puede listar y ejecutar cada actor. La política vuelve a
@@ -42,13 +40,11 @@ go run ./cmd/mcp
 
 Conecta tu cliente Streamable HTTP a `http://127.0.0.1:8081/mcp` con la
 credencial esperada por tu hook. Puedes listar y llamar a `hello_greet`
-con `{"path":{"name":"mundo"}}` sin arrancar la API. El proceso MCP
-despacha por el router interior y aplica los guards y middlewares de cada
-ruta. Un `NetmanConfig` en `cmd/mcp` puede cambiar la dirección y los
+con `{"path":{"name":"mundo"}}` sin arrancar la API. Los guards y middlewares de cada ruta también se aplican cuando la llamas
+desde MCP. Un `NetmanConfig` en `cmd/mcp` puede cambiar la dirección y los
 middlewares globales. `netman dev` sigue sirviendo la API con recarga.
 
-Ambos procesos construyen sus propios singletons y cierran sus grafos al
-apagar. Los providers compartidos deben estar en paquetes importables.
+Cada proceso tiene sus propios singletons. Los providers compartidos deben estar en paquetes importables.
 Los métodos de structs pueden recibir el contexto de llamada mediante
 Newman y `mcp.PrincipalFromContext` permite leer la identidad verificada.
 

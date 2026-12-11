@@ -766,11 +766,11 @@ func TestVerify(t *testing.T) {
 		t.Fatal(err)
 	}
 	const want = `netman_gen.go: NT901: netman generated code that does not compile: undefined: bugOfTheGenerator
-	please report it at https://github.com/gucodero/netman/issues
-	https://github.com/gucodero/netman/blob/main/README.md#diagnósticos
+	please report it to netman support: https://gucodero.github.io/netman/referencia/licencia/
+	https://gucodero.github.io/netman/referencia/diagnosticos/#todos-los-códigos
 netman_gen_test.go: NT901: netman generated code that does not compile: undefined: bugOfTheGenerator
-	please report it at https://github.com/gucodero/netman/issues
-	https://github.com/gucodero/netman/blob/main/README.md#diagnósticos
+	please report it to netman support: https://gucodero.github.io/netman/referencia/licencia/
+	https://gucodero.github.io/netman/referencia/diagnosticos/#todos-los-códigos
 newman_gen.go: NM901: newman generated code that does not compile: undefined: bugOfTheGenerator
 	https://github.com/gucodero/newman/blob/main/doc/diagnostics.md#nm901
 users/newman_structs_gen.go: NM901: newman generated code that does not compile: undefined: bugOfTheGenerator
@@ -801,7 +801,7 @@ func TestVerifyUserCode(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	const want = "main.go: NT001: undefined: notGenerated\n\thttps://github.com/gucodero/netman/blob/main/README.md#diagnósticos\n"
+	const want = "main.go: NT001: undefined: notGenerated\n\thttps://gucodero.github.io/netman/referencia/diagnosticos/#todos-los-códigos\n"
 	if got := verified(dir, got); got != want {
 		t.Errorf("got:\n%s\nwant:\n%s", got, want)
 	}

@@ -112,8 +112,18 @@ de agregar un código a netman, se vuelve a generar.
 
 - En cada pull request: verifica el tutorial (`site/scripts/verify-tutorial.sh`)
   y construye el sitio.
-- En cada push a `main`, o a mano (*Run workflow*): además lo despliega en
-  GitHub Pages.
+- En cada push a `main`, o a mano desde `main` (*Run workflow*), publica
+  `site/dist` en `main` de `gucodero/gucodero.github.io`, dentro de
+  `netman/`. Antes de publicar, el job falla si encuentra un marcador sin
+  resolver como `{{CONTACTO}}` en el sitio construido. El workflow clona el
+  repositorio público por SSH con la clave de despliegue en un archivo
+  temporal con permisos 600. Reemplaza solo
+  `netman/` con el contenido de `site/dist`, lo que elimina las páginas y
+  recursos obsoletos de la guía y conserva el resto del sitio. Si hay cambios,
+  los publica con un commit de `github-actions[bot]`.
 
-En el repositorio, *Settings → Pages → Build and deployment* tiene que tener
-como fuente **GitHub Actions**.
+Configura la clave pública de despliegue con permiso de escritura en
+`gucodero/gucodero.github.io` y guarda la clave privada como secreto
+`DOCS_DEPLOY_KEY` en el repositorio privado de netman. Si el repositorio
+público publica desde una rama, usa `main` y la raíz (`/`) como fuente
+de Pages y deja un archivo `.nojekyll` en esa raíz para servir `_astro/`.

@@ -88,6 +88,8 @@ Sin `-check`, `-json` e `-inspect` escriben los archivos generados, como
 Al agregar un campo `Search string` sin tag a `GreetIn`,
 `-json -check` devuelve este diagnóstico (ruta abreviada):
 
+El ejemplo omite el campo `doc`.
+
 ```json
 {
   "version": 1,
@@ -99,8 +101,7 @@ Al agregar un campo `Search string` sin tag a `GreetIn`,
       "column": 2,
       "severity": "error",
       "code": "NT201",
-      "message": "field Search has no source; tag it with path, query, header or cookie, or name it Body for the JSON of the body",
-      "doc": "https://github.com/gucodero/netman/blob/main/README.md#diagnósticos"
+      "message": "field Search has no source; tag it with path, query, header or cookie, or name it Body for the JSON of the body"
     }
   ]
 }

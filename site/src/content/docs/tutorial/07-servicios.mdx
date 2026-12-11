@@ -44,9 +44,7 @@ cosas hacen de un struct un módulo:
   buscan por tipo, no por nombre. Un campo que no es una dependencia se
   marca con `newman:"-"`.
 
-newman lo resuelve al generar: escribe un constructor por módulo y el
-contenedor que los llama en orden, sin reflection. Si falta una pieza o hay
-un ciclo, lo sabes al generar, no al servir la primera petición.
+Una dependencia sin proveedor o un ciclo produce un diagnóstico al generar.
 
 Las escrituras recorren estas capas:
 
@@ -172,19 +170,8 @@ netman: written ./internal/tasks/usecase/newman_structs_gen.go
 netman: written openapi.json`}
 />
 
-- **`internal/tasks/api/newman_structs_gen.go`** tiene un constructor por módulo, con sus
-  dependencias como parámetros. El del controller recibe el repositorio
-  y los tres casos de uso:
-
-  <TutorialCode step="07-servicios" file="internal/tasks/api/newman_structs_gen.go" mark="{12-13}" />
-
-- **`newman_gen.go`** es el contenedor: sabe en qué orden llamar a esos
-  constructores y guarda los singletons.
-- **`openapi.json`** cambia solo porque el comentario de `Delete` quedó
-  repartido en otras líneas.
-
-`netman_gen.go` no cambia: las rutas siguen pidiendo un `TasksController` al
-contenedor. Cómo se construye es cosa de newman.
+Los archivos de newman se actualizan con los módulos y sus dependencias.
+Las rutas conservan sus contratos HTTP.
 
 <Terminal commands="go test ./..." output="ok   example.com/tareas/cmd/server 0.344s" />
 
