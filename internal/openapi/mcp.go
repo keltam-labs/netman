@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/gucodero/netman/internal/analysis"
-	tagman "github.com/gucodero/tagman/gen"
+	"github.com/keltam-labs/netman/internal/analysis"
+	tagman "github.com/keltam-labs/tagman/gen"
 )
 
 // MCPRoute is the static contract shared by the manifest and the Go emitter.

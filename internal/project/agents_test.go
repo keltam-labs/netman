@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman/gen"
-	"github.com/gucodero/netman/internal/testmod"
+	"github.com/keltam-labs/netman/gen"
+	"github.com/keltam-labs/netman/internal/testmod"
 )
 
 // goBlocks returns the code of the ```go blocks of a Markdown text, without

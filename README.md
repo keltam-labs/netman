@@ -2,11 +2,11 @@
 
 Framework para APIs REST en Go inspirado en NestJS y Angular: controllers,
 services, repositories, guards y middlewares, con la inyección de dependencias
-de [newman](https://github.com/gucodero/newman) por detrás y la validación de
-[tagman](https://github.com/gucodero/tagman). Todo se genera al compilar: sin
+de [newman](https://github.com/keltam-labs/newman) por detrás y la validación de
+[tagman](https://github.com/keltam-labs/tagman). Todo se genera al compilar: sin
 reflection en runtime.
 
-[Guía pública](https://gucodero.github.io/netman/) · [Inicio rápido](https://gucodero.github.io/netman/docs/quickstart/) · [Índice para agentes](https://gucodero.github.io/netman/llms.txt)
+[Guía pública](https://docs.keltam.com/netman/) · [Inicio rápido](https://docs.keltam.com/netman/docs/quickstart/) · [Índice para agentes](https://docs.keltam.com/netman/llms.txt)
 
 > **Estado: versión 0.x, anterior a 1.0.** Está implementado el runtime
 > (errores, binding, servidor y `netman.Run()`), el [generador](#generador)
@@ -24,20 +24,20 @@ reflection en runtime.
 ## Requisitos
 
 Go 1.26 o superior: el mínimo es el de [go.mod](go.mod). Lo que importa tu
-aplicación, el paquete `github.com/gucodero/netman`, solo depende de la
+aplicación, el paquete `github.com/keltam-labs/netman`, solo depende de la
 librería estándar y del runtime de tagman. Las dependencias del generador
 (`golang.org/x/tools` y las del generador de newman) no llegan a tu binario.
 
 ## Empezar: `netman init`
 
 Con la suscripción recibes acceso de lectura al repositorio privado
-`github.com/gucodero/netman`. Configura Go antes de descargar el módulo:
+`github.com/keltam-labs/netman`. Configura Go antes de descargar el módulo:
 
 ```sh
-go env -w GOPRIVATE=github.com/gucodero/netman
+go env -w GOPRIVATE=github.com/keltam-labs/netman
 ```
 
-Si también usas mcpman, usa `go env -w 'GOPRIVATE=github.com/gucodero/*'`.
+Si también usas mcpman, usa `go env -w 'GOPRIVATE=github.com/keltam-labs/*'`.
 Si ya tienes otros patrones en `GOPRIVATE`, conserva esos valores y separa
 los patrones con comas. Configura la autenticación de Git para `github.com`
 con SSH (redirige las URL HTTPS de GitHub a SSH) o con un token con acceso
@@ -45,8 +45,8 @@ de lectura en `~/.netrc`.
 
 ```sh
 mkdir app && cd app
-go run github.com/gucodero/netman/cmd/netman@v0.1.0 init example.com/app
-go run github.com/gucodero/netman/cmd/netman dev
+go run github.com/keltam-labs/netman/cmd/netman@v0.1.0 init example.com/app
+go run github.com/keltam-labs/netman/cmd/netman dev
 curl localhost:8080/hello/world
 ```
 
@@ -106,7 +106,7 @@ app/
 Cada capa contiene sus fuentes. Newman escribe los constructores en
 `newman_structs_gen.go` junto a los tipos que registra. Tagman escribe
 `tagman_gen.go` en `api`, donde están los DTO con tags `validate`.
-La guía [Estructura](https://gucodero.github.io/netman/docs/guias/estructura/)
+La guía [Estructura](https://docs.keltam.com/netman/docs/guias/estructura/)
 explica qué va en cada paquete, sus límites y cómo añadir features.
 
 Desde la raíz, ejecuta `go generate ./...`, `go test ./...`,
@@ -133,7 +133,7 @@ Para usar netman en un módulo que ya existe, sin `netman init`, declara la
 herramienta a mano:
 
 ```sh
-go get -tool github.com/gucodero/netman/cmd/netman@v0.1.0
+go get -tool github.com/keltam-labs/netman/cmd/netman@v0.1.0
 ```
 
 La versión es la de netman que `go.mod` ya requiere; sin `@versión`, `go get`
@@ -142,7 +142,7 @@ además sube netman a la última versión, y hay que volver a generar con
 
 Sin esa línea, `go mod tidy` quita de `go.sum` las dependencias del generador,
 porque ningún paquete de la aplicación las importa, y
-`go run github.com/gucodero/netman/cmd/netman` falla con `missing go.sum entry`.
+`go run github.com/keltam-labs/netman/cmd/netman` falla con `missing go.sum entry`.
 
 ## Cómo se ve
 
@@ -175,7 +175,7 @@ func (c *UsersController) Create(ctx context.Context, in CreateUserIn) (UserOut,
 ```
 
 ```go
-//go:generate go run github.com/gucodero/netman/cmd/netman ../../...
+//go:generate go run github.com/keltam-labs/netman/cmd/netman ../../...
 package main
 
 func main() { netman.Run() } // corre lo que netman_gen.go registra
@@ -199,7 +199,7 @@ módulo que ya tiene código, las mismas piezas se ponen a mano:
    `tool` de `go.mod`, que explica [Empezar](#empezar-netman-init)):
 
    ```sh
-   go get -tool github.com/gucodero/netman/cmd/netman@latest
+   go get -tool github.com/keltam-labs/netman/cmd/netman@latest
    ```
 
 2. Escribe el [`newman.yaml`](#newmanyaml) junto a `go.mod`.
@@ -376,7 +376,7 @@ el handler con un comentario de Go.
 
 En el paquete de salida crea `mcp.go` con
 `func NetmanMCP(m *mcp.Config, deps...) error`, donde `mcp` importa
-`github.com/gucodero/netman/mcp`. Las dependencias son singletons de
+`github.com/keltam-labs/netman/mcp`. Las dependencias son singletons de
 newman. Configura `Authorize` y elige `Authenticate`, `OAuth` o ambos.
 El autenticador devuelve
 actor, tenant y el valor verificado de `Authorization` que reciben los
@@ -418,7 +418,7 @@ ASCII entre letras minúsculas, números y guiones bajos.
 Los argumentos se agrupan en `path`, `query`, `headers` y `body`.
 Las cookies y cabeceras de seguridad quedan fuera del contrato.
 El éxito devuelve `{"data": …}` o `{"status":204}`. La guía
-[MCP](https://gucodero.github.io/netman/docs/mcp/) cubre las políticas,
+[MCP](https://docs.keltam.com/netman/docs/mcp/) cubre las políticas,
 las herramientas compuestas y los límites del transporte.
 
 ### MCP propio en memoria
@@ -441,11 +441,11 @@ En CI, `netman mcp generate -check ./cmd/mcp` comprueba los generados.
 estáticas antes de aplicar el hook y la política por actor.
 
 Para reunir varios proyectos netman detrás de un servidor MCP, usa
-[mcpman](https://github.com/gucodero/mcpman).
+[mcpman](https://github.com/keltam-labs/mcpman).
 
 ## Generador
 
-`go run github.com/gucodero/netman/cmd/netman ./...` corre en memoria tagman
+`go run github.com/keltam-labs/netman/cmd/netman ./...` corre en memoria tagman
 (los `Validate`), newman (el contenedor) y netman (las rutas), cada uno
 viendo lo que generaron los anteriores. Compila el resultado una sola vez y
 escribe los archivos solo si todo está bien: `tagman_gen.go`,
@@ -456,7 +456,7 @@ generaría no se reescribe. El ejemplo completo está en [examples/basic](exampl
 
 ### newman.yaml
 
-Los [módulos de newman desde structs](https://github.com/gucodero/newman#módulos-desde-structs-structs)
+Los [módulos de newman desde structs](https://github.com/keltam-labs/newman#módulos-desde-structs-structs)
 se registran por nombre y paquete. Cada campo es una dependencia, salvo los
 marcados con `newman:"-"`. Newman busca `newman.yaml` desde el directorio
 de `main` hacia arriba, hasta la raíz del módulo. Estas son las reglas que
@@ -590,7 +590,7 @@ de [newman.yaml](#newmanyaml).
 
 Todo va en el **paquete de salida**: el paquete `main` de los analizados que
 llama a `netman.Run` (con el nombre con el que importa
-`github.com/gucodero/netman`; un import `_` o `.` no cuenta). netman lo busca
+`github.com/keltam-labs/netman`; un import `_` o `.` no cuenta). netman lo busca
 antes de generar, sin compilar, así que puede correr desde el directorio de
 `main` o desde la raíz del módulo con `main` en `cmd/app`. Sin ninguno, o con
 varios (dos aplicaciones bajo el mismo directorio), no genera (NT012): CI
@@ -982,7 +982,7 @@ indica su evidencia, como `call` para una llamada del
 handler, `injection` para una dependencia de Newman o `binding` para un
 enlace del puerto con su implementación. Consulta el [formato y las clases
 de piezas](doc/diseno-mcp.md#7-catálogo-y-mcp-de-desarrollo) o la
-[guía Catálogo](https://gucodero.github.io/netman/docs/mcp/catalogo/).
+[guía Catálogo](https://docs.keltam.com/netman/docs/mcp/catalogo/).
 
 #### MCP de desarrollo
 
@@ -1055,7 +1055,7 @@ Los otros comandos son [`netman init`](#empezar-netman-init) y
 
 ### Como librería: `gen`
 
-[`github.com/gucodero/netman/gen`](gen/gen.go) hace lo mismo desde otro
+[`github.com/keltam-labs/netman/gen`](gen/gen.go) hace lo mismo desde otro
 programa, con la forma de los `gen` de tagman y newman:
 
 ```go
@@ -1097,7 +1097,7 @@ raíz del módulo para limitar las operaciones a ese directorio.
 
 ## Diagnósticos
 
-Para los códigos NT, el campo `doc` enlaza a la [tabla de códigos de la guía pública](https://gucodero.github.io/netman/docs/reglas/diagnosticos/#todos-los-códigos).
+Para los códigos NT, el campo `doc` enlaza a la [tabla de códigos de la guía pública](https://docs.keltam.com/netman/docs/reglas/diagnosticos/#todos-los-códigos).
 
 Los problemas se informan como los del compilador, con un código estable:
 
@@ -1166,7 +1166,7 @@ muestra el título, la severidad y la URL de la documentación.
 
 ### Avisos de arquitectura
 
-Consulta la [guía Estructura](https://gucodero.github.io/netman/docs/guias/estructura/)
+Consulta la [guía Estructura](https://docs.keltam.com/netman/docs/guias/estructura/)
 para ejemplos de imports y mappers.
 
 Netman activa NT401 y NT402 si el módulo del paquete de salida contiene
@@ -1303,7 +1303,7 @@ generadores con las versiones del `go.mod` de tu aplicación. Por eso los tres
 suben juntos, y después se genera:
 
 ```sh
-go get github.com/gucodero/netman@latest   # sube newman y tagman a los que requiere
+go get github.com/keltam-labs/netman@latest   # sube newman y tagman a los que requiere
 go generate ./...
 go test ./...
 ```

@@ -12,8 +12,8 @@ import (
 	"golang.org/x/tools/go/packages"
 	"golang.org/x/tools/go/types/typeutil"
 
-	"github.com/gucodero/netman/internal/catalog"
-	newman "github.com/gucodero/newman/gen"
+	"github.com/keltam-labs/netman/internal/catalog"
+	newman "github.com/keltam-labs/newman/gen"
 )
 
 type catalogBuilder struct {

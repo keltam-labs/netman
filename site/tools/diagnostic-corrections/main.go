@@ -6,7 +6,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/gucodero/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/diag"
 )
 
 func main() {

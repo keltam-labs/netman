@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 // TestMain runs main, which does not return, in the subprocess that

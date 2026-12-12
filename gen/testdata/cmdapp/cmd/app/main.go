@@ -4,9 +4,9 @@
 package main
 
 import (
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 
-	_ "github.com/gucodero/netman/gen/testdata/cmdapp/items"
+	_ "github.com/keltam-labs/netman/gen/testdata/cmdapp/items"
 )
 
 func main() { netman.Run() }

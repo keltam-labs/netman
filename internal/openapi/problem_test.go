@@ -12,10 +12,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/tagman"
+	"github.com/keltam-labs/tagman"
 
-	"github.com/gucodero/netman"
-	"github.com/gucodero/netman/internal/analysis"
+	"github.com/keltam-labs/netman"
+	"github.com/keltam-labs/netman/internal/analysis"
 )
 
 // The schema Problem and the error responses of an operation are written

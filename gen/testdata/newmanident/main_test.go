@@ -6,9 +6,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 
-	"github.com/gucodero/netman/gen/testdata/newmanident/store"
+	"github.com/keltam-labs/netman/gen/testdata/newmanident/store"
 )
 
 // TestNewmanIdent runs the code of the application that uses what the files

@@ -7,8 +7,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/gucodero/netman/internal/analysis"
-	"github.com/gucodero/netman/internal/openapi"
+	"github.com/keltam-labs/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/openapi"
 )
 
 // MCP emits the descriptors and startup composition for a mounted server.
@@ -20,7 +20,7 @@ func MCP(prog *analysis.Program, routes []openapi.MCPRoute, contracts []openapi.
 	}
 	g := newGenerator(prog, []string{"panicValue", "values", "value", "ok", "api", "cfg", "err", "ctx", "in", "encode", "s", "receiver", "out"})
 	http := g.pkg("net/http", "netmanHTTP")
-	runtime := g.pkg("github.com/gucodero/netman/mcp", "netmanMCPRuntime")
+	runtime := g.pkg("github.com/keltam-labs/netman/mcp", "netmanMCPRuntime")
 	g.printf("func composeNetmanMCP(api %[1]s.Handler) (%[1]s.Handler, error) {\ncfg := %[2]s.NewConfig(%[3]q,", http, runtime, prog.API.MCP)
 	for _, r := range routes {
 		g.printf(`

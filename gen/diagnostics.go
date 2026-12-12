@@ -3,7 +3,7 @@ package gen
 import (
 	"strings"
 
-	"github.com/gucodero/netman/internal/pipeline"
+	"github.com/keltam-labs/netman/internal/pipeline"
 )
 
 // Diagnostic is a problem in the code: one of netman (NTxxx), tagman

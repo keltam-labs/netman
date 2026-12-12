@@ -8,7 +8,7 @@ import (
 	"strconv"
 
 	"example.com/tareas/internal/hello/api"
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 func init() {

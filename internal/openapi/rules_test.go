@@ -12,8 +12,8 @@ import (
 
 	"golang.org/x/tools/go/packages"
 
-	tagman "github.com/gucodero/tagman/gen"
-	"github.com/gucodero/tagman/rules"
+	tagman "github.com/keltam-labs/tagman/gen"
+	"github.com/keltam-labs/tagman/rules"
 )
 
 // builtins are the rules of tagman that applyCheck writes as JSON Schema,
@@ -52,7 +52,7 @@ var builtins = map[string][]string{
 // tagman: the functions of each rule, sorted.
 func tagmanRules(t *testing.T) map[string][]string {
 	t.Helper()
-	pkgs, err := packages.Load(&packages.Config{Mode: packages.NeedFiles}, "github.com/gucodero/tagman/rules")
+	pkgs, err := packages.Load(&packages.Config{Mode: packages.NeedFiles}, "github.com/keltam-labs/tagman/rules")
 	if err != nil || len(pkgs) != 1 || len(pkgs[0].Errors) > 0 || len(pkgs[0].GoFiles) == 0 {
 		t.Fatalf("loading the rules of tagman: %v %v", err, pkgs)
 	}

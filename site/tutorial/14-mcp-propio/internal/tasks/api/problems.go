@@ -6,7 +6,7 @@ import (
 
 	"example.com/tareas/internal/tasks/domain"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 func problem(err error) error {

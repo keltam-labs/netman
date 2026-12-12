@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gucodero/netman"
-	netmanmcp "github.com/gucodero/netman/mcp"
+	"github.com/keltam-labs/netman"
+	netmanmcp "github.com/keltam-labs/netman/mcp"
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 )
 

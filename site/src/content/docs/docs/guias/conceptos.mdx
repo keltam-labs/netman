@@ -15,8 +15,8 @@ por qué el generador rechaza las demás formas.
 
 netman es un framework para APIs REST en Go inspirado en NestJS y Angular:
 controllers, services, repositories, guards y middlewares, con la inyección de
-dependencias de [newman](https://github.com/gucodero/newman) por detrás y la
-validación de [tagman](https://github.com/gucodero/tagman). Netman genera archivos Go en tu proyecto y el compilador verifica esos
+dependencias de [newman](https://github.com/keltam-labs/newman) por detrás y la
+validación de [tagman](https://github.com/keltam-labs/tagman). Netman genera archivos Go en tu proyecto y el compilador verifica esos
 archivos junto con el resto de la aplicación.
 
 Escribes structs y métodos normales de Go. Las directivas `//netman:` y los
@@ -227,7 +227,7 @@ tipado para pruebas, y `netman init` con un `AGENTS.md`. Ver
 
 Las tres herramientas generan código Go normal, que se versiona en el repo.
 Una dependencia que falta, una ruta mal escrita o un campo sin origen
-produce un diagnóstico al generar. El paquete `github.com/gucodero/netman` solo depende de la librería
+produce un diagnóstico al generar. El paquete `github.com/keltam-labs/netman` solo depende de la librería
 estándar y del runtime de tagman.
 
 <Quiz

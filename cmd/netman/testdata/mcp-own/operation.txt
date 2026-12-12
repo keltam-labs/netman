@@ -6,7 +6,7 @@ import (
 	"sync/atomic"
 
 	"example.com/app/internal/hello/usecase"
-	"github.com/gucodero/netman/mcp"
+	"github.com/keltam-labs/netman/mcp"
 )
 
 var ClosedCalls atomic.Int32

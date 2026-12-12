@@ -162,7 +162,7 @@ import (
 	"net/http"
 
 	"example.com/shop/internal/orders/domain"
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 func problem(err error) error {
@@ -552,7 +552,7 @@ Mover las plantillas de main y de pruebas a `template/cmd/server/`.
 El main conserva `netman.Run()`. La directiva se ejecuta desde su
 paquete y usa `../../...` para incluir todas las capas. Desde la raíz se
 mantienen `go generate ./...`, `go test ./...`,
-`go run github.com/gucodero/netman/cmd/netman dev` y
+`go run github.com/keltam-labs/netman/cmd/netman dev` y
 `go tool netman -check ./...`. El arranque directo se documenta como
 `go run ./cmd/server`. `dev` ya usa `./...` por defecto y obtiene
 el destino de la aplicación de los archivos generados
@@ -563,10 +563,10 @@ el ejemplo puede arrancar con los valores del runtime.
 ```go
 // Command server is an HTTP API built with netman.
 //
-//go:generate go run github.com/gucodero/netman/cmd/netman ../../...
+//go:generate go run github.com/keltam-labs/netman/cmd/netman ../../...
 package main
 
-import "github.com/gucodero/netman"
+import "github.com/keltam-labs/netman"
 
 func main() { netman.Run() }
 ```

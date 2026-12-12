@@ -1,6 +1,6 @@
 # Guía interactiva de netman
 
-El sitio de <https://gucodero.github.io/netman/>: una portada para desarrollo con agentes, un inicio rápido, un tutorial de
+El sitio de <https://docs.keltam.com/netman/>: una portada para desarrollo con agentes, un inicio rápido, un tutorial de
 14 pasos y la referencia de la API pública de netman, en español. Está hecho con [Astro](https://astro.build) y
 [Starlight](https://starlight.astro.build), y se publica en GitHub Pages.
 
@@ -128,7 +128,7 @@ tablas y componentes MDX ya renderizados. Los enlaces del índice y el acceso
 - En cada pull request: verifica el tutorial (`site/scripts/verify-tutorial.sh`)
   y construye el sitio.
 - En cada push a `main`, o a mano desde `main` (*Run workflow*), publica
-  `site/dist` en `main` de `gucodero/gucodero.github.io`, dentro de
+  `site/dist` en `main` de `keltam-labs/docs`, dentro de
   `netman/`. Antes de publicar, el job falla si encuentra un marcador sin
   resolver como `{{CONTACTO}}` en el sitio construido. El workflow clona el
   repositorio público por SSH con la clave de despliegue en un archivo
@@ -138,7 +138,7 @@ tablas y componentes MDX ya renderizados. Los enlaces del índice y el acceso
   los publica con un commit de `github-actions[bot]`.
 
 Configura la clave pública de despliegue con permiso de escritura en
-`gucodero/gucodero.github.io` y guarda la clave privada como secreto
+`keltam-labs/docs` y guarda la clave privada como secreto
 `DOCS_DEPLOY_KEY` en el repositorio privado de netman. Si el repositorio
 público publica desde una rama, usa `main` y la raíz (`/`) como fuente
 de Pages y deja un archivo `.nojekyll` en esa raíz para servir `_astro/`.

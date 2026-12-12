@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/gucodero/netman"
-	"github.com/gucodero/netman/mcp"
+	"github.com/keltam-labs/netman"
+	"github.com/keltam-labs/netman/mcp"
 )
 
 func NetmanConfig() netman.Config {

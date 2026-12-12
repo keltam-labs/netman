@@ -3,14 +3,14 @@ module example.com/tareas
 go 1.26.0
 
 require (
-	github.com/gucodero/netman v0.1.0
-	github.com/gucodero/newman v0.10.0
+	github.com/keltam-labs/netman v0.1.0
+	github.com/keltam-labs/newman v0.11.0
 )
 
 require (
 	github.com/dominikbraun/graph v0.23.0 // indirect
 	github.com/google/jsonschema-go v0.4.3 // indirect
-	github.com/gucodero/tagman v0.3.0 // indirect
+	github.com/keltam-labs/tagman v0.4.0 // indirect
 	github.com/modelcontextprotocol/go-sdk v1.9.0 // indirect
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3 // indirect
 	github.com/segmentio/asm v1.1.3 // indirect
@@ -26,6 +26,6 @@ require (
 	golang.org/x/tools v0.53.0 // indirect
 )
 
-tool github.com/gucodero/netman/cmd/netman
+tool github.com/keltam-labs/netman/cmd/netman
 
-replace github.com/gucodero/netman => ../../..
+replace github.com/keltam-labs/netman => ../../..

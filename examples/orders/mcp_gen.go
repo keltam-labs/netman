@@ -7,8 +7,8 @@ import (
 	netmanFmt "fmt"
 	netmanHTTP "net/http"
 
-	api2 "github.com/gucodero/netman/examples/orders/internal/orders/api"
-	netmanMCPRuntime "github.com/gucodero/netman/mcp"
+	api2 "github.com/keltam-labs/netman/examples/orders/internal/orders/api"
+	netmanMCPRuntime "github.com/keltam-labs/netman/mcp"
 	netmanMCPSDK "github.com/modelcontextprotocol/go-sdk/mcp"
 )
 

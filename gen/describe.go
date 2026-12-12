@@ -4,11 +4,11 @@ import (
 	"encoding/json"
 	"go/types"
 
-	newman "github.com/gucodero/newman/gen"
-	tagman "github.com/gucodero/tagman/gen"
+	newman "github.com/keltam-labs/newman/gen"
+	tagman "github.com/keltam-labs/tagman/gen"
 
-	"github.com/gucodero/netman/internal/analysis"
-	"github.com/gucodero/netman/internal/openapi"
+	"github.com/keltam-labs/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/openapi"
 )
 
 // Program describes what netman generated: the routes, and the programs of

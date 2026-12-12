@@ -20,7 +20,7 @@ import (
 	"time"
 
 	"example.com/app/internal/hello/api"
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/yosida95/uritemplate/v3"
 )

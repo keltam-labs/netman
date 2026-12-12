@@ -12,9 +12,9 @@ import (
 	"strings"
 	"testing"
 
-	tagman "github.com/gucodero/tagman/gen"
+	tagman "github.com/keltam-labs/tagman/gen"
 
-	"github.com/gucodero/netman/internal/openapi/testdata/fields"
+	"github.com/keltam-labs/netman/internal/openapi/testdata/fields"
 )
 
 // fieldTypes type-checks testdata/fields, which imports nothing.

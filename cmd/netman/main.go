@@ -4,7 +4,7 @@
 //
 // Usage:
 //
-//	//go:generate go run github.com/gucodero/netman/cmd/netman ./...
+//	//go:generate go run github.com/keltam-labs/netman/cmd/netman ./...
 //
 // netman generate [flags] [packages] is the same, netman init writes a new
 // application, netman new scaffolds its features, and netman dev serves it
@@ -25,9 +25,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/gucodero/netman/gen"
-	"github.com/gucodero/netman/internal/diag"
-	"github.com/gucodero/netman/internal/mcpbin"
+	"github.com/keltam-labs/netman/gen"
+	"github.com/keltam-labs/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/mcpbin"
 )
 
 func main() {

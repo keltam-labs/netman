@@ -3,7 +3,7 @@ package api
 import (
 	"context"
 	_ "example.com/app/internal/orders/domain"
-	_ "github.com/gucodero/netman"
+	_ "github.com/keltam-labs/netman"
 	_ "net/http/httptest"
 )
 

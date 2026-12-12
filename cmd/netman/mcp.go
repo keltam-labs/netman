@@ -7,8 +7,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/gucodero/netman/internal/mcpbin"
-	"github.com/gucodero/netman/internal/mcpdev"
+	"github.com/keltam-labs/netman/internal/mcpbin"
+	"github.com/keltam-labs/netman/internal/mcpdev"
 )
 
 const mcpUsage = `usage: netman mcp init ./cmd/mcp

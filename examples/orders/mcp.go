@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/gucodero/netman"
-	netmanmcp "github.com/gucodero/netman/mcp"
+	"github.com/keltam-labs/netman"
+	netmanmcp "github.com/keltam-labs/netman/mcp"
 )
 
 // authenticate uses fixed credentials for this example only.

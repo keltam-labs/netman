@@ -64,7 +64,7 @@ directivas y revisa handlers y tipos) → `internal/openapi` (`openapi.json`) e
   repo.
 - `site/`: el portal de documentación (Astro + Starlight), con inicio rápido
   en `/netman/docs/quickstart/` e índice para agentes en `/netman/llms.txt`, publicado en
-  https://gucodero.github.io/netman/ desde `gucodero/gucodero.github.io` por
+  https://docs.keltam.com/netman/ desde `keltam-labs/docs` por
   `.github/workflows/pages.yml`. Cada paso del tutorial es un módulo de Go en
   `site/tutorial/<paso>/` con
   `replace` a este repo: un cambio del runtime o del generador puede pedir
@@ -124,7 +124,7 @@ orden: primero el tag de tagman o de newman, que no dependen uno del otro, y
 después netman, que sube esa versión en su `go.mod`.
 
 Para probarlo antes de publicar, pon un `replace` temporal en `go.mod` hacia
-el checkout local (`go mod edit -replace github.com/gucodero/newman=../newman`).
+el checkout local (`go mod edit -replace github.com/keltam-labs/newman=../newman`).
 Lo siguen las pruebas de `gen` y también las aplicaciones de prueba de
 `TestInit`, `TestRun` y `TestGenerate`: `internal/testmod` copia a su `go.mod`
 lo que el de netman reemplaza de newman y de tagman. Un `go.work` no sirve:

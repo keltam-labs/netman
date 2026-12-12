@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/gucodero/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/diag"
 	"golang.org/x/tools/go/packages"
 )
 

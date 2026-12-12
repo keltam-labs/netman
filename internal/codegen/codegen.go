@@ -17,7 +17,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/gucodero/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/analysis"
 )
 
 // locals are the names that the functions of the generated code declare,
@@ -228,7 +228,7 @@ func (g *generator) typ(t types.Type) string {
 // main runs with netman.Run(). The output package is the only main in
 // the binary, and netman.Register panics when it is called twice.
 func (g *generator) register() {
-	netman := g.pkg("github.com/gucodero/netman", "netman")
+	netman := g.pkg("github.com/keltam-labs/netman", "netman")
 	compose := ""
 	if g.prog.API.MCP != "" {
 		compose = ", Compose: composeNetmanMCP"
@@ -248,7 +248,7 @@ func init() {
 // config writes netmanConfig, which calls NetmanConfig if the application
 // declares it.
 func (g *generator) config() {
-	netman := g.pkg("github.com/gucodero/netman", "netman")
+	netman := g.pkg("github.com/keltam-labs/netman", "netman")
 	c := g.prog.Config
 	if c == nil {
 		g.printf("// netmanConfig is the configuration of the server: the defaults of\n// netman.Config, since the application declares no NetmanConfig.\n")
@@ -272,7 +272,7 @@ func (g *generator) config() {
 }
 
 func (g *generator) router() {
-	http, netman := g.pkg("net/http", "http"), g.pkg("github.com/gucodero/netman", "netman")
+	http, netman := g.pkg("net/http", "http"), g.pkg("github.com/keltam-labs/netman", "netman")
 	g.printf(`// netmanHandler routes each request to its handler. Tests can serve it
 // with net/http/httptest, wrapped by netman.Handler as netman.Run does. If
 // a middleware cannot be built, every request is a 500 with the error in
@@ -362,7 +362,7 @@ func access(a analysis.Access) string {
 }
 
 func (g *generator) route(r *analysis.Route) {
-	http, netman := g.pkg("net/http", "http"), g.pkg("github.com/gucodero/netman", "netman")
+	http, netman := g.pkg("net/http", "http"), g.pkg("github.com/keltam-labs/netman", "netman")
 	// The name of the handler goes in a comment only: g.typ would import
 	// its package, which the code may not use.
 	handler := types.TypeString(r.Type, func(p *types.Package) string {
@@ -397,7 +397,7 @@ func (g *generator) route(r *analysis.Route) {
 	case r.Validate:
 		g.printf("if err := in.Validate(); err != nil {\nreturn out, %s.Invalid(err, netmanParams%s)\n}\n", netman, r.Func)
 	case r.BodyValidate:
-		tagman := g.pkg("github.com/gucodero/tagman", "tagman")
+		tagman := g.pkg("github.com/keltam-labs/tagman", "tagman")
 		g.printf("if err := in.%s.Validate(); err != nil {\n", r.Body.Name)
 		g.printf("var errs %s.Errors\nerrs.Nested(%s.Path{%s.Field(%q)}, err)\n", tagman, tagman, tagman, r.Body.JSON)
 		g.printf("return out, %s.Invalid(errs.Err(), netmanParams%s)\n}\n", netman, r.Func)
@@ -474,7 +474,7 @@ func (g *generator) params(r *analysis.Route) {
 // parse writes target = the value of the text in variable v, read as p
 // says, returning a 400 if it cannot be read.
 func (g *generator) parse(target string, p analysis.Param, v string) {
-	netman := g.pkg("github.com/gucodero/netman", "netman")
+	netman := g.pkg("github.com/keltam-labs/netman", "netman")
 	bad := func(want string) string {
 		return fmt.Sprintf("return out, %s.BadParam(%q, %q, %q)", netman, p.In, p.Key, want)
 	}

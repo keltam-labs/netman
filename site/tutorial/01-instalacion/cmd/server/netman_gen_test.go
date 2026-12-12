@@ -12,7 +12,7 @@ import (
 	"strconv"
 
 	"example.com/tareas/internal/hello/api"
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 // netmanClient calls the routes of the application in memory, through the

@@ -9,7 +9,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/gucodero/netman/internal/testmod"
+	"github.com/keltam-labs/netman/internal/testmod"
 )
 
 func TestInitUsesNewLayerRules(t *testing.T) {
@@ -139,7 +139,7 @@ func TestNewMCPRuleCoverage(t *testing.T) {
 			dir := t.TempDir()
 			testmod.Prepare(t, dir)
 			ctx := t.Context()
-			if _, err := runGo(ctx, dir, "mod", "download", "github.com/gucodero/newman", "github.com/gucodero/tagman"); err != nil {
+			if _, err := runGo(ctx, dir, "mod", "download", "github.com/keltam-labs/newman", "github.com/keltam-labs/tagman"); err != nil {
 				t.Fatal(err)
 			}
 			req := NewRequest{Kind: "feature", Feature: "orders"}
@@ -147,7 +147,7 @@ func TestNewMCPRuleCoverage(t *testing.T) {
 				t.Fatal(err)
 			}
 			files := map[string]string{
-				"main.go":                     "package main\nimport \"github.com/gucodero/netman\"\nfunc main() { netman.Run() }\n",
+				"main.go":                     "package main\nimport \"github.com/keltam-labs/netman\"\nfunc main() { netman.Run() }\n",
 				"internal/hello/api/hello.go": "package api\ntype HelloMCP struct{}\n",
 				"newman.yaml":                 tc.before,
 			}

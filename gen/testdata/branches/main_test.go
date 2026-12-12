@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman"
-	ausers "github.com/gucodero/netman/gen/testdata/branches/a/users"
-	busers "github.com/gucodero/netman/gen/testdata/branches/b/users"
+	"github.com/keltam-labs/netman"
+	ausers "github.com/keltam-labs/netman/gen/testdata/branches/a/users"
+	busers "github.com/keltam-labs/netman/gen/testdata/branches/b/users"
 )
 
 // patchIn is the In of ThingsController.Patch, which has no name.

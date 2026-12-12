@@ -4,7 +4,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/gucodero/netman/gen/testdata/names/admin"
+	"github.com/keltam-labs/netman/gen/testdata/names/admin"
 )
 
 func TestNames(t *testing.T) {

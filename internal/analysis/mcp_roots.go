@@ -5,10 +5,10 @@ import (
 	"go/token"
 	"go/types"
 
-	newman "github.com/gucodero/newman/gen"
+	newman "github.com/keltam-labs/newman/gen"
 	"golang.org/x/tools/go/packages"
 
-	"github.com/gucodero/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/diag"
 )
 
 // MCPRoots collects the roots of the MCP command's Newman graph.

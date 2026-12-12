@@ -2,7 +2,7 @@ package main
 
 import (
 	"context"
-	"github.com/gucodero/netman/mcp"
+	"github.com/keltam-labs/netman/mcp"
 )
 
 var observed struct {

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	newman "github.com/gucodero/newman/gen"
+	newman "github.com/keltam-labs/newman/gen"
 	"golang.org/x/tools/go/packages"
 )
 

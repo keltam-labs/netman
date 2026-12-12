@@ -14,7 +14,7 @@ import (
 
 	"golang.org/x/tools/go/packages"
 
-	"github.com/gucodero/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/diag"
 )
 
 // handler checks a method with directives and adds its route.

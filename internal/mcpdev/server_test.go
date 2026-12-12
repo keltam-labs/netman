@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gucodero/netman/internal/catalog"
-	"github.com/gucodero/netman/internal/pipeline"
-	"github.com/gucodero/netman/internal/project"
+	"github.com/keltam-labs/netman/internal/catalog"
+	"github.com/keltam-labs/netman/internal/pipeline"
+	"github.com/keltam-labs/netman/internal/project"
 )
 
 func testModule(t *testing.T) *development {

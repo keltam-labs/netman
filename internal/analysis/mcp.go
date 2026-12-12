@@ -10,8 +10,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/gucodero/netman/internal/diag"
-	"github.com/gucodero/netman/internal/dispatch"
+	"github.com/keltam-labs/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/dispatch"
 )
 
 const (

@@ -14,10 +14,10 @@ Todo empieza en el `//go:generate` del paquete de `main`, que escribe
 ```go title="cmd/server/main.go"
 // Command server is an HTTP API built with netman.
 //
-//go:generate go run github.com/gucodero/netman/cmd/netman ../../...
+//go:generate go run github.com/keltam-labs/netman/cmd/netman ../../...
 package main
 
-import "github.com/gucodero/netman"
+import "github.com/keltam-labs/netman"
 
 func main() { netman.Run() }
 ```
@@ -76,7 +76,7 @@ DTO quedan en su propio paquete bajo `internal`.
 
 netman genera la aplicación en el **paquete de salida**: el paquete `main` de
 los analizados que llama a `netman.Run` (con el nombre con el que importa
-`github.com/gucodero/netman`; un import `_` o `.` no cuenta). `main` solo
+`github.com/keltam-labs/netman`; un import `_` o `.` no cuenta). `main` solo
 llama a `netman.Run()`, así que compila antes de que exista ningún archivo
 generado. Puedes ejecutar netman desde el directorio de `main` o desde la
 raíz del módulo con `main` en `cmd/server`:
@@ -89,7 +89,7 @@ app/
 └── internal/hello/
 ```
 
-Desde `app/`, `go run github.com/gucodero/netman/cmd/netman ./...` escribe
+Desde `app/`, `go run github.com/keltam-labs/netman/cmd/netman ./...` escribe
 `netman_gen.go`, `netman_gen_test.go`, `netman_scope_gen.go`, `newman_gen.go`
 y `openapi.json` en `cmd/server/`, y `netman -check ./...` desde la raíz
 termina con 0. El `//go:generate` de `cmd/server/main.go` tiene que llegar a

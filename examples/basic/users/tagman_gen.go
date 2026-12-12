@@ -5,8 +5,8 @@
 package users
 
 import (
-	"github.com/gucodero/tagman"
-	"github.com/gucodero/tagman/rules"
+	"github.com/keltam-labs/tagman"
+	"github.com/keltam-labs/tagman/rules"
 )
 
 // Validate checks the validate tags of CreateUserBody and the values it holds.

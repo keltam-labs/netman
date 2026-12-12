@@ -10,13 +10,13 @@ import (
 	"path/filepath"
 	"slices"
 
-	newman "github.com/gucodero/newman/gen"
-	tagman "github.com/gucodero/tagman/gen"
+	newman "github.com/keltam-labs/newman/gen"
+	tagman "github.com/keltam-labs/tagman/gen"
 
-	"github.com/gucodero/netman/internal/analysis"
-	"github.com/gucodero/netman/internal/codegen"
-	"github.com/gucodero/netman/internal/openapi"
-	"github.com/gucodero/netman/internal/pipeline"
+	"github.com/keltam-labs/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/codegen"
+	"github.com/keltam-labs/netman/internal/openapi"
+	"github.com/keltam-labs/netman/internal/pipeline"
 )
 
 // OwnMCP analyzes and verifies one MCP command in the given module.

@@ -51,8 +51,8 @@ acceso a sus repositorios.
 | Prefijo | Dónde consultar el diagnóstico |
 |---|---|
 | `NT` | Referencia de netman. Consulta los códigos en [Diagnósticos](/netman/docs/reglas/diagnosticos/#todos-los-códigos). |
-| `TM` | `https://github.com/gucodero/tagman/blob/main/README.md#diagnósticos` |
-| `NM` | `https://github.com/gucodero/newman/blob/main/doc/diagnostics.md#nm603` (con el código) |
+| `TM` | `https://github.com/keltam-labs/tagman/blob/main/README.md#diagnósticos` |
+| `NM` | `https://github.com/keltam-labs/newman/blob/main/doc/diagnostics.md#nm603` (con el código) |
 
 ## `files[]`
 
@@ -191,7 +191,7 @@ incluye `files`.
         "each request brings its context.Context and *http.Request; netman begins the scope of newman with them",
         "if AGENTS.md says to keep NewmanScope, replace that rule: netman declares NewmanScope in netman_scope_gen.go"
       ],
-      "doc": "https://gucodero.github.io/netman/docs/reglas/diagnosticos/#todos-los-códigos"
+      "doc": "https://docs.keltam.com/netman/docs/reglas/diagnosticos/#todos-los-códigos"
     }
   ]
 }
@@ -255,7 +255,7 @@ Paso 13:
 
 <Terminal
   title="tareas"
-  commands={"go run github.com/gucodero/netman/cmd/netman -inspect -check ./... | jq -r '.program.routes[] | \"\\(.method) \\(.pattern) \\(.client)\"'"}
+  commands={"go run github.com/keltam-labs/netman/cmd/netman -inspect -check ./... | jq -r '.program.routes[] | \"\\(.method) \\(.pattern) \\(.client)\"'"}
   output={`GET /healthz netmanClient.HealthControllerCheck
 GET /tasks netmanClient.TasksControllerList
 GET /tasks/{id} netmanClient.TasksControllerGet

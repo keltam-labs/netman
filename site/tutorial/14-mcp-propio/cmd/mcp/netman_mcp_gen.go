@@ -6,7 +6,7 @@ package main
 import (
 	netmanHTTP "net/http"
 
-	netmanMCPRuntime "github.com/gucodero/netman/mcp"
+	netmanMCPRuntime "github.com/keltam-labs/netman/mcp"
 )
 
 func composeNetmanMCP(api netmanHTTP.Handler) (netmanHTTP.Handler, error) {

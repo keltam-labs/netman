@@ -12,11 +12,11 @@ import (
 	"strconv"
 	"strings"
 
-	newman "github.com/gucodero/newman/gen"
+	newman "github.com/keltam-labs/newman/gen"
 	"golang.org/x/tools/go/packages"
 
-	"github.com/gucodero/netman/internal/diag"
-	"github.com/gucodero/netman/internal/mcpuri"
+	"github.com/keltam-labs/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/mcpuri"
 )
 
 // MCPOperation describes an operation dispatched directly to a Newman module.

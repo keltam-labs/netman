@@ -25,13 +25,13 @@ import (
 
 	"golang.org/x/tools/go/packages"
 
-	tagman "github.com/gucodero/tagman/gen"
+	tagman "github.com/keltam-labs/tagman/gen"
 
-	"github.com/gucodero/netman/internal/analysis"
-	"github.com/gucodero/netman/internal/codegen"
-	"github.com/gucodero/netman/internal/diag"
-	"github.com/gucodero/netman/internal/openapi"
-	"github.com/gucodero/netman/internal/pipeline"
+	"github.com/keltam-labs/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/codegen"
+	"github.com/keltam-labs/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/openapi"
+	"github.com/keltam-labs/netman/internal/pipeline"
 )
 
 // Config configures a run.
@@ -268,8 +268,8 @@ func foreignSpec(path string, overlay map[string][]byte) (diag.List, error) {
 // is. They are copies of what the two keep internal: TestGeneratorContract
 // fails when one is not what the versions of go.mod have.
 const (
-	tagmanInternal, tagmanInternalDoc = "TM901", "https://github.com/gucodero/tagman/blob/main/README.md#diagnósticos"
-	newmanInternal, newmanInternalDoc = "NM901", "https://github.com/gucodero/newman/blob/main/doc/diagnostics.md#nm901"
+	tagmanInternal, tagmanInternalDoc = "TM901", "https://github.com/keltam-labs/tagman/blob/main/README.md#diagnósticos"
+	newmanInternal, newmanInternalDoc = "NM901", "https://github.com/keltam-labs/newman/blob/main/doc/diagnostics.md#nm901"
 )
 
 func failed(diags Diagnostics) *Result { return &Result{Diagnostics: sorted(diags)} }

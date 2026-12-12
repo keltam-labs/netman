@@ -13,7 +13,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/gucodero/netman/internal/dispatch"
+	"github.com/keltam-labs/netman/internal/dispatch"
 )
 
 // Middleware wraps a handler: it runs code before and after the requests

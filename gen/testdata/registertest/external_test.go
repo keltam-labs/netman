@@ -3,7 +3,7 @@ package main_test
 import (
 	"testing"
 
-	. "github.com/gucodero/netman"
+	. "github.com/keltam-labs/netman"
 )
 
 // TestExternal registers an application from the external test package,

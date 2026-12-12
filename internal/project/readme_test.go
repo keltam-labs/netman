@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman/gen"
-	"github.com/gucodero/netman/internal/testmod"
+	"github.com/keltam-labs/netman/gen"
+	"github.com/keltam-labs/netman/internal/testmod"
 )
 
 // readmeSection returns the text of the README under heading, up to the
@@ -79,7 +79,7 @@ func TestREADMEExample(t *testing.T) {
 	}
 	users := imports(blocks[0], "api", "context", "example.com/app/internal/users/usecase")
 	users = strings.ReplaceAll(users, "{ ... }", "{ panic(\"an example\") }")
-	main := imports(blocks[1], "main", "github.com/gucodero/netman")
+	main := imports(blocks[1], "main", "github.com/keltam-labs/netman")
 
 	dir := t.TempDir()
 	testmod.Prepare(t, dir)

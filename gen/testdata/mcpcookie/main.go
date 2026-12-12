@@ -2,7 +2,7 @@ package main
 
 import (
 	"context"
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 func main() { netman.Run() }

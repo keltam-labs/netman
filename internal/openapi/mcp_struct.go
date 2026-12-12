@@ -3,8 +3,8 @@ package openapi
 import (
 	"encoding/json"
 
-	"github.com/gucodero/netman/internal/analysis"
-	tagman "github.com/gucodero/tagman/gen"
+	"github.com/keltam-labs/netman/internal/analysis"
+	tagman "github.com/keltam-labs/tagman/gen"
 )
 
 type MCPArgument struct {

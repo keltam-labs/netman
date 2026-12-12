@@ -10,8 +10,8 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"github.com/gucodero/netman/internal/dev"
-	"github.com/gucodero/netman/internal/project"
+	"github.com/keltam-labs/netman/internal/dev"
+	"github.com/keltam-labs/netman/internal/project"
 )
 
 // runInit is netman init [-dir d] [module]: it writes a new application.
@@ -43,7 +43,7 @@ func runInit(cwd string, args []string, stdout, stderr io.Writer) int {
 	if *dir != "." {
 		cd = "cd " + *dir + " && "
 	}
-	fmt.Fprintf(stdout, "\nReady. Serve it with\n\n\t%sgo run github.com/gucodero/netman/cmd/netman dev\n\nand try curl localhost:8080/hello/world\n", cd)
+	fmt.Fprintf(stdout, "\nReady. Serve it with\n\n\t%sgo run github.com/keltam-labs/netman/cmd/netman dev\n\nand try curl localhost:8080/hello/world\n", cd)
 	return 0
 }
 

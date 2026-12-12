@@ -50,7 +50,7 @@ func TestREADME(t *testing.T) {
 
 func TestPublicGuide(t *testing.T) {
 	const site = "../../site"
-	route, ok := strings.CutPrefix(DocURL, "https://gucodero.github.io/netman/")
+	route, ok := strings.CutPrefix(DocURL, "https://docs.keltam.com/netman/")
 	slug, anchor, hasAnchor := strings.Cut(route, "/#")
 	if !ok || slug != "docs/reglas/diagnosticos" || !hasAnchor || anchor != "todos-los-códigos" {
 		t.Fatalf("DocURL must point to #todos-los-códigos in the public guide: %s", DocURL)

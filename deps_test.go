@@ -16,7 +16,7 @@ func TestDependencies(t *testing.T) {
 	if err != nil {
 		t.Fatalf("go list -deps: %v\n%s", err, out)
 	}
-	const self, tagman = "github.com/gucodero/netman", "github.com/gucodero/tagman"
+	const self, tagman = "github.com/keltam-labs/netman", "github.com/keltam-labs/tagman"
 	for _, pkg := range strings.Fields(string(out)) {
 		if pkg != self && pkg != self+"/internal/dispatch" && pkg != tagman && !strings.HasPrefix(pkg, tagman+"/") {
 			t.Errorf("the runtime imports %s: it may only import the standard library and tagman", pkg)

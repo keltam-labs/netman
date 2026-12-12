@@ -15,9 +15,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gucodero/netman/gen"
-	"github.com/gucodero/netman/internal/project"
-	"github.com/gucodero/netman/internal/testmod"
+	"github.com/keltam-labs/netman/gen"
+	"github.com/keltam-labs/netman/internal/project"
+	"github.com/keltam-labs/netman/internal/testmod"
 )
 
 // syncBuffer is a bytes.Buffer for several goroutines.

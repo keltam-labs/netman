@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman/internal/testmod"
+	"github.com/keltam-labs/netman/internal/testmod"
 )
 
 func TestLayerWarnings(t *testing.T) {

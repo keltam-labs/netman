@@ -22,13 +22,13 @@ tiene. Para una aplicación nueva, consulta el árbol de
 ## Antes de instalar
 
 Con la suscripción recibes acceso de lectura al repositorio privado
-`github.com/gucodero/netman`. Configura Go antes de descargar el módulo:
+`github.com/keltam-labs/netman`. Configura Go antes de descargar el módulo:
 
 ```sh
-go env -w GOPRIVATE=github.com/gucodero/netman
+go env -w GOPRIVATE=github.com/keltam-labs/netman
 ```
 
-Si también usas mcpman, usa `go env -w 'GOPRIVATE=github.com/gucodero/*'`.
+Si también usas mcpman, usa `go env -w 'GOPRIVATE=github.com/keltam-labs/*'`.
 Si ya tienes otros patrones en `GOPRIVATE`, conserva esos valores y separa
 los patrones con comas. Configura la autenticación de Git para `github.com`
 con SSH (redirige las URL HTTPS de GitHub a SSH) o con un token con acceso
@@ -40,10 +40,10 @@ de lectura en `~/.netrc`.
 
 1. **Agrega netman y declara su generador como herramienta del módulo.**
 
-   <Terminal commands="go get -tool github.com/gucodero/netman/cmd/netman@v0.1.0" />
+   <Terminal commands="go get -tool github.com/keltam-labs/netman/cmd/netman@v0.1.0" />
 
    `go get` trae netman con el newman y el tagman que requiere, y agrega a
-   `go.mod` la línea `tool github.com/gucodero/netman/cmd/netman`
+   `go.mod` la línea `tool github.com/keltam-labs/netman/cmd/netman`
    ([más abajo](#la-línea-tool-de-gomod) por qué importa). netman requiere
    Go 1.26 o superior.
 
@@ -65,10 +65,10 @@ de lectura en `~/.netrc`.
    el patrón `./...` alcanza todos los paquetes del módulo:
 
    ```go
-   //go:generate go run github.com/gucodero/netman/cmd/netman ./...
+   //go:generate go run github.com/keltam-labs/netman/cmd/netman ./...
    package main
 
-   import "github.com/gucodero/netman"
+   import "github.com/keltam-labs/netman"
 
    func main() { netman.Run() }
    ```
@@ -117,7 +117,7 @@ Los dos avisos desaparecen con el primer controller y su primera ruta: sigue
 con [Tu primer controller](/netman/docs/tutorial/02-controller/).
 
 <Checkpoint command="go build ./... && go test ./...">
-- `go.mod` tiene la línea `tool github.com/gucodero/netman/cmd/netman`.
+- `go.mod` tiene la línea `tool github.com/keltam-labs/netman/cmd/netman`.
 - `go generate ./...` termina sin errores (los avisos NM603 y NT006 son
   normales sin rutas).
 - Junto a `main.go` están `netman_gen.go`, `netman_gen_test.go`,
@@ -127,7 +127,7 @@ con [Tu primer controller](/netman/docs/tutorial/02-controller/).
 ## La línea `tool` de go.mod
 
 **Sin la línea `tool`, `go mod tidy` quita de `go.sum` las dependencias del
-generador**, y `go run github.com/gucodero/netman/cmd/netman` falla con
+generador**, y `go run github.com/keltam-labs/netman/cmd/netman` falla con
 `missing go.sum entry`. Con ella, `go mod tidy` las conserva, y las
 dependencias del generador no llegan a tu binario.
 
@@ -136,7 +136,7 @@ dependencias del generador no llegan a tu binario.
 Si `go.mod` ya requiere netman pero le falta la línea `tool`, declárala con la
 versión que ya requiere. Sustituye `VERSION` por la versión de `go.mod`:
 
-<Terminal commands="go get -tool github.com/gucodero/netman/cmd/netman@VERSION" />
+<Terminal commands="go get -tool github.com/keltam-labs/netman/cmd/netman@VERSION" />
 
 Sin `@versión`, `go get` además sube netman a la última versión, y hay que
 volver a generar con `go generate ./...`.
@@ -209,12 +209,12 @@ importan o está bajo el directorio actual, netman genera igual y lo avisa
   paquetes de los controllers, por ejemplo desde `cmd/app`:
 
   ```go
-  //go:generate go run github.com/gucodero/netman/cmd/netman ../../...
+  //go:generate go run github.com/keltam-labs/netman/cmd/netman ../../...
   ```
 
   O corre netman desde la raíz del módulo: el paquete de salida es el
   paquete `main` que llama a `netman.Run`, así que
-  `go run github.com/gucodero/netman/cmd/netman ./...` desde la raíz genera
+  `go run github.com/keltam-labs/netman/cmd/netman ./...` desde la raíz genera
   en `cmd/app`, y `netman -check ./...` en CI corre también desde ahí.
 </Aside>
 

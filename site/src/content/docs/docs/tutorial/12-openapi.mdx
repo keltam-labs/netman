@@ -152,7 +152,7 @@ con 1 si un archivo generado no es el que genera el código. Por ejemplo, con
 `//netman:title API de tareas` en `cmd/server/main.go` y sin generar:
 
 <Terminal
-  commands="go run github.com/gucodero/netman/cmd/netman -check ./..."
+  commands="go run github.com/keltam-labs/netman/cmd/netman -check ./..."
   output={`netman: cmd/server/netman_gen.go is out-of-date; run go generate
 netman: cmd/server/openapi.json is out-of-date; run go generate
 exit status 1`}
@@ -178,7 +178,7 @@ pones en CI.
 - `curl localhost:8080/openapi.json` devuelve la API con el título
   `Tareas API` y la versión `1.0.0`.
 - Cada operación tiene su `summary` y su `description`.
-- `go run github.com/gucodero/netman/cmd/netman -check ./...` no imprime nada.
+- `go run github.com/keltam-labs/netman/cmd/netman -check ./...` no imprime nada.
 </Checkpoint>
 
 ## Errores frecuentes

@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 // init registers the application: main runs it with netman.Run().

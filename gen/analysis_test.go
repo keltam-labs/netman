@@ -29,7 +29,7 @@ func TestOverlayDiagnostics(t *testing.T) {
 	slow(t)
 	dir := fixture("noroutes")
 	const want = "declare func NetmanConfig(modules...) netman.Config, or (netman.Config, error), whose parameters are singletons of newman (NT007)"
-	const imports = "package main\n\nimport \"github.com/gucodero/netman\"\n\n"
+	const imports = "package main\n\nimport \"github.com/keltam-labs/netman\"\n\n"
 	for _, c := range []struct{ name, src, prefix, suffix string }{
 		{"config is not a function", imports + "var NetmanConfig = netman.Config{}\n",
 			"extra.go:5:5: netman: NetmanConfig is not a function; ", want},

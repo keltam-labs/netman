@@ -3,7 +3,7 @@ package usecase
 import (
 	"context"
 
-	"github.com/gucodero/newman"
+	"github.com/keltam-labs/newman"
 
 	"example.com/app/internal/orders/domain"
 )

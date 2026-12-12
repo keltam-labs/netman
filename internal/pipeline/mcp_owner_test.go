@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	newman "github.com/gucodero/newman/gen"
+	newman "github.com/keltam-labs/newman/gen"
 
-	"github.com/gucodero/netman/internal/analysis"
-	"github.com/gucodero/netman/internal/codegen"
+	"github.com/keltam-labs/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/codegen"
 )
 
 func TestOwnsMCPPrivate(t *testing.T) {

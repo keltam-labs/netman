@@ -14,9 +14,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gucodero/netman"
-	"github.com/gucodero/netman/internal/buildversion"
-	"github.com/gucodero/netman/internal/dispatch"
+	"github.com/keltam-labs/netman"
+	"github.com/keltam-labs/netman/internal/buildversion"
+	"github.com/keltam-labs/netman/internal/dispatch"
 	"github.com/modelcontextprotocol/go-sdk/jsonrpc"
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/santhosh-tekuri/jsonschema/v6"

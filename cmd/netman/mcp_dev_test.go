@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gucodero/netman/internal/testmod"
+	"github.com/keltam-labs/netman/internal/testmod"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
@@ -249,7 +249,7 @@ func (*OrdersMCP) Status(context.Context) (string, error) { return "ok", nil }
 	server := newSnapshot(t, dir)["cmd/server/main.go"]
 	newWrite(t, dir, "cmd/server/main.go", strings.Replace(server, "package main", "//netman:mcp /mcp\npackage main", 1))
 	newWrite(t, dir, "cmd/server/mcp.go", `package main
-import "github.com/gucodero/netman/mcp"
+import "github.com/keltam-labs/netman/mcp"
 func NetmanMCP(*mcp.Config) error { return nil }
 `)
 	assertContains(call("find", map[string]any{"query": "orders://shop/status"}, ""), `"kind":"mcpResource"`)

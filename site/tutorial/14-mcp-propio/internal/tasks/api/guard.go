@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 // AuthGuard deja pasar solo a quien manda un token de editor en

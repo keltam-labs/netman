@@ -10,7 +10,7 @@ import (
 
 	api2 "example.com/tareas/internal/health/api"
 	"example.com/tareas/internal/tasks/api"
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 func init() {

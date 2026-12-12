@@ -1,10 +1,10 @@
-module github.com/gucodero/netman
+module github.com/keltam-labs/netman
 
 go 1.26.0
 
 require (
-	github.com/gucodero/newman v0.10.0
-	github.com/gucodero/tagman v0.3.0
+	github.com/keltam-labs/newman v0.11.0
+	github.com/keltam-labs/tagman v0.4.0
 	github.com/modelcontextprotocol/go-sdk v1.9.0
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
 	github.com/yosida95/uritemplate/v3 v3.0.2

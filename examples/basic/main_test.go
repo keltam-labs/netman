@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman"
-	"github.com/gucodero/netman/examples/basic/users"
+	"github.com/keltam-labs/netman"
+	"github.com/keltam-labs/netman/examples/basic/users"
 )
 
 // TestRoutes serves the generated handler as netman.Run does and checks each

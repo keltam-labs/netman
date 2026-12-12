@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gucodero/netman/internal/pipeline"
+	"github.com/keltam-labs/netman/internal/pipeline"
 )
 
 func moduleDir(dir string) (string, error) {

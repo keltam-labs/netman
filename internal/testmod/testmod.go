@@ -14,9 +14,9 @@ import (
 )
 
 const (
-	netman = "github.com/gucodero/netman"
-	newman = "github.com/gucodero/newman"
-	tagman = "github.com/gucodero/tagman"
+	netman = "github.com/keltam-labs/netman"
+	newman = "github.com/keltam-labs/newman"
+	tagman = "github.com/keltam-labs/tagman"
 )
 
 // Prepare writes in dir a go.mod that requires netman from this repository,

@@ -7,7 +7,7 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 // UsersController handles the routes of users. It depends on Caller, a

@@ -5,5 +5,5 @@ rules:
   - structs: "*Guard"
     lifetime: auto
   - structs: "*MCP"
-    packages: "github.com/gucodero/netman/examples/orders/internal/*/api"
+    packages: "github.com/keltam-labs/netman/examples/orders/internal/*/api"
     lifetime: auto

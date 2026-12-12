@@ -12,9 +12,9 @@ internal/hello/
 newman.yaml              module rules for all features
 ```
 
-An HTTP API in Go built with [netman](https://gucodero.github.io/netman/docs/quickstart/):
-routes are methods of controllers, [newman](https://github.com/gucodero/newman)
-builds the modules and [tagman](https://github.com/gucodero/tagman) validates
+An HTTP API in Go built with [netman](https://docs.keltam.com/netman/docs/quickstart/):
+routes are methods of controllers, [newman](https://github.com/keltam-labs/newman)
+builds the modules and [tagman](https://github.com/keltam-labs/tagman) validates
 the requests. All of it is generated at `go generate` time, without
 reflection.
 
@@ -98,9 +98,9 @@ func (u *GreetUseCase) Execute(ctx context.Context, in GreetInput) (domain.Greet
 - `go generate ./...` regenerates the code after changing a route, a request
   or response type, a `validate` tag, a module or `newman.yaml`.
 - `go test ./...` runs the tests.
-- `go run github.com/gucodero/netman/cmd/netman dev` serves on :8080 (or
+- `go run github.com/keltam-labs/netman/cmd/netman dev` serves on :8080 (or
   `$PORT`) and restarts on every change.
-- `go run github.com/gucodero/netman/cmd/netman -check ./...` fails if a
+- `go run github.com/keltam-labs/netman/cmd/netman -check ./...` fails if a
   generated file is out of date: run it before committing.
 - `go run ./cmd/server` serves the API without reload.
 - `go run ./cmd/mcp` serves MCP once the hooks are configured.
@@ -142,11 +142,11 @@ func (u *GreetUseCase) Execute(ctx context.Context, in GreetInput) (domain.Greet
   warns about imports across layer boundaries and NT402 about `json` or `db`
   tags in domain structs. They are warnings: with all generated files up to
   date, `-check` still exits with 0.
-- `go run github.com/gucodero/netman/cmd/netman -inspect -check ./...` prints
+- `go run github.com/keltam-labs/netman/cmd/netman -inspect -check ./...` prints
   the routes, their types, guards and the modules, as JSON, and writes
   nothing. Without `-check` it also writes the generated files, as
   `go generate` does.
-- `go run github.com/gucodero/netman/cmd/netman -explain NT201` explains a
+- `go run github.com/keltam-labs/netman/cmd/netman -explain NT201` explains a
   diagnostic code of netman (NTxxx). For those of newman (NMxxx) and tagman
   (TMxxx), run the generator with `-json`: each diagnostic has a `doc` field
   with the address of its documentation.
@@ -181,7 +181,7 @@ Add `//netman:mcp /mcp` to the output package comment to mount the
 transport. The mount path is reserved for all HTTP methods, including
 against wildcard and prefix routes that match it. Create `mcp.go` with
 `func NetmanMCP(m *mcp.Config, deps...) error` using
-`github.com/gucodero/netman/mcp` and singleton dependencies. Configure
+`github.com/keltam-labs/netman/mcp` and singleton dependencies. Configure
 `Authorize` for each actor and tenant. Set `Authenticate` for application
 credentials or `OAuth` for OAuth bearer tokens scoped to the public MCP URL.
 With both, `Authenticate` runs after OAuth verification and must confirm the
@@ -289,7 +289,7 @@ the same directory.
   it, nor `NewmanApplication`.
 - `main` compiles before `go generate`, and without the generated files the
   application exits at once with an error: commit them, and run
-  `go run github.com/gucodero/netman/cmd/netman -check ./...` in CI.
+  `go run github.com/keltam-labs/netman/cmd/netman -check ./...` in CI.
 - Tests call routes in memory with `newNetmanClient()`, as in `cmd/server/main_test.go`,
   and replace the modules behind them with `newmanReplace(t)`, which
   `newman_gen.go` declares with a method per module.

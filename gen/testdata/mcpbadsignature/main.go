@@ -4,8 +4,8 @@ package main
 import (
 	"context"
 
-	"github.com/gucodero/netman"
-	"github.com/gucodero/netman/mcp"
+	"github.com/keltam-labs/netman"
+	"github.com/keltam-labs/netman/mcp"
 )
 
 func main() { netman.Run() }

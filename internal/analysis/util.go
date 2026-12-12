@@ -70,7 +70,7 @@ func TagsFlag(dir string, tags []string) string {
 
 // runtimePath is the import path of the runtime of netman, where the types
 // that an application names are: netman.Config.
-const runtimePath = "github.com/gucodero/netman"
+const runtimePath = "github.com/keltam-labs/netman"
 
 // isNamed reports whether t is the type name of the package with the
 // import path pkg, as context.Context is Context of context. It is the one

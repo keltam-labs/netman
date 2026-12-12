@@ -7,8 +7,8 @@ import (
 
 	"golang.org/x/tools/go/types/typeutil"
 
-	"github.com/gucodero/netman/internal/analysis"
-	tagman "github.com/gucodero/tagman/gen"
+	"github.com/keltam-labs/netman/internal/analysis"
+	tagman "github.com/keltam-labs/tagman/gen"
 )
 
 // field is a field that encoding/json writes for a struct.

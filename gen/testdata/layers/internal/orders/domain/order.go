@@ -4,7 +4,7 @@ import (
 	. "database/sql"
 	_ "example.com/app/internal/customers/domain/value"
 	_ "example.com/app/internal/platform/clock"
-	_ "github.com/gucodero/tagman"
+	_ "github.com/keltam-labs/tagman"
 	http "net/http"
 )
 

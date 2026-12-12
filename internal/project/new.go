@@ -17,10 +17,10 @@ import (
 
 	"golang.org/x/tools/go/packages"
 
-	"github.com/gucodero/netman/gen"
-	"github.com/gucodero/netman/internal/analysis"
-	"github.com/gucodero/netman/internal/entry"
-	"github.com/gucodero/netman/internal/pipeline"
+	"github.com/keltam-labs/netman/gen"
+	"github.com/keltam-labs/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/entry"
+	"github.com/keltam-labs/netman/internal/pipeline"
 )
 
 var (

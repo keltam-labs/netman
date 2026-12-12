@@ -3,7 +3,7 @@ package api
 import (
 	"context"
 
-	"github.com/gucodero/netman/mcp"
+	"github.com/keltam-labs/netman/mcp"
 )
 
 // OrdersMCP serves tools, resources and prompts for orders.

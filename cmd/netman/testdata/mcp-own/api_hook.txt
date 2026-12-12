@@ -6,7 +6,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/gucodero/netman/mcp"
+	"github.com/keltam-labs/netman/mcp"
 )
 
 func NetmanMCP(cfg *mcp.Config) error {

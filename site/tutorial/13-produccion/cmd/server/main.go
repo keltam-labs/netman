@@ -5,9 +5,9 @@
 //netman:title Tareas API
 //netman:version 1.0.0
 //netman:openapi /openapi.json
-//go:generate go run github.com/gucodero/netman/cmd/netman ../../...
+//go:generate go run github.com/keltam-labs/netman/cmd/netman ../../...
 package main
 
-import "github.com/gucodero/netman"
+import "github.com/keltam-labs/netman"
 
 func main() { netman.Run() }

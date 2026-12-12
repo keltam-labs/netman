@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman/gen"
-	"github.com/gucodero/netman/internal/pipeline"
+	"github.com/keltam-labs/netman/gen"
+	"github.com/keltam-labs/netman/internal/pipeline"
 )
 
 func TestScaffoldRepositoryFormat(t *testing.T) {

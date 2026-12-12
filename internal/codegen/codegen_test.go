@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/analysis"
 )
 
 // TestFormattedError checks that when a generated file cannot be formatted,

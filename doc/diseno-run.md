@@ -30,7 +30,7 @@ usuario escribe a mano:
 ```go
 // Command tareas is an HTTP API built with netman.
 //
-//go:generate go run github.com/gucodero/netman/cmd/netman ./...
+//go:generate go run github.com/keltam-labs/netman/cmd/netman ./...
 package main
 
 import (
@@ -54,10 +54,10 @@ Con este diseño queda:
 ```go
 // Command tareas is an HTTP API built with netman.
 //
-//go:generate go run github.com/gucodero/netman/cmd/netman ./...
+//go:generate go run github.com/keltam-labs/netman/cmd/netman ./...
 package main
 
-import "github.com/gucodero/netman"
+import "github.com/keltam-labs/netman"
 
 func main() { netman.Run() }
 ```
@@ -301,7 +301,7 @@ Hoy el paquete de salida es el de `NewmanScope`: newman pone ahí
 porque tiene que saber dónde poner `netman_scope_gen.go` en el overlay.
 
 **Regla:** el paquete de salida es el único paquete `main` de los patrones
-que nombra `Run` del runtime (`<nombre del import de github.com/gucodero/netman>.Run`;
+que nombra `Run` del runtime (`<nombre del import de github.com/keltam-labs/netman>.Run`;
 se ignoran los imports `_` y `.`). Si ninguno lo nombra, el que declara
 `NewmanScope` (una app de antes; aviso NT010), que en v0.5.0 puede no ser
 `main`: ahí netman genera `serve` y no el `init` (sección 2, `Register`).
@@ -484,7 +484,7 @@ Ningún cambio.
   `NewmanApplication`.» Sin bloque ```` ```go ````: `TestAgentsExamples` mete
   cada bloque en `package users`.
 - `testdata/agents/main.go` y `testdata/readme/main.go`: `netman.Run()`.
-- `readme_test.go:93`: `imports(blocks[1], "main", "github.com/gucodero/netman")`.
+- `readme_test.go:93`: `imports(blocks[1], "main", "github.com/keltam-labs/netman")`.
 - `project_test.go:25`: la lista de `TestInit` suma `netman_scope_gen.go`.
 
 **`internal/dev`**
@@ -634,7 +634,7 @@ Un fixture `legacy` (la forma de v0.4.x) fija la primera fila con su golden.
 
 ### Pasos para quien actualiza
 
-1. `go get github.com/gucodero/netman@v0.5.0`.
+1. `go get github.com/keltam-labs/netman@v0.5.0`.
 2. En `main.go`: borrar `NewmanScope` y su comentario, cambiar
    `os.Exit(serve())` por `netman.Run()` y ajustar los imports (goimports lo
    hace).

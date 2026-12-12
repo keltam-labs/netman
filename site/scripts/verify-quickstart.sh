@@ -9,7 +9,7 @@ trap 'rm -rf -- "$project"' EXIT
 
 cp "$site/tutorial/01-instalacion/go.mod" "$site/tutorial/01-instalacion/go.sum" "$project/"
 cd "$project"
-go mod edit -module example.com/app -replace "github.com/gucodero/netman=$site/.."
+go mod edit -module example.com/app -replace "github.com/keltam-labs/netman=$site/.."
 go tool netman init example.com/app
 go tool netman new feature orders
 for layer in api data data/datasource domain usecase; do

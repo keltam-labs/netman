@@ -19,7 +19,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 // roleEnv makes the test binary play a process of TestKilled instead of

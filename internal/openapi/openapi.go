@@ -16,10 +16,10 @@ import (
 
 	"golang.org/x/tools/go/types/typeutil"
 
-	tagman "github.com/gucodero/tagman/gen"
+	tagman "github.com/keltam-labs/tagman/gen"
 
-	"github.com/gucodero/netman/internal/analysis"
-	"github.com/gucodero/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/diag"
 )
 
 // Filename is the name of the file, next to netman_gen.go.

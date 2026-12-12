@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 func TestBodyValidate(t *testing.T) {

@@ -113,7 +113,7 @@ netman: generated the code (5 files changed)`}
    - `go vet ./...` y `go test ./...`.
 
    `go-version-file: go.mod` usa la versión de Go de tu `go.mod`, y
-   `go run github.com/gucodero/netman/cmd/netman` corre el netman que
+   `go run github.com/keltam-labs/netman/cmd/netman` corre el netman que
    requiere tu `go.mod`: la línea `tool` que escribió `netman init` lo hace
    posible.
 
@@ -177,7 +177,7 @@ al día y termina con 1. Por ejemplo, con la ruta de `Check` cambiada a
 `/health` sin generar:
 
 <Terminal
-  commands="go run github.com/gucodero/netman/cmd/netman -check ./..."
+  commands="go run github.com/keltam-labs/netman/cmd/netman -check ./..."
   output={`netman: cmd/server/netman_gen.go is out-of-date; run go generate
 netman: cmd/server/openapi.json is out-of-date; run go generate
 netman: cmd/server/netman_gen_test.go is out-of-date; run go generate
@@ -200,7 +200,7 @@ generados del paquete de `main`:
 Y `-check` dice cuáles faltan:
 
 <Terminal
-  commands="go run github.com/gucodero/netman/cmd/netman -check ./..."
+  commands="go run github.com/keltam-labs/netman/cmd/netman -check ./..."
   output={`netman: cmd/server/newman_gen.go is missing; run go generate
 netman: cmd/server/netman_gen.go is missing; run go generate
 netman: cmd/server/openapi.json is missing; run go generate
@@ -220,7 +220,7 @@ netman también habla con programas. Todo esto está en la
    todo al día (las rutas de `file`, que son absolutas, aquí van abreviadas a
    `./`):
 
-   <Terminal commands="go run github.com/gucodero/netman/cmd/netman -json -check ./..." />
+   <Terminal commands="go run github.com/keltam-labs/netman/cmd/netman -json -check ./..." />
 
    ```json
    {
@@ -303,7 +303,7 @@ netman también habla con programas. Todo esto está en la
    `program`: `package`, `routes`, `api`, `server`, `newman` y `tagman`. Con
    `-check` no escribe nada, así que es la forma de consultar las rutas:
 
-   <Terminal commands="go run github.com/gucodero/netman/cmd/netman -inspect -check ./..." />
+   <Terminal commands="go run github.com/keltam-labs/netman/cmd/netman -inspect -check ./..." />
 
    Cada ruta trae su handler con el archivo y la línea, sus tipos, su status
    y el método del cliente. Esta es la de `/healthz`:
@@ -331,7 +331,7 @@ netman también habla con programas. Todo esto está en la
 3. **`-explain`** dice qué significa un código, sin generar nada:
 
    <Terminal
-     commands="go run github.com/gucodero/netman/cmd/netman -explain NT201"
+     commands="go run github.com/keltam-labs/netman/cmd/netman -explain NT201"
      output={`NT201 (error): Campo de In sin origen, con varios o mal escrito`}
    />
 
@@ -357,7 +357,7 @@ después se genera:
 
 <Terminal
   commands={[
-    'go get github.com/gucodero/netman@latest',
+    'go get github.com/keltam-labs/netman@latest',
     'go generate ./...',
     'go test ./...',
   ]}
@@ -383,7 +383,7 @@ Las respuestas del binario de este paso:
 - **Listar las tareas** y **Crear una tarea** responden como antes: el binario
   sirve en el puerto que le da `PORT`.
 
-<Checkpoint command="go run github.com/gucodero/netman/cmd/netman -check ./...">
+<Checkpoint command="go run github.com/keltam-labs/netman/cmd/netman -check ./...">
 - `curl localhost:8080/healthz` devuelve `{"status":"ok"}`.
 - `go build -o tareas ./cmd/server` compila sin generar.
 - `TAREAS_LOG=json PORT=9090 ./tareas` sirve en el 9090 con logs en JSON.
@@ -428,8 +428,8 @@ Con `Addr` fijo, la plataforma no puede elegir el puerto con `PORT`.
   question="Sale una versión nueva de netman. ¿Cuál es el camino correcto?"
   options={[
     'Subir newman y tagman a su última versión, y después netman',
-    '`go get github.com/gucodero/netman@latest`, `go generate ./...` y `go test ./...`, con los generados en el mismo commit que `go.mod`',
-    'Solo `go get github.com/gucodero/netman@latest`: el código generado no cambia',
+    '`go get github.com/keltam-labs/netman@latest`, `go generate ./...` y `go test ./...`, con los generados en el mismo commit que `go.mod`',
+    'Solo `go get github.com/keltam-labs/netman@latest`: el código generado no cambia',
     'Borrar los archivos generados y volver a correr `netman init`',
   ]}
   answer={1}
@@ -445,7 +445,7 @@ Con `Addr` fijo, la plataforma no puede elegir el puerto con `PORT`.
   `NetmanConfig` elige el logger.
 - `netman -check ./...` en CI falla si un archivo generado no está al día.
 - `-json`, `-inspect` y `-explain` son para CI y agentes.
-- Para actualizar: `go get github.com/gucodero/netman@latest`,
+- Para actualizar: `go get github.com/keltam-labs/netman@latest`,
   `go generate ./...` y `go test ./...`.
 
 ## ¡Terminaste!

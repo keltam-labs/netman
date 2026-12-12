@@ -11,7 +11,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/gucodero/netman/internal/mcpuri"
+	"github.com/keltam-labs/netman/internal/mcpuri"
 	"github.com/modelcontextprotocol/go-sdk/jsonrpc"
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/yosida95/uritemplate/v3"

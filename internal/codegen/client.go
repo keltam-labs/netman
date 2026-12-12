@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/gucodero/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/analysis"
 )
 
 // TestFilename is the name of the file with the client of the tests.
@@ -29,7 +29,7 @@ func GenerateClient(prog *analysis.Program, reserved []string) ([]byte, error) {
 }
 
 func (g *generator) client() {
-	http, netman := g.pkg("net/http", "http"), g.pkg("github.com/gucodero/netman", "netman")
+	http, netman := g.pkg("net/http", "http"), g.pkg("github.com/keltam-labs/netman", "netman")
 	slog, httptest := g.pkg("log/slog", "slog"), g.pkg("net/http/httptest", "httptest")
 	json, bytes := g.pkg("encoding/json", "json"), g.pkg("bytes", "bytes")
 	g.printf(`// netmanClient calls the routes of the application in memory, through the

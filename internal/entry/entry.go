@@ -13,10 +13,10 @@ import (
 
 	"golang.org/x/tools/go/packages"
 
-	newman "github.com/gucodero/newman/gen"
+	newman "github.com/keltam-labs/newman/gen"
 
-	"github.com/gucodero/netman/internal/analysis"
-	"github.com/gucodero/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/diag"
 )
 
 // Load lists the active Go files. Callers can request additional package metadata.
@@ -32,7 +32,7 @@ func Load(ctx context.Context, dir, tags string, mode packages.LoadMode, overlay
 
 // runtimePath is the import path of the runtime, whose Run marks the
 // output package.
-const runtimePath = "github.com/gucodero/netman"
+const runtimePath = "github.com/keltam-labs/netman"
 
 // Select finds the output package among roots, the packages of the
 // patterns, and the NewmanScope of the application, with the parser alone:

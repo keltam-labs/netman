@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/diag"
 )
 
 // TestLoadErrors checks what Load reports before it looks for routes:

@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman/internal/catalog"
-	"github.com/gucodero/netman/internal/testmod"
+	"github.com/keltam-labs/netman/internal/catalog"
+	"github.com/keltam-labs/netman/internal/testmod"
 )
 
 func catalogCommand(t *testing.T, dir string, status int, args ...string) string {
@@ -100,7 +100,7 @@ func TestCatalog(t *testing.T) {
 	if err := os.CopyFS(dir, os.DirFS(source)); err != nil {
 		t.Fatal(err)
 	}
-	newGo(t, dir, "mod", "edit", "-tool=github.com/gucodero/netman/cmd/netman")
+	newGo(t, dir, "mod", "edit", "-tool=github.com/keltam-labs/netman/cmd/netman")
 	newGo(t, dir, "mod", "tidy")
 	before := newSnapshot(t, dir)
 	if msg := catalogCommand(t, dir, 1, "-check", "./..."); !strings.Contains(msg, "catalog.jsonl is missing") {
@@ -174,7 +174,7 @@ func TestCatalog(t *testing.T) {
 		t.Error("unexpected catalog of generated dependency")
 	}
 
-	const collection = "module:ext:github.com/gucodero/newman.All[internal/orders/domain.OrderRepository]"
+	const collection = "module:ext:github.com/keltam-labs/newman.All[internal/orders/domain.OrderRepository]"
 	if pieces[collection].Kind != "collection" || !hasEdge(create, collection, "injection") {
 		t.Errorf("missing collection piece or injection edge: %+v", pieces[collection])
 	}

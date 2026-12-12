@@ -9,9 +9,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/gucodero/netman/gen"
-	"github.com/gucodero/netman/internal/pipeline"
-	"github.com/gucodero/netman/internal/project"
+	"github.com/keltam-labs/netman/gen"
+	"github.com/keltam-labs/netman/internal/pipeline"
+	"github.com/keltam-labs/netman/internal/project"
 )
 
 func InitOwn(ctx context.Context, cwd, target string) (err error) {

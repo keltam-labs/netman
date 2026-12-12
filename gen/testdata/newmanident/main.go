@@ -11,10 +11,10 @@ import (
 	"net/http/httptest"
 	"os"
 
-	"github.com/gucodero/netman"
-	"github.com/gucodero/newman"
+	"github.com/keltam-labs/netman"
+	"github.com/keltam-labs/newman"
 
-	st "github.com/gucodero/netman/gen/testdata/newmanident/store"
+	st "github.com/keltam-labs/netman/gen/testdata/newmanident/store"
 )
 
 func main() {
