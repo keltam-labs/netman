@@ -1319,7 +1319,7 @@ go test ./...
 
 netman es software propietario. Su uso requiere una suscripción comercial
 que incluye actualizaciones y soporte. Consulta la [licencia](LICENSE).
-Contacto: `{{CONTACTO}}`.
+Contacto: hello@keltam.com.
 
 El gopher del logo y de la ilustración está basado en el Go
 Gopher de Renée French, con licencia
