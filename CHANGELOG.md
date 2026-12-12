@@ -10,6 +10,9 @@ de compatibilidad y los pasos para actualizar están en
 
 ### Cambiado
 
+- **Incompatible**: el módulo pasa a `github.com/keltam-labs/netman` y la guía pública a
+  `https://docs.keltam.com/netman/`.
+
 - La guía pública tiene una portada para desarrollo con agentes, un inicio
   rápido y documentación bajo `/docs/`, con redirecciones y versiones Markdown.
   Los diagnósticos y los mensajes de soporte enlazan a las rutas nuevas.

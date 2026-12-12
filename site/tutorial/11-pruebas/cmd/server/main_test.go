@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 
 	"example.com/tareas/internal/tasks/api"
 	"example.com/tareas/internal/tasks/data"

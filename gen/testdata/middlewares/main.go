@@ -4,9 +4,9 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/gucodero/netman"
-	apphttp "github.com/gucodero/netman/gen/testdata/middlewares/http"
-	_ "github.com/gucodero/netman/gen/testdata/middlewares/mw" // for //netman:use
+	"github.com/keltam-labs/netman"
+	apphttp "github.com/keltam-labs/netman/gen/testdata/middlewares/http"
+	_ "github.com/keltam-labs/netman/gen/testdata/middlewares/mw" // for //netman:use
 )
 
 func main() { netman.Run() }

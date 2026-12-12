@@ -3,8 +3,8 @@ package main
 import (
 	"context"
 
-	"github.com/gucodero/netman"
-	"github.com/gucodero/tagman"
+	"github.com/keltam-labs/netman"
+	"github.com/keltam-labs/tagman"
 )
 
 func main() { netman.Run() }

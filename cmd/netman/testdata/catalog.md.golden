@@ -219,7 +219,7 @@ OrderRepository stores orders.
 - `internal/orders/usecase.CreateOrderUseCase` (`injection`) at `internal/orders/usecase/create.go:12`
 - `internal/orders/usecase.CreateOrderUseCase` (`interfaceCall`) at `internal/orders/usecase/create.go:19`
 - `internal/orders/usecase.CreateOrderUseCase` (`reference`) at `internal/orders/usecase/create.go:13`
-- `module:ext:github.com/gucodero/newman.All[internal/orders/domain.OrderRepository]` (`collection`) at `internal/orders/usecase/create.go:14`
+- `module:ext:github.com/keltam-labs/newman.All[internal/orders/domain.OrderRepository]` (`collection`) at `internal/orders/usecase/create.go:14`
 
 ## `internal/orders/usecase.CreateOrderUseCase`
 
@@ -235,7 +235,7 @@ CreateOrderUseCase creates an order.
 - `internal/orders/domain.OrderRepository` (`injection`) at `internal/orders/usecase/create.go:12`
 - `internal/orders/domain.OrderRepository` (`interfaceCall`) at `internal/orders/usecase/create.go:19`
 - `internal/orders/domain.OrderRepository` (`reference`) at `internal/orders/usecase/create.go:13`
-- `module:ext:github.com/gucodero/newman.All[internal/orders/domain.OrderRepository]` (`injection`) at `internal/orders/usecase/create.go:12`
+- `module:ext:github.com/keltam-labs/newman.All[internal/orders/domain.OrderRepository]` (`injection`) at `internal/orders/usecase/create.go:12`
 
 **Used by**
 
@@ -243,7 +243,7 @@ CreateOrderUseCase creates an order.
 - `internal/orders/api.OrdersController` (`reference`) at `internal/orders/api/orders.go:14`
 - `route:CreateOrder` (`call`) at `internal/orders/api/orders.go:23`
 
-## `module:ext:github.com/gucodero/newman.All[internal/orders/domain.OrderRepository]`
+## `module:ext:github.com/keltam-labs/newman.All[internal/orders/domain.OrderRepository]`
 
 - Kind: `collection`
 - At: `internal/orders/usecase/create.go:12`

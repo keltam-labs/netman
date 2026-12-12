@@ -5,7 +5,7 @@ package main
 import (
 	"os"
 
-	"github.com/gucodero/netman/gen/testdata/servelib/srv"
+	"github.com/keltam-labs/netman/gen/testdata/servelib/srv"
 )
 
 func main() { os.Exit(srv.Serve()) }

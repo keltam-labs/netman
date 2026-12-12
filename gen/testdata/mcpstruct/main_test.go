@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gucodero/netman/gen/testdata/mcpstruct/internal/orders/api"
-	"github.com/gucodero/netman/mcp"
+	"github.com/keltam-labs/netman/gen/testdata/mcpstruct/internal/orders/api"
+	"github.com/keltam-labs/netman/mcp"
 	"github.com/modelcontextprotocol/go-sdk/jsonrpc"
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 )

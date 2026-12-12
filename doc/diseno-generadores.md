@@ -191,7 +191,7 @@ regla por regla, está en el [README](../README.md#openapi).
 ## Decisiones tomadas
 
 - **`FieldError.Path` como segmentos** (sección 4), con el cambio incompatible
-  en tagman v0.2.0 (implementado en gucodero/tagman#4).
+  en tagman v0.2.0 (implementado en keltam-labs/tagman#4).
 - **Sin `NewmanApplication` en apps de netman** (sección 3): `serve()` es la
   entrada, y newman genera `newmanStart` y `newmanClose` **[en el plan,
   `newmanStop`]**.
@@ -260,3 +260,6 @@ regla por regla, está en el [README](../README.md#openapi).
   `NetmanConfig`, que configura el servidor con módulos de newman. v0.3.0
   agregó `//netman:prefix` sobre el tipo del controller: con él, la ruta de
   cada handler es relativa al prefijo.
+- **Traslado a keltam-labs:** los módulos pasaron a `github.com/keltam-labs/netman`,
+  `github.com/keltam-labs/newman` y `github.com/keltam-labs/tagman`. Las rutas
+  de arriba son las de cuando se escribió el plan.

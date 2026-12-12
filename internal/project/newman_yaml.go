@@ -9,11 +9,11 @@ import (
 	"slices"
 	"strings"
 
-	newman "github.com/gucodero/newman/gen"
+	newman "github.com/keltam-labs/newman/gen"
 	"go.yaml.in/yaml/v3"
 	"golang.org/x/tools/go/packages"
 
-	"github.com/gucodero/netman/internal/pipeline"
+	"github.com/keltam-labs/netman/internal/pipeline"
 )
 
 type layerRule struct {

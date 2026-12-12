@@ -6,7 +6,7 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 func main() {

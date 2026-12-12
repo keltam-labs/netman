@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman/internal/project"
-	"github.com/gucodero/netman/internal/testmod"
+	"github.com/keltam-labs/netman/internal/project"
+	"github.com/keltam-labs/netman/internal/testmod"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
@@ -294,8 +294,8 @@ func (*HelloController) Tagged(context.Context, struct{}) (string, error) { retu
 	write(api, providerSource)
 	const serverMain = "cmd/server/main.go"
 	server := read(serverMain)
-	server = bytes.Replace(server, []byte("import \"github.com/gucodero/netman\""), []byte(
-		"import (\"github.com/gucodero/netman\"; \"example.com/app/internal/hello/api\")"), 1)
+	server = bytes.Replace(server, []byte("import \"github.com/keltam-labs/netman\""), []byte(
+		"import (\"github.com/keltam-labs/netman\"; \"example.com/app/internal/hello/api\")"), 1)
 	server = append(server, []byte("\nfunc NewServerSettingsSingleton() *api.ServerSettings { return &api.ServerSettings{} }\n")...)
 	write(serverMain, server)
 	if got := run(1, "mcp", "generate", target); !strings.Contains(got, "(NT512)") ||
@@ -452,7 +452,7 @@ func (*HelloController) Tagged(context.Context, GreetIn) (GreetingOut, error) {
 		}
 	}
 	beforeCheck := newSnapshot(t, dir)
-	cmd := exec.CommandContext(t.Context(), "go", "run", "github.com/gucodero/netman/cmd/netman", "mcp", "dev")
+	cmd := exec.CommandContext(t.Context(), "go", "run", "github.com/keltam-labs/netman/cmd/netman", "mcp", "dev")
 	cmd.Dir = dir
 	cmd.Stderr = os.Stderr
 	client := mcp.NewClient(&mcp.Implementation{Name: "own-mcp-selection-test", Version: "1"}, nil)

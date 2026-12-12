@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman/internal/testmod"
+	"github.com/keltam-labs/netman/internal/testmod"
 )
 
 func newWrite(t *testing.T, dir, name, contents string) {
@@ -116,7 +116,7 @@ func TestNewFeature(t *testing.T) {
 
 const newMain = `package main
 
-import "github.com/gucodero/netman"
+import "github.com/keltam-labs/netman"
 
 func main() { netman.Run() }
 `
@@ -126,7 +126,7 @@ func newApp(t *testing.T, entry string) string {
 	dir := t.TempDir()
 	testmod.Prepare(t, dir)
 	newWrite(t, dir, filepath.Join(entry, "main.go"), newMain)
-	newGo(t, dir, "mod", "download", "github.com/gucodero/newman", "github.com/gucodero/tagman")
+	newGo(t, dir, "mod", "download", "github.com/keltam-labs/newman", "github.com/keltam-labs/tagman")
 	if code, _, msg := netman(dir, "new", "feature", "orders"); code != 0 {
 		t.Fatalf("new feature: %s", msg)
 	}

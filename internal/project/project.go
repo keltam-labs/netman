@@ -24,8 +24,8 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/gucodero/netman/gen"
-	"github.com/gucodero/netman/internal/entry"
+	"github.com/keltam-labs/netman/gen"
+	"github.com/keltam-labs/netman/internal/entry"
 )
 
 //go:embed template template/.gitattributes.tmpl
@@ -33,13 +33,13 @@ var templates embed.FS
 
 // Modules are the modules an application of netman requires: their versions
 // are those that the running netman was built with.
-var Modules = []string{"github.com/gucodero/netman", "github.com/gucodero/newman", "github.com/gucodero/tagman"}
+var Modules = []string{"github.com/keltam-labs/netman", "github.com/keltam-labs/newman", "github.com/keltam-labs/tagman"}
 
 // Tool is the package of the generator. Init declares it as a tool of the
 // module of the application, so that go.sum has what `go run` of it needs:
 // no package of the application imports the generator, and without the
 // tool directive `go mod tidy` drops the sums of its dependencies.
-const Tool = "github.com/gucodero/netman/cmd/netman"
+const Tool = "github.com/keltam-labs/netman/cmd/netman"
 
 // Options says where to write the application.
 type Options struct {
@@ -461,7 +461,7 @@ func runGo(ctx context.Context, dir string, args ...string) ([]byte, error) {
 //     the commit was not pushed, or with a version that ends in +dirty.
 //
 // A pseudo-version that does not come from a repository, as in
-// `go run github.com/gucodero/netman/cmd/netman@main`, is one that go
+// `go run github.com/keltam-labs/netman/cmd/netman@main`, is one that go
 // downloaded, so it stays.
 func version(bi *debug.BuildInfo, m string) string {
 	if bi == nil {

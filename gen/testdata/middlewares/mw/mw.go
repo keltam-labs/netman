@@ -3,7 +3,7 @@ package mw
 import (
 	"net/http"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 func Exported(next http.Handler) http.Handler { return next }

@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/gucodero/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/analysis"
 )
 
 func TestMCPOutputSchemas(t *testing.T) {

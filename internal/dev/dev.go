@@ -24,14 +24,14 @@ import (
 	"syscall"
 	"time"
 
-	newman "github.com/gucodero/newman/gen"
-	tagman "github.com/gucodero/tagman/gen"
+	newman "github.com/keltam-labs/newman/gen"
+	tagman "github.com/keltam-labs/tagman/gen"
 
-	"github.com/gucodero/netman"
-	"github.com/gucodero/netman/gen"
-	"github.com/gucodero/netman/internal/analysis"
-	"github.com/gucodero/netman/internal/codegen"
-	"github.com/gucodero/netman/internal/diag"
+	"github.com/keltam-labs/netman"
+	"github.com/keltam-labs/netman/gen"
+	"github.com/keltam-labs/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/codegen"
+	"github.com/keltam-labs/netman/internal/diag"
 )
 
 // Options says what to serve.

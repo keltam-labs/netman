@@ -1,14 +1,14 @@
 // Command orders exposes an order endpoint over HTTP and MCP.
 //
 //netman:mcp /mcp
-//go:generate go run github.com/gucodero/netman/cmd/netman ./...
+//go:generate go run github.com/keltam-labs/netman/cmd/netman ./...
 package main
 
 import (
 	"context"
 	"net/http"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 func main() { netman.Run() }

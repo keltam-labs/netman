@@ -106,7 +106,7 @@ Edita el controller y los DTOs en `internal/tasks/api` y las pruebas en
    - **`netman.NotFound("task %d does not exist", in.ID)`** arma el `detail`
      del error con un formato, como `fmt.Sprintf`. netman lo responde como un
      404 en `application/problem+json`. Por eso el archivo ahora importa
-     `github.com/gucodero/netman`. Los errores tienen su propio
+     `github.com/keltam-labs/netman`. Los errores tienen su propio
      [paso 6](/netman/docs/tutorial/06-errores/).
 
 2. **Prueba los filtros y la ruta nueva** en `cmd/server/main_test.go`:

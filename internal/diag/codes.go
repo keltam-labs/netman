@@ -66,10 +66,10 @@ const (
 )
 
 // DocURL points to the table of diagnostic codes in the public guide.
-const DocURL = "https://gucodero.github.io/netman/docs/reglas/diagnosticos/#todos-los-códigos"
+const DocURL = "https://docs.keltam.com/netman/docs/reglas/diagnosticos/#todos-los-códigos"
 
 // SupportURL points to the support information in the public guide.
-const SupportURL = "https://gucodero.github.io/netman/docs/referencia/licencia/"
+const SupportURL = "https://docs.keltam.com/netman/docs/referencia/licencia/"
 
 // Info documents a code.
 type Info struct {

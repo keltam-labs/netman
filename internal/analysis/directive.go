@@ -5,7 +5,7 @@ import (
 	"go/token"
 	"strings"
 
-	"github.com/gucodero/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/diag"
 )
 
 // place is where a directive goes: the doc comment of a method of a

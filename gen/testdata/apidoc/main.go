@@ -9,8 +9,8 @@ package main
 import (
 	"context"
 
-	"github.com/gucodero/netman"
-	_ "github.com/gucodero/netman/gen/testdata/apidoc/sub"
+	"github.com/keltam-labs/netman"
+	_ "github.com/keltam-labs/netman/gen/testdata/apidoc/sub"
 )
 
 func main() { netman.Run() }

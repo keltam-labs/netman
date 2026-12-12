@@ -10,8 +10,8 @@ import (
 	"context"
 	"os"
 
-	"github.com/gucodero/netman"
-	"github.com/gucodero/netman/gen/testdata/newmanmissing/store"
+	"github.com/keltam-labs/netman"
+	"github.com/keltam-labs/netman/gen/testdata/newmanmissing/store"
 )
 
 func main() {

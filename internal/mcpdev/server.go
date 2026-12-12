@@ -21,12 +21,12 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/gucodero/netman/gen"
-	"github.com/gucodero/netman/internal/buildversion"
-	"github.com/gucodero/netman/internal/catalog"
-	"github.com/gucodero/netman/internal/diag"
-	"github.com/gucodero/netman/internal/pipeline"
-	"github.com/gucodero/netman/internal/project"
+	"github.com/keltam-labs/netman/gen"
+	"github.com/keltam-labs/netman/internal/buildversion"
+	"github.com/keltam-labs/netman/internal/catalog"
+	"github.com/keltam-labs/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/pipeline"
+	"github.com/keltam-labs/netman/internal/project"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 

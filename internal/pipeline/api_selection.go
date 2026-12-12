@@ -14,11 +14,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/gucodero/netman/internal/entry"
+	"github.com/keltam-labs/netman/internal/entry"
 	"golang.org/x/tools/go/packages"
 )
 
-const generator = "github.com/gucodero/netman/cmd/netman"
+const generator = "github.com/keltam-labs/netman/cmd/netman"
 
 // APISelection finds the API command and reads the package selection used by
 // its go:generate directive. Applications without a directive use the module.

@@ -3,7 +3,7 @@ package admin
 import (
 	"context"
 
-	stamp "github.com/gucodero/netman/gen/testdata/names/mw"
+	stamp "github.com/keltam-labs/netman/gen/testdata/names/mw"
 )
 
 // Header is the header of the middleware of Get.

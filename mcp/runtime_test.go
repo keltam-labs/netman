@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gucodero/netman"
-	"github.com/gucodero/netman/internal/dispatch"
-	netmanmcp "github.com/gucodero/netman/mcp"
+	"github.com/keltam-labs/netman"
+	"github.com/keltam-labs/netman/internal/dispatch"
+	netmanmcp "github.com/keltam-labs/netman/mcp"
 	"github.com/modelcontextprotocol/go-sdk/jsonrpc"
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/santhosh-tekuri/jsonschema/v6"

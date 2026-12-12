@@ -13,7 +13,7 @@ import (
 	"path/filepath"
 	"slices"
 
-	"github.com/gucodero/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/analysis"
 )
 
 func MCPOwner(path string) func([]byte) bool {

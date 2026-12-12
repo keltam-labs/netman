@@ -13,7 +13,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/gucodero/netman/internal/dispatch"
+	"github.com/keltam-labs/netman/internal/dispatch"
 )
 
 var (

@@ -62,10 +62,10 @@ El `main` de una app de netman es una línea:
 ```go title="cmd/server/main.go"
 // Command server is an HTTP API built with netman.
 //
-//go:generate go run github.com/gucodero/netman/cmd/netman ../../...
+//go:generate go run github.com/keltam-labs/netman/cmd/netman ../../...
 package main
 
-import "github.com/gucodero/netman"
+import "github.com/keltam-labs/netman"
 
 func main() { netman.Run() }
 ```
@@ -179,7 +179,7 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 // Settings holds application configuration from the environment.
@@ -295,7 +295,7 @@ import (
 	"log/slog"
 	"os"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 func NetmanConfig() netman.Config {

@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/gucodero/netman/internal/catalog"
+	"github.com/keltam-labs/netman/internal/catalog"
 )
 
 type CatalogResult struct {

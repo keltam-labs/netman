@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/gucodero/netman/examples/orders/internal/orders/api"
-	"github.com/gucodero/newman"
+	"github.com/keltam-labs/netman/examples/orders/internal/orders/api"
+	"github.com/keltam-labs/newman"
 )
 
 // newmanModules holds every module of the dependency graph. Singleton

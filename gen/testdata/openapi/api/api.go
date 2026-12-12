@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/gucodero/netman/gen/testdata/openapi/other"
+	"github.com/keltam-labs/netman/gen/testdata/openapi/other"
 )
 
 //tagman:rule even

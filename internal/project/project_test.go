@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman/gen"
-	"github.com/gucodero/netman/internal/testmod"
+	"github.com/keltam-labs/netman/gen"
+	"github.com/keltam-labs/netman/internal/testmod"
 )
 
 func TestWrittenUndoKeepsNonEmptyDirectories(t *testing.T) {
@@ -182,11 +182,11 @@ func TestInit(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	withScope := strings.Replace(string(mainSrc), `import "github.com/gucodero/netman"`, `import (
+	withScope := strings.Replace(string(mainSrc), `import "github.com/keltam-labs/netman"`, `import (
 	"context"
 	"net/http"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 func NewmanScope(ctx context.Context, r *http.Request) {}`, 1)
@@ -243,8 +243,8 @@ func TestInitRejectsExistingFilesAndEntries(t *testing.T) {
 		{"cmd/server/go.mod", "module example.com/server\n", "cmd/server is a nested module"},
 		{"internal/hello/data/go.mod", "module example.com/data\n", "internal/hello/data is a nested module"},
 		{"server.go", "package main\nfunc main() {}\n", "already declares main in server.go"},
-		{"cmd/other/server.go", "package main\nimport nm \"github.com/gucodero/netman\"\nfunc main() { nm.Run() }\n", "already calls netman.Run in cmd/other/server.go"},
-		{"internal/other/server.go", "package other\nimport \"github.com/gucodero/netman\"\nfunc Serve() { netman.Run() }\n", "already calls netman.Run in internal/other/server.go"},
+		{"cmd/other/server.go", "package main\nimport nm \"github.com/keltam-labs/netman\"\nfunc main() { nm.Run() }\n", "already calls netman.Run in cmd/other/server.go"},
+		{"internal/other/server.go", "package other\nimport \"github.com/keltam-labs/netman\"\nfunc Serve() { netman.Run() }\n", "already calls netman.Run in internal/other/server.go"},
 	} {
 		t.Run(c.file, func(t *testing.T) {
 			dir := t.TempDir()
@@ -277,7 +277,7 @@ func TestInitAllowsRunReference(t *testing.T) {
 	if err := os.Mkdir(filepath.Join(dir, "other"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	src := "package main\nimport \"github.com/gucodero/netman\"\nvar run = netman.Run\n"
+	src := "package main\nimport \"github.com/keltam-labs/netman\"\nvar run = netman.Run\n"
 	if err := os.WriteFile(filepath.Join(dir, "other", "app.go"), []byte(src), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -408,7 +408,7 @@ func TestInitNewModule(t *testing.T) {
 }
 
 func TestVersion(t *testing.T) {
-	const netman, newman = "github.com/gucodero/netman", "github.com/gucodero/newman"
+	const netman, newman = "github.com/keltam-labs/netman", "github.com/keltam-labs/newman"
 	const pseudo = "v0.3.1-0.20261206014614-4f61f9799927"
 	repository := []debug.BuildSetting{{Key: "vcs", Value: "git"}, {Key: "vcs.modified", Value: "false"}}
 	main := func(v string, settings []debug.BuildSetting) *debug.BuildInfo {
@@ -443,7 +443,7 @@ func TestVersion(t *testing.T) {
 		{"dependency at a commit", dep(debug.Module{Path: newman, Version: pseudo}), newman, pseudo},
 		{"dependency replaced", dep(debug.Module{Path: newman, Version: "v0.6.0", Replace: &debug.Module{Path: "../newman"}}), newman, "latest"},
 		{"netman as a dependency", dep(debug.Module{Path: netman, Version: "v0.1.0"}), netman, "v0.1.0"},
-		{"module that is not in the build", main("v0.1.0", repository), "github.com/gucodero/tagman", "latest"},
+		{"module that is not in the build", main("v0.1.0", repository), "github.com/keltam-labs/tagman", "latest"},
 	} {
 		if got := version(c.bi, c.mod); got != c.want {
 			t.Errorf("%s: version is %s, want %s", c.name, got, c.want)

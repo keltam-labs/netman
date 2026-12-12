@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strconv"
 
-	tagman "github.com/gucodero/tagman/gen"
+	tagman "github.com/keltam-labs/tagman/gen"
 )
 
 func reflectTag(tag string) reflect.StructTag { return reflect.StructTag(tag) }

@@ -3,7 +3,7 @@ package codegen
 import (
 	"fmt"
 
-	"github.com/gucodero/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/analysis"
 )
 
 // Stub returns a netman_gen.go for the package pkg that declares, without
@@ -24,7 +24,7 @@ package %s
 import (
 	"net/http"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 func serve() int { return 0 }

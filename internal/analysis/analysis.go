@@ -16,10 +16,10 @@ import (
 
 	"golang.org/x/tools/go/packages"
 
-	newman "github.com/gucodero/newman/gen"
+	newman "github.com/keltam-labs/newman/gen"
 
-	"github.com/gucodero/netman/internal/catalog"
-	"github.com/gucodero/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/catalog"
+	"github.com/keltam-labs/netman/internal/diag"
 )
 
 // Filename is the name of the file that netman generates.

@@ -69,7 +69,7 @@ del módulo. La app pone el archivo junto a `go.mod`, donde también lo
 encuentra al generar desde `cmd/server`. Estas son sus reglas activas:
 
 ```yaml title="newman.yaml"
-# yaml-language-server: $schema=https://raw.githubusercontent.com/gucodero/newman/main/newman.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/keltam-labs/newman/main/newman.schema.json
 version: 1
 rules:
   - structs: "*Controller"
@@ -98,7 +98,7 @@ apunta al esquema que usan los editores para validar y autocompletar.
 
 `newman.yaml` es de newman; netman solo necesita las reglas de arriba. Lo que
 admite cada regla, según el
-[README de newman](https://github.com/gucodero/newman#newmanyaml-reglas-propias):
+[README de newman](https://github.com/keltam-labs/newman#newmanyaml-reglas-propias):
 
 | Clave | Qué es |
 |---|---|
@@ -251,5 +251,5 @@ internal/tasks/api/tasks_controller.go:78:1: netman: AuthGuard is not a module o
   <LinkCard title="Estructura" href="/netman/docs/guias/estructura/" description="La composición por capas y los límites entre features." />
   <LinkCard title="Guards y middlewares" href="/netman/docs/guias/guards-middlewares/" description="Módulos con Allow y con Wrap, y por qué un middleware es singleton." />
   <LinkCard title="Diagnósticos" href="/netman/docs/reglas/diagnosticos/" description="Todos los códigos NTxxx de netman." />
-  <LinkCard title="newman" href="https://github.com/gucodero/newman" description="El README de newman: reglas, vidas, scopes y reemplazos en pruebas." />
+  <LinkCard title="newman" href="https://github.com/keltam-labs/newman" description="El README de newman: reglas, vidas, scopes y reemplazos en pruebas." />
 </CardGrid>

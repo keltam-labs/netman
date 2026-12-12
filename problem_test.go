@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/gucodero/tagman"
+	"github.com/keltam-labs/tagman"
 )
 
 func TestProblemJSON(t *testing.T) {

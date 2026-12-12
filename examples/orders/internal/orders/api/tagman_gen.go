@@ -5,8 +5,8 @@
 package api
 
 import (
-	"github.com/gucodero/tagman"
-	"github.com/gucodero/tagman/rules"
+	"github.com/keltam-labs/tagman"
+	"github.com/keltam-labs/tagman/rules"
 )
 
 // Validate checks the validate tags of ReviewIn and the values it holds.

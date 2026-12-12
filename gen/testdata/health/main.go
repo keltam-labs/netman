@@ -4,7 +4,7 @@
 //netman:openapi /openapi.json
 package main
 
-import "github.com/gucodero/netman"
+import "github.com/keltam-labs/netman"
 
 func main() { netman.Run() }
 

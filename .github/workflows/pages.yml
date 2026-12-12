@@ -1,9 +1,9 @@
 # La guía interactiva (site/), publicada en GitHub Pages:
-# https://gucodero.github.io/netman/
+# https://docs.keltam.com/netman/
 #
 # En cada pull request verifica el código del tutorial y construye el sitio;
 # en main (también con workflow_dispatch) publica la guía en el repositorio
-# público gucodero/gucodero.github.io, bajo netman/.
+# público keltam-labs/docs, bajo netman/.
 name: Pages
 
 on:
@@ -108,7 +108,7 @@ jobs:
           export GIT_SSH_COMMAND="ssh -i \"$key\" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=\"$deploy_dir/known_hosts\""
 
           public_repo="$deploy_dir/public"
-          git clone --depth 1 --branch main git@github.com:gucodero/gucodero.github.io.git "$public_repo"
+          git clone --depth 1 --branch main git@github.com:keltam-labs/docs.git "$public_repo"
           git -C "$public_repo" config user.name 'github-actions[bot]'
           git -C "$public_repo" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           rm -rf -- "$public_repo/netman"

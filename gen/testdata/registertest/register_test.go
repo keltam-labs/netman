@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	nm "github.com/gucodero/netman"
+	nm "github.com/keltam-labs/netman"
 )
 
 // TestRegister registers an application by the name with which the file

@@ -20,13 +20,13 @@ import (
 	"strings"
 	"testing"
 
-	newman "github.com/gucodero/newman/gen"
-	tagman "github.com/gucodero/tagman/gen"
+	newman "github.com/keltam-labs/newman/gen"
+	tagman "github.com/keltam-labs/tagman/gen"
 
-	"github.com/gucodero/netman/internal/analysis"
-	"github.com/gucodero/netman/internal/codegen"
-	"github.com/gucodero/netman/internal/diag"
-	"github.com/gucodero/netman/internal/openapi"
+	"github.com/keltam-labs/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/codegen"
+	"github.com/keltam-labs/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/openapi"
 )
 
 var update = flag.Bool("update", false, "rewrite the .golden files")
@@ -547,7 +547,7 @@ func TestUnanalyzed(t *testing.T) {
 import (
 	"context"
 
-	"github.com/gucodero/netman/examples/basic/users"
+	"github.com/keltam-labs/netman/examples/basic/users"
 )
 
 type AdminController struct{}
@@ -586,7 +586,7 @@ func (c *AdminController) First(ctx context.Context, in struct{}) (users.UserOut
 					got = append(got, d)
 				}
 			}
-			const pkg = "github.com/gucodero/netman/examples/basic/users"
+			const pkg = "github.com/keltam-labs/netman/examples/basic/users"
 			want := Diagnostic{
 				File: filepath.Join(basic, "users", "users.go"), Severity: "warning", Code: "NT008",
 				Message: "package " + pkg + " has //netman directives, but it is not among the packages that netman analyzes (" + c.analyzed + "): its routes are not served",
@@ -766,17 +766,17 @@ func TestVerify(t *testing.T) {
 		t.Fatal(err)
 	}
 	const want = `netman_gen.go: NT901: netman generated code that does not compile: undefined: bugOfTheGenerator
-	please report it to netman support: https://gucodero.github.io/netman/docs/referencia/licencia/
-	https://gucodero.github.io/netman/docs/reglas/diagnosticos/#todos-los-códigos
+	please report it to netman support: https://docs.keltam.com/netman/docs/referencia/licencia/
+	https://docs.keltam.com/netman/docs/reglas/diagnosticos/#todos-los-códigos
 netman_gen_test.go: NT901: netman generated code that does not compile: undefined: bugOfTheGenerator
-	please report it to netman support: https://gucodero.github.io/netman/docs/referencia/licencia/
-	https://gucodero.github.io/netman/docs/reglas/diagnosticos/#todos-los-códigos
+	please report it to netman support: https://docs.keltam.com/netman/docs/referencia/licencia/
+	https://docs.keltam.com/netman/docs/reglas/diagnosticos/#todos-los-códigos
 newman_gen.go: NM901: newman generated code that does not compile: undefined: bugOfTheGenerator
-	https://github.com/gucodero/newman/blob/main/doc/diagnostics.md#nm901
+	https://github.com/keltam-labs/newman/blob/main/doc/diagnostics.md#nm901
 users/newman_structs_gen.go: NM901: newman generated code that does not compile: undefined: bugOfTheGenerator
-	https://github.com/gucodero/newman/blob/main/doc/diagnostics.md#nm901
+	https://github.com/keltam-labs/newman/blob/main/doc/diagnostics.md#nm901
 users/tagman_gen.go: TM901: tagman generated code that does not compile: undefined: bugOfTheGenerator
-	https://github.com/gucodero/tagman/blob/main/README.md#diagnósticos
+	https://github.com/keltam-labs/tagman/blob/main/README.md#diagnósticos
 `
 	if got := verified(dir, sorted(got)); got != want {
 		t.Errorf("got:\n%s\nwant:\n%s", got, want)
@@ -801,7 +801,7 @@ func TestVerifyUserCode(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	const want = "main.go: NT001: undefined: notGenerated\n\thttps://gucodero.github.io/netman/docs/reglas/diagnosticos/#todos-los-códigos\n"
+	const want = "main.go: NT001: undefined: notGenerated\n\thttps://docs.keltam.com/netman/docs/reglas/diagnosticos/#todos-los-códigos\n"
 	if got := verified(dir, got); got != want {
 		t.Errorf("got:\n%s\nwant:\n%s", got, want)
 	}
@@ -1065,7 +1065,7 @@ func TestStaleNewman(t *testing.T) {
 	}
 	workerNetman, workerNewman := filepath.Join(worker, analysis.Filename), filepath.Join(worker, newman.DefaultFilename)
 	res, err = Run(context.Background(), Config{Dir: dir, Patterns: []string{"./cmd/app", "./items"}, Overlay: map[string][]byte{
-		filepath.Join(app, "main.go"):   bytes.Replace(main, []byte("\n\n\t_ "), []byte("\n\n\t_ \"github.com/gucodero/netman/gen/testdata/cmdapp/worker\"\n\t_ "), 1),
+		filepath.Join(app, "main.go"):   bytes.Replace(main, []byte("\n\n\t_ "), []byte("\n\n\t_ \"github.com/keltam-labs/netman/gen/testdata/cmdapp/worker\"\n\t_ "), 1),
 		filepath.Join(worker, "app.go"): []byte("// Package worker is a program of newman.\npackage worker\n\nfunc NewmanApplication() error { return nil }\n"),
 		workerNetman:                    []byte(analysis.Header + "\n\npackage worker\n\nfunc serve() int { return 0 }\n"),
 		workerNewman:                    []byte(newman.Header + "\n\npackage worker\n"),
@@ -1431,7 +1431,7 @@ func TestGeneratorContract(t *testing.T) {
 		}
 	}
 
-	for module, code := range map[string]string{"github.com/gucodero/tagman": tagmanInternal, "github.com/gucodero/newman": newmanInternal} {
+	for module, code := range map[string]string{"github.com/keltam-labs/tagman": tagmanInternal, "github.com/keltam-labs/newman": newmanInternal} {
 		out, err := exec.Command("go", "list", "-m", "-f", "{{.Dir}}", module).Output()
 		if err != nil {
 			t.Fatalf("go list -m %s: %v", module, err)

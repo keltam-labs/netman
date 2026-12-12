@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	netmanmcp "github.com/gucodero/netman/mcp"
+	netmanmcp "github.com/keltam-labs/netman/mcp"
 	"github.com/modelcontextprotocol/go-sdk/oauthex"
 )
 

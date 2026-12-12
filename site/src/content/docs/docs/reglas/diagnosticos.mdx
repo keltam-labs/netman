@@ -63,8 +63,8 @@ generar, con `-check` y en el registro de `netman dev`.
 | Prefijo | Herramienta | Cómo consultarlo |
 |---|---|---|
 | `NTxxx` | netman | `netman -explain NT201`, y esta página |
-| `TMxxx` | [tagman](https://github.com/gucodero/tagman), la validación | `tagman -explain`, o el `doc` del diagnóstico en `-json` |
-| `NMxxx` | [newman](https://github.com/gucodero/newman), la inyección de dependencias | `newman -explain`, o el `doc` del diagnóstico en `-json` |
+| `TMxxx` | [tagman](https://github.com/keltam-labs/tagman), la validación | `tagman -explain`, o el `doc` del diagnóstico en `-json` |
+| `NMxxx` | [newman](https://github.com/keltam-labs/newman), la inyección de dependencias | `newman -explain`, o el `doc` del diagnóstico en `-json` |
 
 `go generate` corre los tres, y sus diagnósticos salen en la misma lista, con
 la misma forma. Los de netman se agrupan por centenas:
@@ -87,7 +87,7 @@ Reporta el NT901 al [soporte de netman](/netman/docs/referencia/licencia/).
 
 <Terminal
   title="tareas"
-  commands="go run github.com/gucodero/netman/cmd/netman -explain NT201"
+  commands="go run github.com/keltam-labs/netman/cmd/netman -explain NT201"
   output={`NT201 (error): Campo de In sin origen, con varios o mal escrito`}
 />
 

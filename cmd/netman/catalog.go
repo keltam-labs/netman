@@ -7,8 +7,8 @@ import (
 	"io"
 	"path/filepath"
 
-	"github.com/gucodero/netman/gen"
-	"github.com/gucodero/netman/internal/pipeline"
+	"github.com/keltam-labs/netman/gen"
+	"github.com/keltam-labs/netman/internal/pipeline"
 )
 
 func runCatalog(cwd string, args []string, stderr io.Writer) int {

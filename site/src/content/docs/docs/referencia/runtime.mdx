@@ -6,12 +6,12 @@ description: 'Lo que exporta el paquete netman: errores, Config, Guard, Middlewa
 import { Aside, LinkCard, CardGrid } from '@astrojs/starlight/components';
 import TutorialCode from '../../../../components/TutorialCode.astro';
 
-El paquete `github.com/gucodero/netman` es lo que usan tus handlers y el
+El paquete `github.com/keltam-labs/netman` es lo que usan tus handlers y el
 código generado. Esta página lista toda su API pública, con los valores por
 defecto y para quién es cada pieza.
 
 ```go
-import "github.com/gucodero/netman"
+import "github.com/keltam-labs/netman"
 ```
 
 Solo depende de la librería estándar y del runtime de tagman: las
@@ -52,10 +52,10 @@ func Run()
 ```go title="cmd/server/main.go"
 // Command server is an HTTP API built with netman.
 //
-//go:generate go run github.com/gucodero/netman/cmd/netman ../../...
+//go:generate go run github.com/keltam-labs/netman/cmd/netman ../../...
 package main
 
-import "github.com/gucodero/netman"
+import "github.com/keltam-labs/netman"
 
 func main() { netman.Run() }
 ```

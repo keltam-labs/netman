@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/gucodero/netman"
-	netmanmcp "github.com/gucodero/netman/mcp"
+	"github.com/keltam-labs/netman"
+	netmanmcp "github.com/keltam-labs/netman/mcp"
 )
 
 func ExampleConfig_Compose() {

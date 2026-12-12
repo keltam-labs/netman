@@ -13,7 +13,7 @@ import (
 	"example.com/tareas/internal/hello/data/datasource"
 	"example.com/tareas/internal/hello/domain"
 	"example.com/tareas/internal/hello/usecase"
-	"github.com/gucodero/newman"
+	"github.com/keltam-labs/newman"
 )
 
 // newmanModules holds every module of the dependency graph. Singleton

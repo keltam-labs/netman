@@ -6,13 +6,13 @@ import (
 	"path/filepath"
 	"slices"
 
-	tagman "github.com/gucodero/tagman/gen"
+	tagman "github.com/keltam-labs/tagman/gen"
 
-	"github.com/gucodero/netman/internal/analysis"
-	"github.com/gucodero/netman/internal/codegen"
-	"github.com/gucodero/netman/internal/diag"
-	"github.com/gucodero/netman/internal/openapi"
-	"github.com/gucodero/netman/internal/pipeline"
+	"github.com/keltam-labs/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/codegen"
+	"github.com/keltam-labs/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/openapi"
+	"github.com/keltam-labs/netman/internal/pipeline"
 )
 
 type mcpOutput struct {

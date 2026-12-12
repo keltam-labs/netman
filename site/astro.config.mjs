@@ -20,7 +20,7 @@ const legacyRoutes = Object.entries(
 );
 
 export default defineConfig({
-	site: 'https://gucodero.github.io',
+	site: 'https://docs.keltam.com',
 	base,
 	trailingSlash: 'always',
 	redirects: Object.fromEntries(legacyRoutes.map(([from, to]) => [from, base + to])),

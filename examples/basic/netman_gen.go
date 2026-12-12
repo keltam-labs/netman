@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/gucodero/netman"
-	"github.com/gucodero/netman/examples/basic/users"
+	"github.com/keltam-labs/netman"
+	"github.com/keltam-labs/netman/examples/basic/users"
 )
 
 // init registers the application: main runs it with netman.Run().

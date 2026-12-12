@@ -12,7 +12,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/gucodero/tagman"
+	"github.com/keltam-labs/tagman"
 )
 
 // DecodeJSON reads the body of r into v, strictly: it must be JSON by its

@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman/internal/project"
-	"github.com/gucodero/netman/internal/testmod"
+	"github.com/keltam-labs/netman/internal/project"
+	"github.com/keltam-labs/netman/internal/testmod"
 )
 
 // repo returns the path of a directory of this repository: the tests run

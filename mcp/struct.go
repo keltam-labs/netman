@@ -15,9 +15,9 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/gucodero/netman"
-	"github.com/gucodero/netman/internal/mcpuri"
-	"github.com/gucodero/tagman"
+	"github.com/keltam-labs/netman"
+	"github.com/keltam-labs/netman/internal/mcpuri"
+	"github.com/keltam-labs/tagman"
 	"github.com/modelcontextprotocol/go-sdk/jsonrpc"
 	sdk "github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/santhosh-tekuri/jsonschema/v6"

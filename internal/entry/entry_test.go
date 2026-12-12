@@ -15,18 +15,18 @@ func TestCallsRun(t *testing.T) {
 		name, src string
 		want      bool
 	}{
-		{"import", `import "github.com/gucodero/netman"; func main() { netman.Run() }`, true},
-		{"reference", `import "github.com/gucodero/netman"; var run = netman.Run`, false},
-		{"parenthesized call", `import "github.com/gucodero/netman"; func main() { (netman.Run)() }`, true},
-		{"alias", `import nm "github.com/gucodero/netman"; func main() { nm.Run() }`, true},
-		{"name of the package with an alias", `import nm "github.com/gucodero/netman"; func main() { netman.Run() }`, false},
-		{"blank import", `import _ "github.com/gucodero/netman"; func main() { netman.Run() }`, false},
-		{"dot import", `import . "github.com/gucodero/netman"; func main() { Run() }`, false},
-		{"local", `import "github.com/gucodero/netman"; func main() { netman := x; netman.Run() }`, false},
+		{"import", `import "github.com/keltam-labs/netman"; func main() { netman.Run() }`, true},
+		{"reference", `import "github.com/keltam-labs/netman"; var run = netman.Run`, false},
+		{"parenthesized call", `import "github.com/keltam-labs/netman"; func main() { (netman.Run)() }`, true},
+		{"alias", `import nm "github.com/keltam-labs/netman"; func main() { nm.Run() }`, true},
+		{"name of the package with an alias", `import nm "github.com/keltam-labs/netman"; func main() { netman.Run() }`, false},
+		{"blank import", `import _ "github.com/keltam-labs/netman"; func main() { netman.Run() }`, false},
+		{"dot import", `import . "github.com/keltam-labs/netman"; func main() { Run() }`, false},
+		{"local", `import "github.com/keltam-labs/netman"; func main() { netman := x; netman.Run() }`, false},
 		{"another package named netman", `import "example.com/other/netman"; func main() { netman.Run() }`, false},
 		{"without the import", `func main() { netman.Run() }`, false},
-		{"another function", `import "github.com/gucodero/netman"; func main() { netman.Register(nil) }`, false},
-		{"in a function literal", `import "github.com/gucodero/netman"; func main() { func() { netman.Run() }() }`, true},
+		{"another function", `import "github.com/keltam-labs/netman"; func main() { netman.Register(nil) }`, false},
+		{"in a function literal", `import "github.com/keltam-labs/netman"; func main() { func() { netman.Run() }() }`, true},
 	} {
 		file, err := parser.ParseFile(token.NewFileSet(), "main.go", "package main; "+c.src, parser.AllErrors)
 		if err != nil {

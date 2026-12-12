@@ -13,7 +13,7 @@ import (
 
 	"example.com/tareas/internal/health/api"
 	api2 "example.com/tareas/internal/tasks/api"
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 // netmanClient calls the routes of the application in memory, through the

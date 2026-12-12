@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman"
-	"github.com/gucodero/netman/internal/analysis"
+	"github.com/keltam-labs/netman"
+	"github.com/keltam-labs/netman/internal/analysis"
 )
 
 // TestBadParamTexts ties two texts that are written apart: what the

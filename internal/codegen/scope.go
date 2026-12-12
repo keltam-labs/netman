@@ -3,7 +3,7 @@ package codegen
 import (
 	"fmt"
 
-	"github.com/gucodero/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/analysis"
 )
 
 // ScopeFilename is the name of the file with the NewmanScope that netman

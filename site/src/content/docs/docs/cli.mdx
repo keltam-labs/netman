@@ -11,7 +11,7 @@ cada flag, qué paquetes analiza, qué imprime y con qué código termina.
 
 <Aside type="tip" title="Cómo se ejecuta">
 En una app de netman el comando se corre como herramienta del módulo:
-`go run github.com/gucodero/netman/cmd/netman`, que es lo que hace la línea
+`go run github.com/keltam-labs/netman/cmd/netman`, que es lo que hace la línea
 `//go:generate` de `cmd/server/main.go`. También se puede invocar con
 `go tool netman`. En las tablas de esta página se abrevia
 `netman`. Se corre desde el directorio de `main` o, con `./...`, desde la
@@ -115,7 +115,7 @@ Estos son los archivos que actualiza el comando:
 
 netman genera la aplicación en el **paquete de salida**: el paquete `main`
 de los analizados que llama a `netman.Run` (con el nombre con el que importa
-`github.com/gucodero/netman`; un import `_` o `.` no cuenta). `main` puede estar en el directorio actual
+`github.com/keltam-labs/netman`; un import `_` o `.` no cuenta). `main` puede estar en el directorio actual
 o debajo, como en `cmd/server`:
 
 | Desde | Comando | Paquete de salida |
@@ -204,7 +204,7 @@ códigos están en [Diagnósticos](/netman/docs/reglas/diagnosticos/).
 | `netman -explain NT999` | un error, y termina con 2 |
 
 <Terminal
-  commands="go run github.com/gucodero/netman/cmd/netman -explain NT201"
+  commands="go run github.com/keltam-labs/netman/cmd/netman -explain NT201"
   output={`NT201 (error): Campo de In sin origen, con varios o mal escrito`}
 />
 
@@ -250,7 +250,7 @@ Salida de `netman init example.com/app` en un módulo que ya requiere
 netman, newman y tagman:
 
 ```text
-netman: declared the tool github.com/gucodero/netman/cmd/netman
+netman: declared the tool github.com/keltam-labs/netman/cmd/netman
 netman: written .gitattributes
 netman: written AGENTS.md
 netman: written cmd/mcp/main.go
@@ -280,7 +280,7 @@ netman: tidied go.mod
 
 Ready. Serve it with
 
-	go run github.com/gucodero/netman/cmd/netman dev
+	go run github.com/keltam-labs/netman/cmd/netman dev
 
 and try curl localhost:8080/hello/world
 ```

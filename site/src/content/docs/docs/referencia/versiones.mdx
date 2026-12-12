@@ -45,7 +45,7 @@ netman fija en su `go.mod` el newman y el tagman con los que se probó:
 
 | netman | newman | tagman | Go |
 |---|---|---|---|
-| v0.1.0 | v0.10.0 | v0.3.0 | 1.26 |
+| v0.1.0 | v0.11.0 | v0.4.0 | 1.26 |
 
 ## Actualizar
 
@@ -61,7 +61,7 @@ después se genera.
 
 2. Sube netman. `go get` sube newman y tagman a los que requiere:
 
-   <Terminal commands="go get github.com/gucodero/netman@latest" />
+   <Terminal commands="go get github.com/keltam-labs/netman@latest" />
 
 3. Vuelve a generar y prueba:
 
@@ -112,13 +112,13 @@ netman: netman_gen_test.go is out-of-date; run go generate
 `netman init` declara el generador como herramienta del módulo (la línea
 `tool` de `go.mod`). Sin esa línea, `go mod tidy` quita de `go.sum` las
 dependencias del generador, porque ningún paquete de la aplicación las
-importa, y `go run github.com/gucodero/netman/cmd/netman` falla con
+importa, y `go run github.com/keltam-labs/netman/cmd/netman` falla con
 `missing go.sum entry`.
 
 Si falta esa línea, declara la herramienta con la versión de netman que
 `go.mod` ya requiere. Sustituye `VERSION` por la versión de `go.mod`:
 
-<Terminal commands="go get -tool github.com/gucodero/netman/cmd/netman@VERSION" />
+<Terminal commands="go get -tool github.com/keltam-labs/netman/cmd/netman@VERSION" />
 
 <Aside type="caution">
 Sin `@versión`, `go get` además sube netman a la última versión, y hay que

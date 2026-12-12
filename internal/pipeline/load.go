@@ -18,14 +18,14 @@ import (
 
 	"golang.org/x/tools/go/packages"
 
-	newman "github.com/gucodero/newman/gen"
-	tagman "github.com/gucodero/tagman/gen"
+	newman "github.com/keltam-labs/newman/gen"
+	tagman "github.com/keltam-labs/tagman/gen"
 
-	"github.com/gucodero/netman/internal/analysis"
-	"github.com/gucodero/netman/internal/codegen"
-	"github.com/gucodero/netman/internal/diag"
-	"github.com/gucodero/netman/internal/entry"
-	"github.com/gucodero/netman/internal/openapi"
+	"github.com/keltam-labs/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/codegen"
+	"github.com/keltam-labs/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/entry"
+	"github.com/keltam-labs/netman/internal/openapi"
 )
 
 // defaultPattern is the pattern of a Config without Patterns: the package of

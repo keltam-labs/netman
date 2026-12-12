@@ -5,7 +5,7 @@ import (
 	"net/http"
 
 	"example.com/tareas/internal/hello/domain"
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 func problem(err error) error {

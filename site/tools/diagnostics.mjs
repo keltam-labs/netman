@@ -109,7 +109,7 @@ if (JSON.stringify(readmeWarnings) !== JSON.stringify(warnings)) {
 // El módulo de instalación fija la versión que publica esta guía. El último
 // tag alcanzable puede ser de otra línea de versiones.
 const tutorialMod = readFileSync(join(site, 'tutorial/01-instalacion/go.mod'), 'utf8');
-const version = tutorialMod.match(/^\s*(?:require )?github\.com\/gucodero\/netman\s+(v[^\s]+)/m)?.[1];
+const version = tutorialMod.match(/^\s*(?:require )?github\.com\/keltam-labs\/netman\s+(v[^\s]+)/m)?.[1];
 if (!version) fail('falta la versión de netman en el módulo del paso de instalación');
 
 const data = {

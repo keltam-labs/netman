@@ -28,13 +28,13 @@ y sabes para qué sirve cada archivo del proyecto.
 ## Antes de empezar
 
 Con la suscripción recibes acceso de lectura al repositorio privado
-`github.com/gucodero/netman`. Configura Go antes de descargar el módulo:
+`github.com/keltam-labs/netman`. Configura Go antes de descargar el módulo:
 
 ```sh
-go env -w GOPRIVATE=github.com/gucodero/netman
+go env -w GOPRIVATE=github.com/keltam-labs/netman
 ```
 
-Si también usas mcpman, usa `go env -w 'GOPRIVATE=github.com/gucodero/*'`.
+Si también usas mcpman, usa `go env -w 'GOPRIVATE=github.com/keltam-labs/*'`.
 Si ya tienes otros patrones en `GOPRIVATE`, conserva esos valores y separa
 los patrones con comas. Configura la autenticación de Git para `github.com`
 con SSH (redirige las URL HTTPS de GitHub a SSH) o con un token con acceso
@@ -46,7 +46,7 @@ las condiciones de la suscripción.
 netman no se instala como un programa aparte: lo ejecutas con `go run`. La
 primera vez lo descargas con `@v0.1.0`; después, `netman init` lo declara
 como **herramienta del módulo** (la línea `tool` de `go.mod`), y cada
-`go run github.com/gucodero/netman/cmd/netman` usa la versión que fija tu
+`go run github.com/keltam-labs/netman/cmd/netman` usa la versión que fija tu
 `go.mod`. Así el generador y el runtime van siempre en la misma versión.
 
 Necesitas:
@@ -75,10 +75,10 @@ Necesitas:
    La salida es esta:
 
    <Terminal
-     commands="go run github.com/gucodero/netman/cmd/netman@v0.1.0 init example.com/tareas"
+     commands="go run github.com/keltam-labs/netman/cmd/netman@v0.1.0 init example.com/tareas"
      output={`netman: written go.mod of example.com/tareas
-netman: required github.com/gucodero/netman@v0.1.0 github.com/gucodero/newman@v0.10.0 github.com/gucodero/tagman@v0.3.0
-netman: declared the tool github.com/gucodero/netman/cmd/netman
+netman: required github.com/keltam-labs/netman@v0.1.0 github.com/keltam-labs/newman@v0.11.0 github.com/keltam-labs/tagman@v0.4.0
+netman: declared the tool github.com/keltam-labs/netman/cmd/netman
 netman: written .gitattributes
 netman: written AGENTS.md
 netman: written cmd/mcp/main.go
@@ -108,7 +108,7 @@ netman: tidied go.mod
 
 Ready. Serve it with
 
-	go run github.com/gucodero/netman/cmd/netman dev
+	go run github.com/keltam-labs/netman/cmd/netman dev
 
 and try curl localhost:8080/hello/world`}
    />
@@ -288,7 +288,7 @@ Más sobre lo que hace cada generador en [El generador](/netman/docs/directivas/
 1. Arranca la app con `netman dev`, desde el directorio del proyecto:
 
    <Terminal
-     commands="go run github.com/gucodero/netman/cmd/netman dev"
+     commands="go run github.com/keltam-labs/netman/cmd/netman dev"
      output={`netman dev: serving on [::]:8080
 netman dev: generated the code (0 files changed)
 netman dev: started in 1.281s
@@ -397,7 +397,7 @@ los paquetes que están bajo el directorio actual. En `internal/hello/api/` no h
 así, y netman no sabe dónde generar:
 
 <Terminal
-  commands="go run github.com/gucodero/netman/cmd/netman ./..."
+  commands="go run github.com/keltam-labs/netman/cmd/netman ./..."
   output={`netman: no package main among the analyzed packages calls netman.Run; netman generates the application in the one that does (NT012)
 	write main as: func main() { netman.Run() }
 	if main calls os.Exit(serve()), replace it with netman.Run()
@@ -457,7 +457,7 @@ dice. Usa WSL, o genera con `go generate ./...` y arranca la app con
 
 ## Resumen
 
-- `go run github.com/gucodero/netman/cmd/netman@v0.1.0 init <módulo>` crea la
+- `go run github.com/keltam-labs/netman/cmd/netman@v0.1.0 init <módulo>` crea la
   app y declara netman como herramienta del módulo (la línea `tool`).
 - `cmd/server/main.go` llama a `netman.Run()` y `cmd/mcp/main.go` llama a
   `netman.RunMCP()`. Los dos usan las reglas de `newman.yaml`.

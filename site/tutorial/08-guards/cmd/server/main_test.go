@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 
 	"example.com/tareas/internal/tasks/api"
 )

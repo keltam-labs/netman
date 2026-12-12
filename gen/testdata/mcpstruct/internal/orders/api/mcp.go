@@ -6,8 +6,8 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/gucodero/netman"
-	"github.com/gucodero/netman/mcp"
+	"github.com/keltam-labs/netman"
+	"github.com/keltam-labs/netman/mcp"
 )
 
 var (

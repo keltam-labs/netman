@@ -7,7 +7,7 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 )
 
 // Settings es la configuración de la app, del entorno.

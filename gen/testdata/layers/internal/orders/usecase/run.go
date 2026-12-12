@@ -1,3 +1,3 @@
 package usecase
 
-import _ "github.com/gucodero/tagman"
+import _ "github.com/keltam-labs/tagman"

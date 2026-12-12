@@ -4,9 +4,9 @@
 package main
 
 import (
-	"github.com/gucodero/netman"
+	"github.com/keltam-labs/netman"
 
-	_ "github.com/gucodero/netman/gen/testdata/scopeelsewhere/srv"
+	_ "github.com/keltam-labs/netman/gen/testdata/scopeelsewhere/srv"
 )
 
 func main() { netman.Run() }

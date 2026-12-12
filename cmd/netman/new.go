@@ -6,7 +6,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/gucodero/netman/internal/project"
+	"github.com/keltam-labs/netman/internal/project"
 )
 
 const newUsage = `usage: netman new feature [-dry-run] <feature>

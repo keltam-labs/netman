@@ -6,11 +6,11 @@ import (
 	"slices"
 	"strings"
 
-	newman "github.com/gucodero/newman/gen"
+	newman "github.com/keltam-labs/newman/gen"
 	"golang.org/x/tools/go/packages"
 
-	"github.com/gucodero/netman/internal/analysis"
-	"github.com/gucodero/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/diag"
 )
 
 // targetPackages keeps module libraries and the selected command.

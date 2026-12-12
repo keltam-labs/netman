@@ -3,8 +3,8 @@ package openapi
 import (
 	"go/types"
 
-	"github.com/gucodero/netman/internal/analysis"
-	"github.com/gucodero/netman/internal/diag"
+	"github.com/keltam-labs/netman/internal/analysis"
+	"github.com/keltam-labs/netman/internal/diag"
 )
 
 func setDescription(schema object, doc analysis.Description) {

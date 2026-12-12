@@ -54,20 +54,20 @@ existe, `init` informa la colisión sin escribir los archivos de la app.
 
    <Terminal
      title="tareas"
-     commands={"go run github.com/gucodero/netman/cmd/netman -inspect -check ./... | jq -r '.program.routes[] | \"\\(.method) \\(.pattern) \\(.file):\\(.line)\"'"}
+     commands={"go run github.com/keltam-labs/netman/cmd/netman -inspect -check ./... | jq -r '.program.routes[] | \"\\(.method) \\(.pattern) \\(.file):\\(.line)\"'"}
    />
 
 3. **Cambiar el código y generar.** `go generate ./...` corre tagman, newman
    y netman. Para leer el resultado como datos, el generador con `-json`, que
    también escribe los archivos:
 
-   <Terminal title="tareas" commands="go run github.com/gucodero/netman/cmd/netman -json ./..." />
+   <Terminal title="tareas" commands="go run github.com/keltam-labs/netman/cmd/netman -json ./..." />
 
 4. **Leer los diagnósticos por su código.** Cada uno trae `file`, `line`,
    `column`, `code`, `message`, `details` y `doc`. Para un `NTxxx`,
    `-explain`; para un `TMxxx` o un `NMxxx`, la dirección de `doc`.
 
-   <Terminal title="tareas" commands="go run github.com/gucodero/netman/cmd/netman -explain NT201" />
+   <Terminal title="tareas" commands="go run github.com/keltam-labs/netman/cmd/netman -explain NT201" />
 
 5. **Probar las capas.** Usa repositorios falsos en casos de uso, pruebas
    de integración en fuentes y el cliente tipado en `cmd/server`. Ejecuta

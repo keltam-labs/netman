@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman/internal/testmod"
+	"github.com/keltam-labs/netman/internal/testmod"
 )
 
 func TestOwnMCPInit(t *testing.T) {

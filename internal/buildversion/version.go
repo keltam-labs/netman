@@ -10,7 +10,7 @@ func Netman() string {
 
 // netman reports the version linked into the application.
 func netman(info *debug.BuildInfo) string {
-	const module = "github.com/gucodero/netman"
+	const module = "github.com/keltam-labs/netman"
 	if info != nil {
 		if info.Main.Path == module && info.Main.Version != "" {
 			return info.Main.Version

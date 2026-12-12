@@ -18,14 +18,14 @@ netman dev [-addr a] [-tags t] [packages] [-- arguments of the application]
 Desde la raíz del módulo, el patrón por defecto `./...` incluye el servidor
 y los paquetes de todas las features.
 
-<Terminal title="app" commands="go run github.com/gucodero/netman/cmd/netman dev" />
+<Terminal title="app" commands="go run github.com/keltam-labs/netman/cmd/netman dev" />
 
 Desde `cmd/server`, pasa `../../...` para incluir las features bajo
 `internal/`. El patrón por defecto solo abarca el árbol de `cmd/server`.
 
 ```sh
 cd cmd/server
-go run github.com/gucodero/netman/cmd/netman dev ../../...
+go run github.com/keltam-labs/netman/cmd/netman dev ../../...
 ```
 
 ## Flags y argumentos

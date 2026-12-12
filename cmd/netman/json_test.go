@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/gucodero/netman/gen"
+	"github.com/keltam-labs/netman/gen"
 )
 
 var update = flag.Bool("update", false, "rewrite testdata/json.golden")
