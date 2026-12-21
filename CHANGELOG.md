@@ -23,6 +23,12 @@ de compatibilidad y los pasos para actualizar están en
 
 - NT009 describe por su contenido el formato OpenAPI sin marca que netman reconoce.
 
+### Corregido
+
+- `readonly`, `destructive`, `idempotent` y `openworld` en `//netman:tool` llegan
+  a las anotaciones de la herramienta. Antes se ignoraban y el cliente recibía
+  siempre los valores por defecto. Vuelve a generar con `go generate ./...`.
+
 ## [0.1.0] - {{FECHA}}
 
 ### Agregado

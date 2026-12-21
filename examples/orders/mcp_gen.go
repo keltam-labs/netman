@@ -34,7 +34,7 @@ func composeNetmanMCP(api netmanHTTP.Handler) (netmanHTTP.Handler, error) {
 func netmanRegisterMCPStructs(cfg *netmanMCPRuntime.Config) error {
 	if err := netmanMCPRuntime.RegisterStruct(cfg, netmanMCPRuntime.StructOperation{Kind: "tool", ID: "orders_review", Name: "orders_review", Description: "Review checks stock and previews an order.", MIME: "",
 		InputSchema: []byte("{\"additionalProperties\":false,\"properties\":{\"sku\":{\"description\":\"SKU identifies the item to review.\",\"minLength\":1,\"type\":\"string\"}},\"required\":[\"sku\"],\"type\":\"object\"}"), OutputSchema: []byte("{\"$defs\":{\"ReviewOut\":{\"properties\":{\"available\":{\"type\":\"boolean\"},\"total\":{\"format\":\"int64\",\"type\":\"integer\"}},\"type\":\"object\"}},\"additionalProperties\":false,\"properties\":{\"data\":{\"$ref\":\"#/$defs/ReviewOut\"}},\"required\":[\"data\"],\"type\":\"object\"}"),
-		Annotations: netmanMCPRuntime.Annotations{ReadOnlyHint: false, IdempotentHint: false, DestructiveHint: new(true), OpenWorldHint: new(true)},
+		Annotations: netmanMCPRuntime.Annotations{ReadOnlyHint: true, IdempotentHint: false, DestructiveHint: new(false), OpenWorldHint: new(true)},
 	}, nil, func(in *api2.ReviewIn) error { return in.Validate() }, func(ctx netmanContext.Context, in api2.ReviewIn, encode func(any) error) (err error) {
 		s := newmanBeginScope(ctx, nil)
 		defer func() {
