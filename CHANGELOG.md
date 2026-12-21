@@ -10,6 +10,10 @@ de compatibilidad y los pasos para actualizar están en
 
 ### Cambiado
 
+- Licencia nueva: netman es gratis, también para uso comercial dentro de tus
+  productos, y su repositorio es público. No permite modificarlo ni ofrecerlo
+  como un producto que en lo sustancial sea el mismo netman.
+
 - **Incompatible**: el módulo pasa a `github.com/keltam-labs/netman` y la guía pública a
   `https://docs.keltam.com/netman/`.
 
@@ -36,7 +40,5 @@ de compatibilidad y los pasos para actualizar están en
   y JSON.
 - Exposición de rutas como herramientas MCP y generación de comandos MCP
   propios con hooks de autenticación y autorización.
-- Edición comercial con licencia propietaria y acceso al repositorio
-  privado mediante suscripción.
 - Los diagnósticos enlazan a la guía pública y los errores internos remiten
   a la página de soporte.

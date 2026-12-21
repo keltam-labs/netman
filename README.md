@@ -30,19 +30,6 @@ librería estándar y del runtime de tagman. Las dependencias del generador
 
 ## Empezar: `netman init`
 
-Con la suscripción recibes acceso de lectura al repositorio privado
-`github.com/keltam-labs/netman`. Configura Go antes de descargar el módulo:
-
-```sh
-go env -w GOPRIVATE=github.com/keltam-labs/netman
-```
-
-Si también usas mcpman, usa `go env -w 'GOPRIVATE=github.com/keltam-labs/*'`.
-Si ya tienes otros patrones en `GOPRIVATE`, conserva esos valores y separa
-los patrones con comas. Configura la autenticación de Git para `github.com`
-con SSH (redirige las URL HTTPS de GitHub a SSH) o con un token con acceso
-de lectura en `~/.netrc`.
-
 ```sh
 mkdir app && cd app
 go run github.com/keltam-labs/netman/cmd/netman@v0.1.0 init example.com/app
@@ -1315,11 +1302,19 @@ go test ./...
 - Antes de actualizar, lee en [CHANGELOG.md](CHANGELOG.md) lo que cambió
   desde tu versión.
 
-## Licencia comercial
+## Licencia
 
-netman es software propietario. Su uso requiere una suscripción comercial
-que incluye actualizaciones y soporte. Consulta la [licencia](LICENSE).
-Contacto: hello@keltam.com.
+netman es software propietario con el código fuente disponible; no es open
+source. Lo que permite la [licencia](LICENSE):
+
+- **Sí:** usarlo gratis, también con fines comerciales, dentro de tus
+  productos, y venderlos o distribuirlos. El código que escribes y el que
+  netman genera en tu proyecto es tuyo.
+- **No:** modificar netman, ni venderlo u ofrecerlo como un producto que en
+  lo sustancial sea el mismo netman, con su nombre o con otro.
+
+Es un resumen: valen las condiciones del archivo [LICENSE](LICENSE). Para
+otros usos, escribe a hello@keltam.com.
 
 El gopher del logo y de la ilustración está basado en el Go
 Gopher de Renée French, con licencia

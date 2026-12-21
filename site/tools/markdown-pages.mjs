@@ -133,7 +133,7 @@ export function markdownPages() {
 				const index = sections.map(([path, title, description]) =>
 					`- [${title}](${new URL(path + '/', site)}): ${description} [Markdown](${new URL(path + '.md', site)})`,
 				).join('\n');
-				await writeFile(new URL('llms.txt', dir), `# netman\n\n> Framework comercial para APIs REST en Go. Genera HTTP, OpenAPI y pruebas a partir de directivas y ofrece diagnósticos deterministas y un MCP de desarrollo.\n\n## Documentación\n\n${index}\n`);
+				await writeFile(new URL('llms.txt', dir), `# netman\n\n> Framework para APIs REST en Go, gratuito para uso comercial y con el código fuente disponible. Genera HTTP, OpenAPI y pruebas a partir de directivas y ofrece diagnósticos deterministas y un MCP de desarrollo.\n\n## Documentación\n\n${index}\n`);
 				await access(new URL('index.md', dir));
 				logger.info(`Exportadas ${exported.size} páginas Markdown y llms.txt.`);
 			},
