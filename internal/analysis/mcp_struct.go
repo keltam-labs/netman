@@ -154,7 +154,7 @@ func (a *analyzer) mcpOperationArgs(op *MCPOperation, d directive) bool {
 				return bad()
 			}
 			seen[key] = true
-			op.Annotations[key] = value == "true"
+			op.Annotations[keys[key]] = value == "true"
 		}
 	case "prompt":
 		if len(args) > 1 || len(args) == 1 && strings.Contains(args[0], "=") {

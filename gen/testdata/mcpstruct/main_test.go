@@ -72,6 +72,11 @@ func TestStructScopes(t *testing.T) {
 	if err != nil || len(second.Tools) != 1 || second.Tools[0].Name != "orders_secret" {
 		t.Fatalf("alice second page: %+v, %v", second, err)
 	}
+	for _, tool := range append(first.Tools, second.Tools...) {
+		if readOnly := tool.Name == "orders_echo"; tool.Annotations == nil || tool.Annotations.ReadOnlyHint != readOnly {
+			t.Errorf("%s annotations = %+v, want ReadOnlyHint %t", tool.Name, tool.Annotations, readOnly)
+		}
+	}
 	bobList, err := bob.ListTools(t.Context(), nil)
 	if err != nil || len(bobList.Tools) != 1 || bobList.NextCursor != "" {
 		t.Fatalf("bob list: %+v, %v", bobList, err)
