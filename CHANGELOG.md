@@ -8,28 +8,9 @@ de compatibilidad y los pasos para actualizar están en
 
 ## [Sin publicar]
 
-### Cambiado
+## [0.1.0] - 2026-12-21
 
-- Licencia nueva: netman es gratis, también para uso comercial dentro de tus
-  productos, y su repositorio es público. No permite modificarlo ni ofrecerlo
-  como un producto que en lo sustancial sea el mismo netman.
-
-- **Incompatible**: el módulo pasa a `github.com/keltam-labs/netman` y la guía pública a
-  `https://docs.keltam.com/netman/`.
-
-- La guía pública tiene una portada para desarrollo con agentes, un inicio
-  rápido y documentación bajo `/docs/`, con redirecciones y versiones Markdown.
-  Los diagnósticos y los mensajes de soporte enlazan a las rutas nuevas.
-
-- NT009 describe por su contenido el formato OpenAPI sin marca que netman reconoce.
-
-### Corregido
-
-- `readonly`, `destructive`, `idempotent` y `openworld` en `//netman:tool` llegan
-  a las anotaciones de la herramienta. Antes se ignoraban y el cliente recibía
-  siempre los valores por defecto. Vuelve a generar con `go generate ./...`.
-
-## [0.1.0] - {{FECHA}}
+Primera versión publicada como `github.com/keltam-labs/netman`.
 
 ### Agregado
 
@@ -48,3 +29,24 @@ de compatibilidad y los pasos para actualizar están en
   propios con hooks de autenticación y autorización.
 - Los diagnósticos enlazan a la guía pública y los errores internos remiten
   a la página de soporte.
+
+### Cambiado
+
+- Licencia nueva: netman es gratis, también para uso comercial dentro de tus
+  productos, y su repositorio es público. No permite modificarlo ni ofrecerlo
+  como un producto que en lo sustancial sea el mismo netman.
+
+- **Incompatible**: el módulo pasa a `github.com/keltam-labs/netman` y la guía pública a
+  `https://docs.keltam.com/netman/`.
+
+- La guía pública tiene una portada para desarrollo con agentes, un inicio
+  rápido y documentación bajo `/docs/`, con redirecciones y versiones Markdown.
+  Los diagnósticos y los mensajes de soporte enlazan a las rutas nuevas.
+
+- NT009 describe por su contenido el formato OpenAPI sin marca que netman reconoce.
+
+### Arreglado
+
+- `readonly`, `destructive`, `idempotent` y `openworld` en `//netman:tool` llegan
+  a las anotaciones de la herramienta. Antes se ignoraban y el cliente recibía
+  siempre los valores por defecto. Vuelve a generar con `go generate ./...`.
