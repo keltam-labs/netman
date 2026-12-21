@@ -139,6 +139,6 @@ tablas y componentes MDX ya renderizados. Los enlaces del índice y el acceso
 
 Configura la clave pública de despliegue con permiso de escritura en
 `keltam-labs/docs` y guarda la clave privada como secreto
-`DOCS_DEPLOY_KEY` en el repositorio privado de netman. Si el repositorio
+`DOCS_DEPLOY_KEY` en el repositorio de netman. Si el repositorio
 público publica desde una rama, usa `main` y la raíz (`/`) como fuente
 de Pages y deja un archivo `.nojekyll` en esa raíz para servir `_astro/`.

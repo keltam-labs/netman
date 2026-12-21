@@ -96,13 +96,7 @@ netman: generated the code (5 files changed)`}
 
    <TutorialCode step="13-produccion" file=".github/workflows/ci.yml" />
 
-   Guarda en `NETMAN_READ_TOKEN` un token con permiso de solo lectura del
-   contenido del repositorio privado de netman. El flujo configura
-   `GOPRIVATE` y autentica a Git antes de descargar el módulo.
-
-   Corre en cada push a `main` y en los pull requests del mismo repositorio.
-   GitHub no entrega ese secreto a los pull requests desde forks, así que
-   el flujo omite el job en esos casos.
+   Corre en cada push a `main` y en los pull requests.
 
    El job comprueba el formato, los archivos generados y las pruebas.
 

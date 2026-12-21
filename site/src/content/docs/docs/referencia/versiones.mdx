@@ -89,15 +89,10 @@ con dos aplicaciones en el mismo módulo, una vez por aplicación, nombrando
 sus paquetes (`netman -check ./cmd/api ./internal/...`); ver
 [El paquete de salida](/netman/docs/cli/#el-paquete-de-salida).
 
-En el CI de tu aplicación, configura `GOPRIVATE` y el acceso de lectura a
-netman antes del primer comando de Go que descargue dependencias. Usa los
-secretos del CI para las credenciales. Consulta
-[la instalación](/netman/docs/tutorial/01-instalacion/#antes-de-empezar).
-
 El CI de la app del tutorial corre `netman -check ./...` junto a `gofmt`,
 `go vet` y las pruebas:
 
-<TutorialCode step="13-produccion" file=".github/workflows/ci.yml" mark="{35-39}" />
+<TutorialCode step="13-produccion" file=".github/workflows/ci.yml" mark="{22-26}" />
 
 Con un archivo sin regenerar, termina con 1 (salida real):
 
